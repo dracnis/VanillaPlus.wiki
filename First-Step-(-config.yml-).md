@@ -4,8 +4,15 @@ The main configuration folder for VanillaPlus can be found at /plugins/VanillaPl
 
 Please note that the configuration does not automatically update when new options are added. The default options are used if nothing is found in the file.
 
+## Index
+
+* [Language](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#languages-configuration)
+* [Menu](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#menu-configuration)
+* [Message component](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#message-component-configuration)
+* [Player](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#player-configuration)
+
 *************
-## Languages configuration.
+## Language configuration
 ### `LANG`
 
 The default server language, if not set English will be used.
@@ -86,7 +93,7 @@ LANG_LIST:
 </details>
 
 *************
-## Menu configuration.
+## Menu configuration
 
 This is under menu section.
 
@@ -112,7 +119,7 @@ You can try lobby, rp and restriction.
  PLAYER_MENU: lobby
 `
 *************
-## Message component configuration.
+## Message component configuration
 
 This is under message component section.
 
@@ -174,7 +181,7 @@ Same but for minute.
 Same but for hour.
 
 *************
-## Player configuration.
+## Player configuration
 
 This is under player section.
 
@@ -260,7 +267,7 @@ Allow you edit server spawn-point, if player is teleport same tick as first conn
   YAW: 0.0
   PITCH: 0.0
 ```
-## Player Requirement.
+## Player Requirement
 
 Hard to understand since this plugin is the first to use this, I only explain what they do here, go to requirement page for more information.
 
@@ -294,7 +301,7 @@ This is the requirement to use game-mode 3 teleport.
 ```
  GM_TELEPORT: ADMIN
 ```
-## Player storage.
+## Player storage
 
 ### `STORAGE`
 
