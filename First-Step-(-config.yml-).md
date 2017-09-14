@@ -191,7 +191,7 @@ PLAYER:
 ``` 
 ### `JOIN`
 
-Message path, sent when a player join.
+Message path, sent when a player join. `sender` `[tag]` added for sender placeholder, `sender` is the player who join.
 
 ```
  JOIN: PLAYER.JOIN
@@ -205,9 +205,9 @@ Message path, sent when a player join and only to this one.
  PJOIN: PLAYER.PJOIN
 ```
 
-### `PJOIN`
+### `LEAVE`
 
-Message path, sent when a player leave.
+Message path, sent when a player leave. `sender` `[tag]` added for sender placeholder, `sender` is the player who leave.
 
 ```
  LEAVE: PLAYER.LEAVE
