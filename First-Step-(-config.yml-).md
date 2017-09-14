@@ -137,7 +137,7 @@ Example :
 Will search translation on each language files like this :
 ```
 FORMAT:
- ENABLE: "&2Enable."
+ ENABLE: "&a✔ Enabled"
 ```
 
 ### `ENABLED/DISABLED`
@@ -266,6 +266,13 @@ Allow you edit server spawn-point, if player is teleport same tick as first conn
   Z: 0.5
   YAW: 0.0
   PITCH: 0.0
+```
+
+### `KEEP_IN_MEMORY`
+
+How many time we need to keep player in memory if offline, in minute.
+```
+ KEEP_IN_MEMORY: 5
 ```
 ## Player Requirement
 
