@@ -22,7 +22,6 @@ FORMAT:
 ```
 </details>
 
-***
 <details> 
   <summary>Type list</summary>
 
@@ -792,8 +791,6 @@ This type allow you send same message lots of time, require `TYPE` with `REPEAT`
    ACTION: "This message will be displayed in action bar for 30 second"
 ```
 </details>
-
-
 
 </details>
 
