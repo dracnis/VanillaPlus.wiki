@@ -88,7 +88,7 @@ Will send message with json features but more friendly user. I know Codecrafter4
 
 ```
  ...
-  BB: "[color=red]This is red[color=blue] and this is blue[/color] but this is red again[/color]"
+  BB: "[color=red]This is red[color=blue] this is blue[/color] but this is red[/color]"
 ```
 
 </details>
@@ -187,7 +187,9 @@ Will send message in console.
 
 ### `EFFECT` ( Powered )
 
-Will apply potion effect to receiver. Format is : `EFFECT_TYPE:DURATION:LEVEL:AMBIENT:PARTICLES`.
+Will apply potion effect to receiver.
+
+Format is : `EFFECT_TYPE:DURATION:LEVEL:AMBIENT:PARTICLES`.
 
 Note that I use level, not amplifier, that mean level 1 is level 1 not as minecraft where amplifier 1 mean level 2.
 
@@ -202,7 +204,9 @@ Note that I use level, not amplifier, that mean level 1 is level 1 not as minecr
 
 ### `NOTE` ( Powered )
 
-Will send sound to receiver. Format is : `SOUND:VOLUME:PITCH`.
+Will send sound to receiver.
+
+Format is : `SOUND:VOLUME:PITCH`.
 
 Note, is sound not a vanilla sound will send as access path sound, that'll do something only if client has custom texture-pack.
 
@@ -237,7 +241,9 @@ Note, if you don't send a title message after, the minecraft's mechanic do that 
 
 ### `TAB` ( Free )
 
-Will send header and footer to receiver. To split message you must put `\n\n`, text before will be header and after will be footer.
+Will send header and footer to receiver.
+
+To split message you must put `\n\n`, text before will be header and after will be footer.
 
 <details> 
   <summary>Example :</summary>
@@ -250,7 +256,9 @@ Will send header and footer to receiver. To split message you must put `\n\n`, t
 
 ### `TITLE` ( Free )
 
-Will send title to receiver. Format is : `FADE_IN:STAY:FADE_OUT:TITLE`
+Will send title to receiver.
+
+Format is : `FADE_IN:STAY:FADE_OUT:TITLE`
 
 Note, if you have send subtitle to receiver, it will be displayed for each next title until you send an empty subtitle. `FADE_IN`, `STAY` and `FADE_OUT` are in second.
 
