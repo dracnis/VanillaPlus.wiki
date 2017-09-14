@@ -683,7 +683,7 @@ Will replace `%[tag]_title_lore%` by the [tag]'s title's description.
 
 ## Message
 
-``message's path`` should return a string or a configuration section.
+``message's path`` can return a string for basic message ( message component `BASE` ).
 Example :
 
 ```
@@ -694,3 +694,107 @@ Will search translation on each language files like this :
 PLAYER:
  JOIN: "%VPP%&7%sender_prefix%%sender_name% &6 has joined !"
 ```
+
+``message's path`` can also return a section.
+
+<details> 
+  <summary>Type list</summary>
+
+### `BASE` ( Free )
+
+Common type, you'll use this one almost every time. Require node `TYPE` with `BASE` as value and list of message component type and with message as value.
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: BASE
+  NOTE: "ARROW_HIT:1:2"
+  ACTION: "This will be displayed in action's bar."
+```
+</details>
+
+### `CHANNEL` ( Powered )
+
+This type allow you edit receiver of message, can be useful sometimes. Require node `TYPE` with `CHANNEL` as value, `CHANNEL` with channel name as value, `REMOVE_SENDER` with true if you want remove sender from receiver list false otherwise and list of message component type and with message as value under `SUB` node.
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: CHANNEL
+  CHANNEL: STAFF
+  REMOVE_SENDER: true
+  SUB:
+   NOTE: "ARROW_HIT:1:2"
+   ACTION: "This will be displayed in staff's action's bar."
+```
+</details>
+
+### `DELAYED` ( Powered )
+
+This type allow you send delayed message, require `TYPE` with `DELAYED` as value, tick delay as node for other message.
+
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: DELAYED
+  0:
+   TYPE: BASE
+   NOTE: "ARROW_HIT:1:2"
+   ACTION: "First message displayed in action's bar."
+  20: "Second message displayed in chat"
+  50:
+   TYPE: CHANNEL
+   CHANNEL: STAFF
+   REMOVE_SENDER: false
+   SUB:
+    SUBTITLE: "This is third message subtitle."
+    TITLE: "10:20:10:&cHi staff, you can see this."
+```
+</details>
+
+### `MULTI` ( Powered )
+
+This type allow you send multiple message at same time, require `TYPE` with `MULTI` as value and node for other message.
+
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: MULTI
+  1:
+   TYPE: BASE
+   NOTE: "ARROW_HIT:1:2"
+   ACTION: "First message displayed in action's bar."
+  2: 
+   TYPE: BASE
+   NOTE: "ARROW_HIT:1:0.5"
+```
+</details>
+
+### `REPEAT` ( Powered )
+
+This type allow you send same message lots of time, require `TYPE` with `REPEAT` as value, `REPEAT_AMOUNT` with amount of repeat as value, `REPEAT_TIME` with amount of tick between two message and list of message component type and with message as value under `SUB` node.
+
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: REPEAT
+  REPEAT_AMOUNT: 10
+  REPEAT_TIME: 30
+  SUB:
+   ACTION: "This message will be displayed in action bar for 30 second"
+```
+</details>
+
+
+
+</details>
+
+*************
