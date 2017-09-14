@@ -38,6 +38,8 @@ You need specify which `TYPE` you want to use.
 ```
 If type is `BASE` you can remove it because it's default type, but since it don't change anything I suggest you to keep it ( I know in default file I don't keep it :P ).
 
+In addition of this, some message/message component have other, I'll specify which one in comment.
+
 <details> 
   <summary>Type list</summary>
 
@@ -80,8 +82,6 @@ This example will replace all `%currencytag%` with component at `FORMAT.CURRENCY
 
 </details>
 
-In addition of this, some message/message component have other, I'll specify which one in comment.
-
 *************
 
 ## ``Sender PlaceHolder``
@@ -101,10 +101,13 @@ Will replace `%[tag]_abso%` or `%[tag]_abso_[rate]%` by the [tag]'s absorption's
 
 The final amount is rounded with one value after dot, like `4.6`.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 You have %player_abso_0.5% absorption's heart.
 ```
+</details>
 
 ### `CURRENCY` ( Free )
 
@@ -112,19 +115,25 @@ Will replace `%[tag]_currency_[id]%` by [tag]'s currency's amount formatted.
 
 `[id]` is the id of currency.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 You have %player_currency_1%.
 ```
+</details>
 
 ### `ID` ( Free )
 
 Will replace `%[tag]_id%` by [tag]'s id. Id is also your position on server join.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Your the %player_id%° player on this server.
 ```
+</details>
 
 ### `LIFE` ( Powered )
 
@@ -134,28 +143,37 @@ Will replace `%[tag]_life%` or `%[tag]_life_[rate]%` by the [tag]'s health's amo
 
 The final amount is rounded with one value after dot, like `4.6`.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 You have %player_life_0.5% heart.
 ```
+</details>
 
 ### `NAME` ( Free )
 
 Will replace `%[tag]_name%` by the [tag]'s name or nickname if is nicknamed.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_name% and welcome on my server.
 ```
+</details>
 
 ### `PING` ( Powered )
 
 Will replace `%[tag]_ping%` by the [tag]'s ping in millisecond.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Your ping is %player_ping% ms.
 ```
+</details>
 
 ### `POS_X`, `POS_Y`, `POS_Z` ( Powered )
 
@@ -165,10 +183,13 @@ Will replace `%[tag]_pos_y%` by the [tag]'s y coordinate.
 
 Will replace `%[tag]_pos_z%` by the [tag]'s z coordinate.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 I know your location is x : %player_pos_x%, y : %player_pos_y% and z : %player_pos_z%.
 ```
+</details>
 
 ### `PREFIX` ( Free )
 
@@ -176,10 +197,13 @@ Will replace `%[tag]_prefix%` by the [tag]'s prefix if not nicknamed.
 
 Will replace `%[tag]_prefix_"[replacement]"%` by the [tag]'s prefix if not nicknamed or [replacement].
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_prefix_"you're nicknamed and you're nickname is : "%%player_name%.
 ```
+</details>
 
 ### `PREFIX_COLOR` ( Free )
 
@@ -189,28 +213,37 @@ Will replace `%[tag]_prefix_color_"[replacement]"%` by the [tag]'s prefix color 
 
 Prefix color is the two last char of prefix.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_prefix_color_"&8[&c-&8]&c"%%player_name%.
 ```
+</details>
 
 ### `REAL_NAME` ( Free )
 
 Will replace `%[tag]_real_name%` by the [tag]'s name even if nicknamed.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_real_name%.
 ```
+</details>
 
 ### `REAL_PREFIX` ( Free )
 
 Will replace `%[tag]_real_prefix%` by the [tag]'s prefix even if nicknamed.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_real_prefix%%player_real_name%.
 ```
+</details>
 
 ### `REAL_PREFIX_COLOR` ( Free )
 
@@ -218,28 +251,37 @@ Will replace `%[tag]_real_prefix_color%` by the [tag]'s prefix's color even if n
 
 Prefix color is the two last char of prefix.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_real_prefix_color%%player_real_name%.
 ```
+</details>
 
 ### `REAL_SUFFIX` ( Free )
 
 Will replace `%[tag]_real_suffix%` by the [tag]'s suffix even if nicknamed.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_real_suffix%%player_real_name%.
 ```
+</details>
 
 ### `REAL_SUFFIX_COLOR` ( Free )
 
 Will replace `%[tag]_real_suffix_color%` by the [tag]'s suffix's color even if nicknamed.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_real_suffix_color%%player_real_name%.
 ```
+</details>
 
 ### `STAT` ( Free )
 
@@ -247,29 +289,39 @@ Will replace `%[tag]_stat_[id]%` by [tag]'s stat's amount.
 
 `[id]` is the id of stat.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 You have %player_stat_1% kill, assuming stat '1' refer to player kill.
 ```
+</details>
+
 ### `STAT_SESSION` ( Free )
 
 Will replace `%[tag]_stat_session_[id]%` by [tag]'s stat session's amount.
 
 Session is determined by `KEEP_IN_MEMORY` time.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 You have %player_stat_session_1% kill this session, assuming stat '1' refer to player kill.
 ```
+</details>
 
 ### `SETTING` ( Free )
 
 Will replace `%[tag]_setting_[name]%` by [tag]'s setting's state.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Your mp are %player_setting_MP%.
 ```
+</details>
 
 ### `SUFFIX` ( Free )
 
@@ -277,10 +329,13 @@ Will replace `%[tag]_suffix%` by the [tag]'s suffix if not nicknamed.
 
 Will replace `%[tag]_suffix_"[replacement]"%` by the [tag]'s suffix if not nicknamed or [replacement].
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_name%%player_suffix_"&7 <== this guy is nicknamed"%.
 ```
+</details>
 
 ### `SUFFIX_COLOR` ( Free )
 
@@ -290,10 +345,64 @@ Will replace `%[tag]_suffix_color_"[replacement]"%` by the [tag]'s suffix color 
 
 Suffix color is the two last char of prefix.
 
-Example :
+<details> 
+  <summary>Example :</summary>
+
 ```
 Hi %player_name%%player_suffix_color_"&8[&c<&7-&8]&c"%.
 ```
+</details>
+
+### `TITLE_NAME` ( Free )
+
+Will replace `%[tag]_title_name%` by the [tag]'s title's name.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_title_name%%player_name%.
+```
+</details>
+
+### `TITLE_AMOUNT` ( Free )
+
+Will replace `%[tag]_title_amount_[value]%` by the [tag]'s title's amount.
+
+`[value]` is title's rank, if 0 count all owned title.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_title_amount_0% title including %player_title_amount_1% in rank 1.
+```
+</details>
+
+### `TITLE_NAME_FORM` ( Free )
+
+Will replace `%[tag]_title_name_form%` by the [tag]'s title's name with prefix and suffix used in `Title.yml`.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_title_name_form%%player_name%.
+```
+</details>
+
+### `TITLE_DESCRIPTION` ( Free )
+
+Will replace `%[tag]_title_lore%` by the [tag]'s title's description.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+%player_title_name_form% -> %player_title_lore%.
+```
+</details>
+
 </details>
 
 *************
