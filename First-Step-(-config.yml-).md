@@ -6,7 +6,7 @@ Please note that the configuration does not automatically update when new option
 
 ## Index
 
-* [Language](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#languages-configuration)
+* [Language](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#language-configuration)
 * [Menu](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#menu-configuration)
 * [Message component](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#message-component-configuration)
 * [Player](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#player-configuration)
