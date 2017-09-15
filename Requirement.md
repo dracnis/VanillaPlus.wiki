@@ -276,8 +276,6 @@ This allow you require a specific server language.
 
 `LANG` is the language code required.
 
-`KEEP` if true just require some level, if false will take you level each time you perform action.
-
 **PlaceHolder**
 
 `%lang%` name of language in his own language ( français, english, ... ) .
@@ -298,6 +296,8 @@ This allow you require a specific server language.
 This'll check if your current title is same as required.
 
 `AMOUNT` is the amount of level required.
+
+`KEEP` if true just require some level, if false will take you level each time you perform action.
 
 **PlaceHolder**
 
@@ -376,15 +376,13 @@ This'll check if your session stat is enough. The session stat is your state sin
  AMOUNT: 12354 # Why not ?
  KEEP: true
  NAME_PATH: STAT.1
- FORMAT: FORMAT.SESSION_STAT
+ FORMAT: FORMAT.SESSION_STAT.1
 ```
 </details>
 
 ## `SLOT` ( Powered )
 
 This'll check if you have enough free slot in your inventory.
-
-`RANDOM` is the max value of this random.
 
 `AMOUNT` is the minimum amount required. 
 
@@ -399,9 +397,8 @@ This'll check if you have enough free slot in your inventory.
 
 ```
 ...
- TYPE: RANDOM
- RANDOM: 200
- AMOUNT: 99
+ TYPE: SLOT
+ AMOUNT: 2
  FORMAT: FORMAT.SLOT
 ```
 </details>
@@ -439,7 +436,7 @@ This'll check if your stat is enough.
  KEEP: false
  RESET: true
  NAME_PATH: STAT.1
- FORMAT: FORMAT.STAT
+ FORMAT: FORMAT.STAT.1
 ```
 </details>
 
@@ -463,15 +460,13 @@ This'll check if you have a specific title.
  TYPE: TITLE
  ID: 1
  KEEP: true
- FORMAT: FORMAT.TITLE
+ FORMAT: FORMAT.TITLE.1
 ```
 </details>
 
 ## `TITLE_AMOUNT` ( Powered )
 
-This'll check if your current title is same as required.
-
-`ID` is the title's id.
+This'll check if you have enough title.
 
 `LEVEL` is the title level required, see title page for more information. If set to 0 count all title.
 
@@ -489,7 +484,6 @@ This'll check if your current title is same as required.
 ```
 ...
  TYPE: TITLE_AMOUNT
- ID: 1
  LEVEL: 4
  AMOUNT: 2
  FORMAT: FORMAT.TITLE_AMOUNT
@@ -516,7 +510,7 @@ This'll check if your current title is same as required.
  TYPE: TITLE_CURRENT
  ID: 1
  KEEP: true
- FORMAT: FORMAT.TITLE_CURRENT
+ FORMAT: FORMAT.TITLE_CURRENT.1
 ```
 </details>
 
