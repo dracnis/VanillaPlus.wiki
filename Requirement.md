@@ -112,9 +112,9 @@ Will try if player is sneak.
 
 Will try if player sprint.
 
-******
-
 </details>
+
+******
 
 Take back your `Requirement.yml` file, you should see `SETTINGS` and `SIMPLE_REQUIREMENT_LIST`, now just take `SIMPLE_REQUIREMENT_LIST` will go back on `SETTINGS` later.
 
@@ -138,12 +138,25 @@ Note for smaller explanation, all IRequirement in this list have :
 
 `FORMAT` is message component's path for the format.
 
-*** PlaceHolder ***
+**PlaceHolder**
 
 `%state%` for the current state.
 
 <details> 
   <summary>Type list</summary>
+
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/Requirement#currency--free-)
+* [Item](https://github.com/dracnis/VanillaPlus/wiki/Requirement#item--powered-)
+* [Item Extra](https://github.com/dracnis/VanillaPlus/wiki/Requirement#item_extra--powered-)
+* [Lang](https://github.com/dracnis/VanillaPlus/wiki/Requirement#lang--powered-)
+* [Level](https://github.com/dracnis/VanillaPlus/wiki/Requirement#level--powered-)
+* [Random](https://github.com/dracnis/VanillaPlus/wiki/Requirement#random--powered-)
+* [Session Stat](https://github.com/dracnis/VanillaPlus/wiki/Requirement#session_stat--powered-)
+* [Slot](https://github.com/dracnis/VanillaPlus/wiki/Requirement#slot--powered-)
+* [Stat](https://github.com/dracnis/VanillaPlus/wiki/Requirement#stat--free-)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title--free-)
+* [Title Amount](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title_amount--powered-)
+* [Title Current](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title_current--powered-)
 
 ## `CURRENCY` ( Free )
 
