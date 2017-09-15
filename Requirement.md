@@ -1,0 +1,339 @@
+The most powerful permission system ever created, you can edit all requirement, basic plugin check for player permission, that's mean each time you try some action, plugin will read all your permission to check if you have required one.
+
+Furthermore, in basic plugin you can't edit permission moreover, on the basic plugins you can not edit the permissions thus creating them unnecessarily. All permissions that all players have are useless and slow down the server. With this system you can make the actions allowed by all players lack of verification.
+
+Finally, the requirements are not necessarily permissions and are compatible with logical expressions.
+
+## First step
+
+If you don't need complex requirement or want use only permission you only need to know this.
+
+In your `Requirement.yml` file you have `REQUIREMENT_LIST`, in this node you can create alias for requirement like this :
+
+```
+...
+ #This is your alias
+ ADMIN: # Your requirement here
+```
+Since we use easy requirement system for now this is more precise :
+
+```
+...
+ ADMIN: "group.admin"
+```
+
+With this, every time you want allow admin to use something you just need to do right `ADMIN` as requirement, it gonna check if you have the `group.admin` permission, it's useful because if you want change permission for `ADMIN` you don't need to replace it everywhere.
+
+But you could do simplest than this, you can write `group.admin` each time instead of `ADMIN` since `ADMIN` is an alias for `group.admin`
+
+Note if you write this : `ADMIN: minecraft.command.teleport` `ADMIN` will be the alias of `minecraft.command.teleport`.
+
+## Little further
+
+Still here ? Nice, if you want you can use logical expression for requirement.
+
+If you have this:
+
+```
+REQUIREMENT_LIST:
+ ADMIN: "group.admin"
+ FONDA: "group.fonda"
+ MODO: "group.modo"
+ PREMIUM: "group.premium"
+ DEV: "group.dev"
+```
+
+And you want add a requirement to check if player is in staff group, you can add a `staff` permission to each group or create a `STAFF` alias like this :
+
+```
+...
+ STAFF: ADMIN || FONDA || MODO || DEV
+```
+What I recommend is if you have lot of group to test or lot of permission in each group, it's better to add the `staff` permission in each group, but if you improved you permission with this plugin you can do like this.
+
+Note: In logical expression you can use only already declared alias otherwise it'll be considered as a vanilla permission.
+
+Example:
+
+```
+ ADMIN: "group.admin"
+ FONDA: "group.fonda"
+ MODO: "group.modo"
+ PREMIUM: "group.premium"
+ STAFF: ADMIN || FONDA || MODO || DEV
+ DEV: "group.dev"
+```
+Gonna try of you have `group.admin` permission or `group.fonda` premission or `group.modo` permission or `dev` permission since `DEV` isn't already declared.
+
+## Simple requirement
+
+Still here ?
+
+Yeah I called this "Simple requirement" but they aren't easy for everyone.
+
+**First of all, what's simple requirement ?**
+
+Good question, the simple requirement are requirement you can configure except for the display. Like `NICK`, so you can always use `NICK` as alias to try if player is nicknamed or not. As example you can see on `config.yml` this line :
+
+```
+MESSAGE_REQUIREMENT: PREMIUM && !NICK
+```
+That mean if you're premium and aren't nicknamed,  server will display you joined.
+
+
+<details> 
+  <summary>Type list</summary>
+
+### `BLOCK` ( Powered )
+
+Will try if player is blocking.
+
+### `FALL` ( Powered )
+
+Will try if player fall.
+
+### `NICK` ( Free )
+
+Will try if player is nicknamed.
+
+### `PICKUP` ( Powered )
+
+Will try if player can pickup items ( plugin can edit it or game mode 3 ).
+
+### `SLEEP` ( Powered )
+
+Will try if player is sleeping.
+
+### `SNEAK` ( Powered )
+
+Will try if player is sneak.
+
+### `SPRINT` ( Powered )
+
+Will try if player sprint.
+
+******
+
+</details>
+
+Take back your `Requirement.yml` file, you should see `SETTINGS` and `SIMPLE_REQUIREMENT_LIST`, now just take `SIMPLE_REQUIREMENT_LIST` will go back on `SETTINGS` later.
+
+Each node represent a simple requirement with message component's path as value, this message component will be used if you want display the requirement like in achievement icon but we'll go back later with this and have `%state%` and `%state_short%` as placeholder.
+
+## IRequirement
+
+All requirement have zero or more IRequirement, each Irequirement have they own placeholder for format and they own configuration.
+
+
+<details> 
+  <summary>Type list</summary>
+
+## `CURRENCY` ( Free )
+
+This allow you require some money.
+
+`ID` is the currency id.
+
+`KEEP` if true just require some money, if false will take you money each time you perform action.
+
+`AMOUNT` the amount of money required, if less than 0 `KEEP` is always true.
+
+`FORMAT` is message component's path for the format.
+
+**PlaceHolder**
+
+`%current%` show you current amount of this currency.
+
+`%current_form%` show you current amount of this currency formatted.
+
+`%required%` show required amount.
+
+`%required_form%` show you required amount formatted.
+
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: CURRENCY
+ ID: 1
+ KEEP: false
+ AMOUNT: 10000
+ #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
+ FORMAT: FORMAT.CURRENCY.1
+```
+</details>
+
+## `ITEM` ( Powered )
+
+This allow you require some item.
+
+`MATERIAL` is the item material required.
+
+`NAME_PATH` is message component's path, allow you to translate name on format.
+
+`KEEP` if true just require some item, if false will take you item each time you perform action.
+
+`META` if true special item can be used ( like renamed, enchanted, ... ).
+
+`AMOUNT` the amount of item required, if less than 0 `KEEP` is always true.
+
+`DATA` the item's data, if -1 data are ignored.
+
+`FORMAT` is message component's path for the format.
+
+**PlaceHolder**
+
+`%current%` show you current amount of this item.
+
+`%required%` show required amount.
+
+`%name%` show item name translated.
+
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: ITEM
+ MATERIAL: wool
+ NAME_PATH: MATERIAL.WOOL
+ KEEP: false
+ META: false
+ AMOUNT: 64
+ DATA: -1
+ #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
+ FORMAT: FORMAT.ITEM.1
+```
+</details>
+
+## `ITEM_EXTRA` ( Powered )
+
+This allow you require some item.
+
+`EXTRA` is the `EXTRA_TYPE` required in item nbt.
+
+`NAME_PATH` is message component's path, allow you to translate name on format.
+
+`KEEP` if true just require some item, if false will take you item each time you perform action.
+
+`AMOUNT` the amount of item required, if less than 0 `KEEP` is always true.
+
+`FORMAT` is message component's path for the format.
+
+**PlaceHolder**
+
+`%current%` show you current amount of this item.
+
+`%required%` show required amount.
+
+`%name%` show item name translated.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: ITEM_EXTRA
+ EXTRA: "olddiamond"
+ NAME_PATH: MATERIAL.olddiamond
+ KEEP: false
+ AMOUNT: 8
+ #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
+ FORMAT: FORMAT.ITEM_EXTRA.1
+```
+</details>
+
+## `LANG` ( Powered )
+
+This allow you require a specific server language.
+
+`LANG` is the language code required.
+
+`FORMAT` is message component's path for the format.
+
+**PlaceHolder**
+
+`%lang%` name of language in his own language ( français, english, ... ) .
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: LANG
+ LANG: fr_FR
+ #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
+ FORMAT: FORMAT.LANG.1
+```
+</details>
+
+## `RANDOM` ( Powered )
+
+This allow add some random on your requirement.
+
+`RANDOM` is the max value of this random.
+
+`AMOUNT` is the minimum value required. You have `AMOUNT`/`RANDOM` chance to have this requirement.
+
+`FORMAT` is message component's path for the format.
+
+**PlaceHolder**
+
+`%min%` represent `AMOUNT` field.
+
+`%max%` represent `RANDOM` field.
+
+`%percent%` represent percent of success.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: RANDOM
+ RANDOM: 200
+ AMOUNT: 99
+ FORMAT: FORMAT.RANDOM
+```
+</details>
+
+## `SLOT` ( Powered )
+
+This'll check if you have enough free slot in your inventory.
+
+`RANDOM` is the max value of this random.
+
+`AMOUNT` is the minimum value required. You have `AMOUNT`/`RANDOM` chance to have this requirement.
+
+`FORMAT` is message component's path for the format.
+
+**PlaceHolder**
+
+`%min%` represent `AMOUNT` field.
+
+`%max%` represent `RANDOM` field.
+
+`%percent%` represent percent of success.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: RANDOM
+ RANDOM: 200
+ AMOUNT: 99
+ FORMAT: FORMAT.RANDOM
+```
+</details>
+
+</details>
+
+
+## `FORMAT_LIST`
+
+## `REQUIREMENT_LIST`
+
