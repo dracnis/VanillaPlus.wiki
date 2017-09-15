@@ -118,12 +118,29 @@ Will try if player sprint.
 
 Take back your `Requirement.yml` file, you should see `SETTINGS` and `SIMPLE_REQUIREMENT_LIST`, now just take `SIMPLE_REQUIREMENT_LIST` will go back on `SETTINGS` later.
 
-Each node represent a simple requirement with message component's path as value, this message component will be used if you want display the requirement like in achievement icon but we'll go back later with this and have `%state%` and `%state_short%` as placeholder.
+Each node represent a simple requirement with message component's path as value, this message component will be used if you want display the requirement with this, like in achievement icon but we'll go back later, and have `%state%` as placeholder.
+
+Now look in `SETTINGS`, you have `OWN` and `LACK` for message component's path, the `%state%` will be replaced by `OWN` value if you have the requirement otherwise by `LACK` value.
+
+`PERMISSION` is format for permission requirement with `%state%` for the state and `%permission%` for the name of the permission.
+
+`AND` is format for AND requirement with `%state%` for the state, `%and1%` for the first requirement and  `%and2%` for the second requirement.
+
+`OR` is format for OR requirement with `%state%` for the state, `%or1%` for the first requirement and  `%or2%` for the second requirement.
+
+`NOT` is format for NOT requirement with `%state%` for the state, `%not%` for the requirement.
 
 ## IRequirement
 
 All requirement have zero or more IRequirement, each Irequirement have they own placeholder for format and they own configuration.
 
+Note for smaller explanation, all IRequirement in this list have :
+
+`FORMAT` is message component's path for the format.
+
+*** PlaceHolder ***
+
+`%state%` for the current state.
 
 <details> 
   <summary>Type list</summary>
@@ -137,8 +154,6 @@ This allow you require some money.
 `KEEP` if true just require some money, if false will take you money each time you perform action.
 
 `AMOUNT` the amount of money required, if less than 0 `KEEP` is always true.
-
-`FORMAT` is message component's path for the format.
 
 **PlaceHolder**
 
@@ -177,11 +192,9 @@ This allow you require some item.
 
 `META` if true special item can be used ( like renamed, enchanted, ... ).
 
-`AMOUNT` the amount of item required, if less than 0 `KEEP` is always true.
+`AMOUNT` the amount of item required.
 
 `DATA` the item's data, if -1 data are ignored.
-
-`FORMAT` is message component's path for the format.
 
 **PlaceHolder**
 
@@ -219,9 +232,7 @@ This allow you require some item.
 
 `KEEP` if true just require some item, if false will take you item each time you perform action.
 
-`AMOUNT` the amount of item required, if less than 0 `KEEP` is always true.
-
-`FORMAT` is message component's path for the format.
+`AMOUNT` the amount of item required.
 
 **PlaceHolder**
 
@@ -252,7 +263,7 @@ This allow you require a specific server language.
 
 `LANG` is the language code required.
 
-`FORMAT` is message component's path for the format.
+`KEEP` if true just require some level, if false will take you level each time you perform action.
 
 **PlaceHolder**
 
@@ -265,8 +276,32 @@ This allow you require a specific server language.
 ...
  TYPE: LANG
  LANG: fr_FR
- #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: FORMAT.LANG.1
+ FORMAT: FORMAT.LANG
+```
+</details>
+
+## `LEVEL` ( Powered )
+
+This'll check if your current title is same as required.
+
+`AMOUNT` is the amount of level required.
+
+**PlaceHolder**
+
+`%current%` show you current amount of this stat.
+
+`%required%` show required amount.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: LEVEL
+ ID: 1
+ KEEP: true
+ AMOUNT: 255
+ FORMAT: FORMAT.LEVEL.1
 ```
 </details>
 
@@ -278,8 +313,6 @@ This allow add some random on your requirement.
 
 `AMOUNT` is the minimum value required. You have `AMOUNT`/`RANDOM` chance to have this requirement.
 
-`FORMAT` is message component's path for the format.
-
 **PlaceHolder**
 
 `%min%` represent `AMOUNT` field.
@@ -297,6 +330,40 @@ This allow add some random on your requirement.
  RANDOM: 200
  AMOUNT: 99
  FORMAT: FORMAT.RANDOM
+```
+</details>
+
+## `SESSION_STAT` ( Powered )
+
+This'll check if your session stat is enough. The session stat is your state since your load, can change if you edit `KEEP_IN_MEMORY` in `config.yml`.
+
+`ID` is the stat's id.
+
+`AMOUNT` is the minimum value required. 
+
+`KEEP` if true just require the stat, if false will take you stat each time you perform action.
+
+`NAME_PATH` is message component's path, allow you to translate name on format.
+
+**PlaceHolder**
+
+`%name%` will be replaced by `NAME_PATH`'s value.
+
+`%current%` show you current amount of this session stat.
+
+`%required%` show required amount.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: SESSION_STAT
+ ID: 1
+ AMOUNT: 12354 # Why not ?
+ KEEP: true
+ NAME_PATH: STAT.1
+ FORMAT: FORMAT.SESSION_STAT
 ```
 </details>
 
@@ -306,17 +373,13 @@ This'll check if you have enough free slot in your inventory.
 
 `RANDOM` is the max value of this random.
 
-`AMOUNT` is the minimum value required. You have `AMOUNT`/`RANDOM` chance to have this requirement.
-
-`FORMAT` is message component's path for the format.
+`AMOUNT` is the minimum amount required. 
 
 **PlaceHolder**
 
-`%min%` represent `AMOUNT` field.
+`%current%` show you current amount of free slot.
 
-`%max%` represent `RANDOM` field.
-
-`%percent%` represent percent of success.
+`%required%` show required amount.
 
 <details> 
   <summary>Example</summary>
@@ -326,14 +389,125 @@ This'll check if you have enough free slot in your inventory.
  TYPE: RANDOM
  RANDOM: 200
  AMOUNT: 99
- FORMAT: FORMAT.RANDOM
+ FORMAT: FORMAT.SLOT
+```
+</details>
+
+## `STAT` ( Free )
+
+This'll check if your stat is enough.
+
+`ID` is the stat's id.
+
+`AMOUNT` is the minimum value required. 
+
+`KEEP` if true just require the stat, if false will take you stat each time you perform action.
+
+`RESET` if `KEEP` is true this one can't otherwise if this one is true will reset the stat each time you perform action.
+
+`NAME_PATH` is message component's path, allow you to translate name on format.
+
+**PlaceHolder**
+
+`%name%` will be replaced by `NAME_PATH`'s value.
+
+`%current%` show you current amount of this stat.
+
+`%required%` show required amount.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: STAT
+ ID: 1
+ AMOUNT: 12354 # Why not ?
+ KEEP: false
+ RESET: true
+ NAME_PATH: STAT.1
+ FORMAT: FORMAT.STAT
+```
+</details>
+
+## `TITLE` ( Free )
+
+This'll check if you have a specific title.
+
+`ID` is the title's id.
+
+`KEEP` if true just require the title, if false will take you title each time you perform action.
+
+**PlaceHolder**
+
+`%name%` will be replaced by title's name.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: TITLE
+ ID: 1
+ KEEP: true
+ FORMAT: FORMAT.TITLE
+```
+</details>
+
+## `TITLE_AMOUNT` ( Powered )
+
+This'll check if your current title is same as required.
+
+`ID` is the title's id.
+
+`LEVEL` is the title level required, see title page for more information. If set to 0 count all title.
+
+`AMOUNT` is the amount of title required.
+
+**PlaceHolder**
+
+`%current%` show you current amount of this stat.
+
+`%required%` show required amount.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: TITLE_AMOUNT
+ ID: 1
+ LEVEL: 4
+ AMOUNT: 2
+ FORMAT: FORMAT.TITLE_AMOUNT
+```
+</details>
+
+## `TITLE_CURRENT` ( Powered )
+
+This'll check if your current title is same as required.
+
+`ID` is the title's id.
+
+`KEEP` if true just require the title, if false will take you title each time you perform action.
+
+**PlaceHolder**
+
+`%name%` will be replaced by title's name.
+
+<details> 
+  <summary>Example</summary>
+
+```
+...
+ TYPE: TITLE_CURRENT
+ ID: 1
+ KEEP: true
+ FORMAT: FORMAT.TITLE_CURRENT
 ```
 </details>
 
 </details>
-
-
-## `FORMAT_LIST`
 
 ## `REQUIREMENT_LIST`
 
