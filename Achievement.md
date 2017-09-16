@@ -2,7 +2,11 @@ This plugin allow you create some achievement. This is inside your `Achievement.
 
 ## `SETTINGS`
 
-Here are the settings for the achievements. This is under settings section.
+Here are the settings for the achievements.
+
+Note, if id is negative, the achievement will reset if player is unloaded ( can create kind of quest ).
+
+This is under settings section.
 
 ```
 SETTINGS:
