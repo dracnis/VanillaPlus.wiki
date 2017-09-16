@@ -528,18 +528,18 @@ Example :
 REQUIREMENT_LIST:
  PREMIUM: "group.premium"
  WHITELIST:
-  whl1:
+  whl:
    TYPE: CURRENCY
-   ID: 1
+   ID: 2
    KEEP: false
    AMOUNT: 1
    FORMAT: FORMAT.CURRENCY.1
-  whl2:
+  coin:
    TYPE: CURRENCY
    ID: 1
    KEEP: false
-   AMOUNT: 2
+   AMOUNT: 2000
    FORMAT: FORMAT.CURRENCY.1
   ADMIN: "group.premium"
-  RULE: ADMIN || ( PREMIUM && whl1 ) || whl2
+  RULE: ADMIN || ( whl && ( PREMIUM || coin ) )
 ```
