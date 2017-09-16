@@ -478,6 +478,8 @@ Will replace `%[tag]_prefix%` by the [tag]'s prefix if not nicknamed.
 
 Will replace `%[tag]_prefix_"[replacement]"%` by the [tag]'s prefix if not nicknamed or [replacement].
 
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
 <details> 
   <summary>Example :</summary>
 
@@ -491,6 +493,8 @@ Hi %player_prefix_"you're nicknamed and you're nickname is : "%%player_name%.
 Will replace `%[tag]_prefix_color%` by the [tag]'s prefix color if not nicknamed.
 
 Will replace `%[tag]_prefix_color_"[replacement]"%` by the [tag]'s prefix color if not nicknamed or [replacement].
+
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
 
 Prefix color is the two last char of prefix.
 
@@ -610,6 +614,8 @@ Will replace `%[tag]_suffix%` by the [tag]'s suffix if not nicknamed.
 
 Will replace `%[tag]_suffix_"[replacement]"%` by the [tag]'s suffix if not nicknamed or [replacement].
 
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
 <details> 
   <summary>Example :</summary>
 
@@ -624,6 +630,7 @@ Will replace `%[tag]_suffix_color%` by the [tag]'s suffix color if not nicknamed
 
 Will replace `%[tag]_suffix_color_"[replacement]"%` by the [tag]'s suffix color if not nicknamed or [replacement].
 
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
 Suffix color is the two last char of prefix.
 
 <details> 
@@ -662,13 +669,17 @@ You have %player_title_amount_0% title including %player_title_amount_1% in rank
 
 ### `TITLE_NAME_FORM` ( Free )
 
-Will replace `%[tag]_title_name_form%` by the [tag]'s title's name with prefix and suffix used in `Title.yml`.
+Will replace `%"[prefix]"_[tag]_title_name_form_"[suffix]"%` by the [tag]'s title's name with prefixed by [prefix] and suffixed by [suffix].
+
+Note, prefix can't have `"_` inside you still can do something like this if you need it `&7"&7_` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+Note, suffix can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
 
 <details> 
   <summary>Example :</summary>
 
 ```
-Hi %player_title_name_form%%player_name%.
+Hi %"&8["_player_title_name_form_"&8]"%%player_name%.
 ```
 </details>
 
