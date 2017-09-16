@@ -356,11 +356,9 @@ This'll check if your session stat is enough. The session stat is your state sin
 
 `KEEP` if true just require the stat, if false will take you stat each time you perform action.
 
-`NAME_PATH` is message component's path, allow you to translate name on format.
-
 **PlaceHolder**
 
-`%name%` will be replaced by `NAME_PATH`'s value.
+`%name%` will be replaced by the stat's name.
 
 `%current%` show you current amount of this session stat.
 
@@ -375,7 +373,6 @@ This'll check if your session stat is enough. The session stat is your state sin
  ID: 1
  AMOUNT: 12354 # Why not ?
  KEEP: true
- NAME_PATH: STAT.1
  FORMAT: FORMAT.SESSION_STAT.1
 ```
 </details>
@@ -415,8 +412,6 @@ This'll check if your stat is enough.
 
 `RESET` if `KEEP` is true this one can't otherwise if this one is true will reset the stat each time you perform action.
 
-`NAME_PATH` is message component's path, allow you to translate name on format.
-
 **PlaceHolder**
 
 `%name%` will be replaced by `NAME_PATH`'s value.
@@ -435,7 +430,6 @@ This'll check if your stat is enough.
  AMOUNT: 12354 # Why not ?
  KEEP: false
  RESET: true
- NAME_PATH: STAT.1
  FORMAT: FORMAT.STAT.1
 ```
 </details>
