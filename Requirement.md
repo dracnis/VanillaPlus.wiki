@@ -543,3 +543,5 @@ REQUIREMENT_LIST:
   ADMIN: "group.premium"
   RULE: ADMIN || ( whl && ( PREMIUM || coin ) )
 ```
+
+Note, if your `ADMIN`, since it is the first requirement and it may be the only, you'll not lose currency. Otherwise if you're `PREMIUM` you'll not pay for coin but still pay for white-list.
