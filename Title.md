@@ -80,10 +80,11 @@ The node is the id of the title, it's a number. Note, for faster save each missi
  <summary>Example</summary>
 
 ```
-1:
- NAME_PATH: TITLE.1.NAME
- LORE_PATH: TITLE.1.LORE
- LEVEL: 2
+...
+ 1:
+  NAME_PATH: TITLE.1.NAME
+  LORE_PATH: TITLE.1.LORE
+  LEVEL: 2
 ```
 
 </details>
