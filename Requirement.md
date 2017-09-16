@@ -516,5 +516,30 @@ This'll check if your current title is same as required.
 
 </details>
 
-## `REQUIREMENT_LIST`
+## Complex requirement
 
+Now you know all the basics, you can create complex requirement. To do this you need create node of IRequirement, you also can use simple requirement.
+
+You can add a `RULE` node to apply some logical expression with nodes as key or alias of already created Requirement, if not set will require all IRequirement in this requirement.
+
+Example :
+
+```
+REQUIREMENT_LIST:
+ PREMIUM: "group.premium"
+ WHITELIST:
+  whl1:
+   TYPE: CURRENCY
+   ID: 1
+   KEEP: false
+   AMOUNT: 1
+   FORMAT: FORMAT.CURRENCY.1
+  whl2:
+   TYPE: CURRENCY
+   ID: 1
+   KEEP: false
+   AMOUNT: 2
+   FORMAT: FORMAT.CURRENCY.1
+  ADMIN: "group.premium"
+  RULE: ADMIN || ( PREMIUM && whl1 ) || whl2
+```
