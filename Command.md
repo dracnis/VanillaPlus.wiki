@@ -113,7 +113,7 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
  channelstaff:
   TYPE: CHANNEL_SET
   DESCRIPTION: COMMAND.CHANNELSTAFF.DESCRIPTION
-  USAGE: COMMAND.DEFAULT_USAGE
+  USAGE: COMMAND..CHANNELSTAFF.USAGE
   REQUIREMENT: STAFF
   TAKE_REQUIREMENT: false
   ALIASES:
