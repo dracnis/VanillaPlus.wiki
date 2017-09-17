@@ -68,6 +68,8 @@ This channel will send message only to player who listen it.
 
 `ALLOW_OUT` default false, if true player will can talk in broadcast with `!` or `*`, if ALLOW_OUT and ALLOW_IN are false channel is muted.
 
+`TRY_OUT` default false, if true instead of getting alone message, will first try if can send message in broadcast.
+
 `MIN_CHAR` default 2, the amount of char required to send the message.
 
 `ALONE` message's path, will send to players who talk alone. `sender` as [tag] for sender placeholder.
@@ -103,6 +105,7 @@ This channel will send message only to player who listen it.
   TYPE: BASE
   ALLOW_OUT: true
   ALLOW_IN: true
+  TRY_OUT: false
   MIN_CHAR: 1
   JOIN: "CHANNEL.STAFF.JOIN"
   LEAVE: "CHANNEL.STAFF.LEAVE"
@@ -133,6 +136,7 @@ This channel will send message to all player every time.
   TYPE: GLOBAL
   ALLOW_OUT: true
   ALLOW_IN: true
+  TRY_OUT: false
   MIN_CHAR: 1
   JOIN: "CHANNEL.GLOBAL.JOIN"
   LEAVE: "CHANNEL.GLOBAL.LEAVE"
@@ -163,6 +167,7 @@ This channel will send message only to sender.
   TYPE: PRIVATE
   ALLOW_OUT: true
   ALLOW_IN: true
+  TRY_OUT: false
   MIN_CHAR: 1
   JOIN: "CHANNEL.PRIVATE.JOIN"
   LEAVE: "CHANNEL.PRIVATE.LEAVE"
@@ -197,6 +202,7 @@ This channel will send message only to nearby players.
   TYPE: PROXIMITY
   ALLOW_OUT: true
   ALLOW_IN: true
+  TRY_OUT: false
   MIN_CHAR: 1
   DISTANCE: 16
   IGNORE_WORLD: false
@@ -229,6 +235,7 @@ This channel will send message to player member of same vanilla team.
   TYPE: TEAM
   ALLOW_OUT: true
   ALLOW_IN: true
+  TRY_OUT: false
   MIN_CHAR: 1
   JOIN: "CHANNEL.TEAM.JOIN"
   LEAVE: "CHANNEL.TEAM.LEAVE"
