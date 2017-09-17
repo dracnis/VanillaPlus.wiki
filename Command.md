@@ -56,6 +56,8 @@ COMMAND_LIST:
  ...
 ```
 
+The node name is the name of the command.
+
 Each command have those node :
 
 `DESCRIPTION` is message component's path, used in /help.
@@ -68,3 +70,68 @@ Each command have those node :
 
 `NO_REQUIREMENT` this message will be sent if you don't have requirement to perform this command. Note if not set will send `SETTINGS.NO_REQUIREMENT` value.
 
+`ALIASES` is a list of value used as alias for this command.
+
+<details>
+<summary>Type list</summary>
+
+### `CHANNEL_SET`
+
+This command allow you to edit your channel's settings.
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because settings don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`ALREADY_OTHER` is message's path of message sent to sender as result if successfully executed to other player, 'receiver' for receiver placeholder.
+
+`ALREADY_TO`is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`CHANNEL` the id of channel, log if invalid.
+
+`SWITCH` default false, if true next nodes are useless, you'll switch your channel status ( join if not in otherwise leave )
+
+`LEAVE` default false, if true next nodes are useless, you'll leave the channel.
+
+`JOIN` default false, if true, you'll join the channel.
+
+`SET` default false, if true you'll talk in this channel.
+
+Note, if you join a channel that only mean you can hear in this channel. If `SWITCH`, `LEAVE`, `JOIN` and `SET` are false will log an error.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ channelstaff:
+  TYPE: CHANNEL_SET
+  DESCRIPTION: COMMAND.CHANNELSTAFF.DESCRIPTION
+  USAGE: COMMAND.DEFAULT_USAGE
+  REQUIREMENT: STAFF
+  TAKE_REQUIREMENT: false
+  ALIASES:
+   - chnlstf
+  SUCCESS: COMMAND.CHANNELSTAFF.SUCCESS
+  ALREADY: COMMAND.CHANNELSTAFF.ALREADY
+  OTHER_REQUIREMENT: ADMIN
+  SUCCESS_OTHER: COMMAND.CHANNELSTAFF.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.CHANNELSTAFF.SUCCESS_TO
+  ALREADY_OTHER: COMMAND.CHANNELSTAFF.ALREADY_OTHER
+  ALREADY_TO: COMMAND.CHANNELSTAFF.ALREADY_TO
+  CHANNEL: STAFF
+  SWITCH: false
+  LEAVE: false
+  JOIN: true
+  SET: true
+```
+
+</details>
+
+</details>
