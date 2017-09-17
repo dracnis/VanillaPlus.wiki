@@ -4,8 +4,6 @@ This plugin allow you create some achievement. This is inside your `Achievement.
 
 Here are the settings for the achievements.
 
-Note, if id is negative, the achievement will reset if player is unloaded ( can create kind of quest ).
-
 This is under settings section.
 
 ```
@@ -29,6 +27,8 @@ Should try to unlock achievement when player join ?
 This is achievement display for achievement icon. Each node is an id usable in achievement icon.
 
 This is under display section.
+
+Note, the id must be between 1 and 127 inclusive ( should be large enough in a server ).
 
 ```
 DISPLAY:
@@ -82,7 +82,9 @@ ACHIEVEMENT_LIST:
 
 Each achievement are created like this:
 
-The node is the id of the achievement, it's a number. Note, for faster save each missing number will be added to the storage table. If you have lower than 1 or bigger than 32,767 the node will be ignored. ( I think 32,767 achievements in a server is large enough ).
+The node is the id of the achievement, it's a number. Note, for faster save each missing number will be added to the storage table. If you have lower than 32,767, equals to 0 or bigger than 32,767 the node will be ignored. ( I think 32,767 achievements in a server is large enough ).
+
+Note, if id is negative, the achievement will reset if player is unloaded ( can create kind of quest ).
 
 `NAME_PATH` is message component's path, link to the name of the achievement .
 
