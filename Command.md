@@ -79,19 +79,21 @@ Each command have those node :
 
 This command allow you to edit your channel's settings.
 
+Usage : <label> [player]
+
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
 `ALREADY` is message's path of message sent if command interrupted because settings don't changed. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player.
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
 `SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
 
-`ALREADY_OTHER` is message's path of message sent to sender as result if successfully executed to other player, 'receiver' for receiver placeholder.
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because other player settings don't changed, 'receiver' for receiver placeholder.
 
-`ALREADY_TO`is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+`ALREADY_TO`is message's path of message sent to receiver as result if command interrupted because other player settings don't changed, use `sender` as [tag] for sender's placeholder.
 
 `CHANNEL` the id of channel, log if invalid.
 
@@ -163,6 +165,7 @@ This command allow you to edit your channel's settings.
 ...
  mute:
   TYPE: CHANNEL_STATE
+  CHANNEL: GOLBAL
   DESCRIPTION: COMMAND.MUTE.DESCRIPTION
   USAGE: COMMAND.MUTE.USAGE
   REQUIREMENT: STAFF
@@ -177,6 +180,8 @@ This command allow you to edit your channel's settings.
 ### `CHANNEL_TALK`
 
 This command allow you to send message inside a channel ( like in /helpop ).
+
+Usage : <label> <message>
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message.
 
@@ -194,6 +199,109 @@ This command allow you to send message inside a channel ( like in /helpop ).
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.HELPOP.SUCCESS
   MUTE_IN: true
+  CHANNEL: STAFF
+```
+
+</details>
+
+### `CURRENCY_PAY`
+
+This command allow you to pay other player.
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message. Note, settlement message still display that's why I don't use this message. You can use `%currency%` to get the amount formatted.
+
+`CURRENCY` the id of currency, log if invalid, used if currency not specified.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ pay:
+  TYPE: CURRENCY_PAY
+  DESCRIPTION: COMMAND.PAY.DESCRIPTION
+  USAGE: COMMAND.PAY.USAGE
+  TAKE_REQUIREMENT: false
+  #SUCCESS: COMMAND.PAY.SUCCESS
+  CURRENCY: coin
+```
+
+</details>
+
+### `CURRENCY_SET`
+
+This command allow you to set, give or remove money to player.
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message. You can use `%currency%` to get the amount formatted.
+
+`CURRENCY` the id of currency, log if invalid, used if currency not specified.
+
+`SET` if true will define the currency amount to the value specified.
+
+`REMOVE` if `SET` is true this one is useless. If true will remove the value specified otherwise will add it.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ add:
+  TYPE: CURRENCY_SET
+  DESCRIPTION: COMMAND.PAY.DESCRIPTION
+  USAGE: COMMAND.PAY.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.PAY.SUCCESS
+  CURRENCY: coin
+  SET: false
+  REMOVE: false
+```
+
+</details>
+
+### `GAMEMODE`
+
+This command allow you to change gamemode.
+
+Usage : <label> [player]
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because gamemode don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver gamemode don't changed, 'receiver' for receiver placeholder.
+
+`ALREADY_TO`is message's path of message sent to receiver if command interrupted because receiver gamemode don't changed, use `sender` as [tag] for sender's placeholder.
+
+`GAMEMODE` the gamemode, log if invalid.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ creative:
+  TYPE: GAMEMODE
+  DESCRIPTION: COMMAND.GAMEMODE.DESCRIPTION
+  USAGE: COMMAND.GAMEMODE.USAGE
+  REQUIREMENT: ADMIN
+  ALIASES:
+   - 1
+   - c
+   - cr
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.GAMEMODE.SUCCESS
+  ALREADY: COMMAND.GAMEMODE.ALREADY
+  SUCCESS_OTHER: COMMAND.GAMEMODE.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.GAMEMODE.SUCCESS_TO
+  ALREADY_OTHER: COMMAND.GAMEMODE.ALREADY_OTHER
+  ALREADY_TO: COMMAND.GAMEMODE.ALREADY_TO
+  GAMEMODE: CREATIVE
 ```
 
 </details>
