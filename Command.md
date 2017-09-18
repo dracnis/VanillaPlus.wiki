@@ -113,7 +113,7 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
  channelstaff:
   TYPE: CHANNEL_SET
   DESCRIPTION: COMMAND.CHANNELSTAFF.DESCRIPTION
-  USAGE: COMMAND..CHANNELSTAFF.USAGE
+  USAGE: COMMAND.CHANNELSTAFF.USAGE
   REQUIREMENT: STAFF
   TAKE_REQUIREMENT: false
   ALIASES:
@@ -130,6 +130,70 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
   LEAVE: false
   JOIN: true
   SET: true
+```
+
+</details>
+
+### `CHANNEL_STATE`
+
+This command allow you to edit your channel's settings.
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because settings don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`CHANNEL` the id of channel, log if invalid.
+
+`SWITCH_IN` default false, if true will switch if can talk in or not.
+
+`SWITCH_OUT` default false, if true will switch if can talk out or not.
+
+`MUTE_IN` default false, if true will mute the channel in. If `SWITCH_IN` is true this node is useless.
+
+`UNMUTE_IN` default false, if true will unmute the channel in.  If `SWITCH_IN` or `MUTE_IN` is true this node is useless.
+
+`MUTE_OUT` default false, if true will mute the channel out. If `SWITCH_OUT` is true this node is useless.
+
+`UNMUTE_OUT` default false, if true will unmute the channel out.  If `SWITCH_OUT` or `MUTE_OUT` is true this node is useless.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ mute:
+  TYPE: CHANNEL_STATE
+  DESCRIPTION: COMMAND.MUTE.DESCRIPTION
+  USAGE: COMMAND.MUTE.USAGE
+  REQUIREMENT: STAFF
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.MUTE.SUCCESS
+  ALREADY: COMMAND.MUTE.ALREADY
+  MUTE_IN: true
+```
+
+</details>
+
+### `CHANNEL_TALK`
+
+This command allow you to send message inside a channel ( like in /helpop ).
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message.
+
+`CHANNEL` the id of channel, log if invalid.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ helpop:
+  TYPE: CHANNEL_TALK
+  DESCRIPTION: COMMAND.HELPOP.DESCRIPTION
+  USAGE: COMMAND.HELPOP.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.HELPOP.SUCCESS
+  MUTE_IN: true
 ```
 
 </details>
