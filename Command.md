@@ -657,4 +657,219 @@ Usage : `<label> [player]`
 
 </details>
 
+### `PROFIL`
+
+This command allow you to edit player settings.
+
+Usage : `<label> [player]`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because setting don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver setting don't changed, 'receiver' for receiver placeholder.
+
+`ALREADY_TO`is message's path of message sent to receiver if command interrupted because receiver setting don't changed, use `sender` as [tag] for sender's placeholder.
+
+`PLAYER_SETTING` is the player settings, log if invalid.
+
+`SWITCH` if true will switch settings's state.
+
+`ENABLE` if `SWITCH` is true this one is useless otherwise, if will set the setting on his value.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ disableMp:
+  TYPE: PROFIL
+  DESCRIPTION: COMMAND.DISABLE_MP.DESCRIPTION
+  USAGE: COMMAND.DISABLE_MP.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.DISABLE_MP.SUCCESS
+  OTHER_REQUIREMENT: ADMIN
+  SUCCESS_OTHER: COMMAND.DISABLE_MP.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.DISABLE_MP.SUCCESS_TO
+  ALREADY: COMMAND.DISABLE_MP.ALREADY
+  ALREADY_OTHER: COMMAND.DISABLE_MP.ALREADY_OTHER
+  ALREADY_TO: COMMAND.DISABLE_MP.ALREADY_TO
+  PLAYER_SETTING: MP
+```
+
+</details>
+
+### `REWARD`
+
+This command allow you to give rewards.
+
+Usage : `<label> [player]`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`REWARD` is the reward node.
+
+`AMOUNT` is the requirement to chose the amount of time give.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ heal:
+  TYPE: REWARD
+  DESCRIPTION: COMMAND.REWARD.DESCRIPTION
+  USAGE: COMMAND.REWARD.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.REWARD.SUCCESS
+  REQUIREMENT: ADMIN
+  SUCCESS_OTHER: COMMAND.REWARD.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.REWARD.SUCCESS_TO
+  REWARD:
+   heal:
+    TYPE: HEAL
+    HEAL:
+     TYPE: BASE
+     AMOUNT: 2
+```
+
+</details>
+
+### `TELEPORT_PLAYER`
+
+This command allow you to teleport player to specific location.
+
+Usage : `<label> [player]`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`ONLINE` if true you'll can only teleport online player otherwise you can teleport loaded player. Note, if player don't reconnect while loaded the teleport will not be applied.
+
+`LOCATION` if the location of the teleport. If not set will send to spawn.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ spawn:
+  TYPE: TELEPORT_PLAYER
+  DESCRIPTION: COMMAND.SPAWN.DESCRIPTION
+  USAGE: COMMAND.SPAWN.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.SPAWN.SUCCESS
+  OTHER_REQUIREMENT: ADMIN
+  SUCCESS_OTHER: COMMAND.SPAWN.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.SPAWN.SUCCESS_TO
+```
+
+</details>
+
+### `TELEPORT_PLAYER`
+
+This command allow you to teleport to specific player.
+
+Usage : 
+if random `<label> [player]`
+else `<label> [player] <player destination>`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and `destination` as [tag] for destination player's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder and `destination` as [tag] for destination player's placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder and `destination` as [tag] for destination player's placeholder.
+
+`ONLINE` if true you'll can only teleport online player / to online player otherwise you can teleport loaded player. Note, if player don't reconnect while loaded the teleport will not be applied.
+
+`RANDOM` if true will teleport to random player.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ teleport:
+  TYPE: TELEPORT_PLAYER
+  DESCRIPTION: COMMAND.TELEPORT.DESCRIPTION
+  USAGE: COMMAND.TELEPORT.USAGE
+  REQUIREMENT: ADMIN
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.TELEPORT.SUCCESS
+  SUCCESS_OTHER: COMMAND.TELEPORT.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.TELEPORT.SUCCESS_TO
+  ONLINE: true
+  RANDOM: false
+```
+
+</details>
+
+### `TOD`
+
+This command allow you to edit player time of day.
+
+Usage : `<label> [player]`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because time don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver time don't changed, 'receiver' for receiver placeholder.
+
+`ALREADY_TO`is message's path of message sent to receiver if command interrupted because receiver time don't changed, use `sender` as [tag] for sender's placeholder.
+
+`PLAYER_SETTING` is the player settings, log if invalid.
+
+`RELATIVE` if true add the `VALUE`'s value to receiver's time else will set it to `VALUE`'s value.
+
+`VALUE` minecraft time, if relative is false and value is negative will reset player time.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ day:
+  TYPE: TOD
+  DESCRIPTION: COMMAND.DAY.DESCRIPTION
+  USAGE: COMMAND.DAY.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.DAY.SUCCESS
+  OTHER_REQUIREMENT: ADMIN
+  SUCCESS_OTHER: COMMAND.DAY.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.DAY.SUCCESS_TO
+  ALREADY: COMMAND.DAY.ALREADY
+  ALREADY_OTHER: COMMAND.DAY.ALREADY_OTHER
+  ALREADY_TO: COMMAND.DAY.ALREADY_TO
+  RELATIVE: false
+  VALUE: 6000
+```
+
+</details>
+
 </details>
