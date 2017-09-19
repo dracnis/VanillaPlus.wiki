@@ -79,7 +79,7 @@ Each command have those node :
 
 This command allow you to edit your channel's settings.
 
-Usage : <label> [player]
+Usage : `<label> [player]`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
@@ -91,7 +91,7 @@ Usage : <label> [player]
 
 `SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
 
-`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because other player settings don't changed, 'receiver' for receiver placeholder.
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because other player settings don't changed. Use `receiver` as [tag] for receiver placeholder.
 
 `ALREADY_TO`is message's path of message sent to receiver as result if command interrupted because other player settings don't changed, use `sender` as [tag] for sender's placeholder.
 
@@ -181,7 +181,7 @@ This command allow you to edit your channel's settings.
 
 This command allow you to send message inside a channel ( like in /helpop ).
 
-Usage : <label> <message>
+Usage : `<label> <message>`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message.
 
@@ -262,7 +262,7 @@ This command allow you to set, give or remove money to player.
 
 This command allow you to change gamemode.
 
-Usage : <label> [player]
+Usage : `<label> [player]`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
@@ -274,7 +274,7 @@ Usage : <label> [player]
 
 `SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
 
-`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver gamemode don't changed, 'receiver' for receiver placeholder.
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver gamemode don't changed. Use `receiver` as [tag] for receiver placeholder.
 
 `ALREADY_TO`is message's path of message sent to receiver if command interrupted because receiver gamemode don't changed, use `sender` as [tag] for sender's placeholder.
 
@@ -302,6 +302,321 @@ Usage : <label> [player]
   ALREADY_OTHER: COMMAND.GAMEMODE.ALREADY_OTHER
   ALREADY_TO: COMMAND.GAMEMODE.ALREADY_TO
   GAMEMODE: CREATIVE
+```
+
+</details>
+
+### `LANG`
+
+This command allow you to change gamemode.
+
+Usage : `<label> [player]`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because lang don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`LANG` lang code, log if invalid.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ fr:
+  TYPE: LANG
+  DESCRIPTION: COMMAND.FR.DESCRIPTION
+  USAGE: COMMAND.FR.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.FR.SUCCESS
+  ALREADY: COMMAND.FR.ALREADY
+  LANG: fr_FR
+```
+
+</details>
+
+### `MENU_OPEN`
+
+This command allow you to change you name.
+
+Usage : 
+
+* view is false : `<label> [player]`
+
+* view is true: `<label> [player] <player>`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`MENU` is the menu name, log if invalid.
+
+`VIEW` if true will open other player menu.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ menu:
+  TYPE: MENU_OPEN
+  DESCRIPTION: COMMAND.MENU.DESCRIPTION
+  USAGE: COMMAND.MENU.USAGE
+  OTHER_REQUIREMENT: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.MENU.SUCCESS
+  SUCCESS_OTHER: COMMAND.MENU.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.MENU.SUCCESS_TO
+  MENU: menu
+  VIEW: false
+```
+
+</details>
+
+### `MESSAGE_SEND`
+
+This command allow you to send configured message.
+
+Usage : `<label> [player]`
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`ALL` if should send message to all player.
+
+`PRIVATE` if should send message to sender only. Note, if private, SUCCES_OTHER will be send if execute to other player.
+
+If `ALL` and `PRIVATE` are false message will be sent in sender channel.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`MESSAGE` message's path of configured message. Use `sender` as [tag] for sender placeholder.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ rules:
+  TYPE: MESSAGE_SEND
+  DESCRIPTION: COMMAND.RULES.DESCRIPTION
+  USAGE: COMMAND.RULES.USAGE
+  OTHER_REQUIREMENT: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS_OTHER: COMMAND.RULES.SUCCESS_OTHER
+  PRIVATE: true
+```
+
+</details>
+
+### `MESSAGE_PRIVATE`
+
+This command allow you to send private message to other player.
+
+Note, you can ans a player even if he have this mp disabled. You can send back two message and have a limit of 30 second.
+
+Usage : `<label> <player> <message>`
+
+`CHANNEL_SPY` if set, is a channel id for spy.
+
+`MESSAGE_SPY` is message path for spy message. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`BYPASS_CHANNEL_MUTE` if true player will can bypass muted channel even if don't have bypass requirement.
+
+`MESSAGE_FROM` is message path, this message is message received by receiver. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`MESSAGE_TO` is message path, this message is message received by sender. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`MESSAGE_TO_LOCKED` is message path, this message is message received by sender if receiver have disabled mp. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`MIN` is minimum message length.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ message:
+  TYPE: MESSAGE_SEND
+  DESCRIPTION: COMMAND.MESSAGE.DESCRIPTION
+  USAGE: COMMAND.MESSAGE.USAGE
+  ALIASES:
+   - msg
+  TAKE_REQUIREMENT: false
+  CHANNEL_SPY: SPY
+  MESSAGE_SPY: COMMAND.MESSAGE.SPY
+  BYPASS_CHANNEL_MUTE: false
+  MESSAGE_FROM: COMMAND.MESSAGE.MESSAGE_FROM
+  MESSAGE_TO: COMMAND.MESSAGE.MESSAGE_TO
+  MESSAGE_TO_LOCKED: COMMAND.MESSAGE.MESSAGE_TO_LOCKED
+  MIN: 2
+```
+
+</details>
+
+### `MULTI`
+
+This command allow you to run multiple commands at once.
+
+Note, you can add args to this command but they'll be used in all sub commands.
+
+Usage : `<label>`
+
+`SUB_LIST` here you can create all sub command you want.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ spectate:
+  SUB_LIST:
+   gamemode:
+    TYPE: GAMEMODE
+    GAMEMODE: spectator
+   channel:
+    TYPE: CHANNEL_SET
+    CHANNEL: SPEC
+  DESCRIPTION: COMMAND.SPECTATE.DESCRIPTION
+  USAGE: COMMAND.SPECTATE.USAGE
+  TAKE_REQUIREMENT: false
+  REQUIREMENT: PREMIUM
+```
+
+</details>
+
+### `NICK`
+
+This command allow you to change you name.
+
+Usage : `<label> [player] <new name>`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because nickname don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver nickname don't changed, 'receiver' for receiver placeholder.
+
+`ALREADY_TO`is message's path of message sent to receiver if command interrupted because receiver nickname don't changed, use `sender` as [tag] for sender's placeholder.
+
+`RESET` is message's path of message sent if new name is real name. Use `sender` as [tag] for sender's placeholder.
+
+`RESET_OTHER` is message's path of message sent to sender if new name is real name. Use `receiver` as [tag] for receiver placeholder.
+
+`RESET_TO`is message's path of message sent to receiver if command interrupted because receiver nickname don't changed, use `sender` as [tag] for sender's placeholder.
+
+`COLOR` the requirement to use color in nickname.
+
+`CUSTOM_CHAR` the requirement to use custom char in nickname, if you don't have requirement you'll only can use basic name char.
+
+`PREFIX` if you want impose a prefix to all nickname.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ nick:
+  TYPE: NICK
+  DESCRIPTION: COMMAND.NICK.DESCRIPTION
+  USAGE: COMMAND.NICK.USAGE
+  REQUIREMENT: PREMIUM
+  OTHER_REQUIREMENT: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.NICK.SUCCESS
+  ALREADY: COMMAND.NICK.ALREADY
+  SUCCESS_OTHER: COMMAND.NICK.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.NICK.SUCCESS_TO
+  ALREADY_OTHER: COMMAND.NICK.ALREADY_OTHER
+  ALREADY_TO: COMMAND.NICK.ALREADY_TO
+  RESET: COMMAND.NICK.RESET
+  RESET_OTHER: COMMAND.NICK.RESET_OTHER
+  RESET_TO: COMMAND.NICK.RESET_TO
+  COLOR: ADMIN
+  CUSTOM_CHAR: ADMIN
+  PREFIX: "Nick_"
+```
+
+</details>
+
+### `NODE`
+
+This command allow you to create sub-commands.
+
+Usage : `<label> [arguments]` or `<label> <sub-command> [arguments]`
+
+`NODE_LIST` here you can create all sub command you want.
+
+`DEFAULT` the default command if sub-command isn't found. Can be removed if don't want default command.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ gamemode:
+  TYPE: NODE
+  NODE_LIST:
+   creative:
+    TYPE: GAMEMODE
+    DESCRIPTION: COMMAND.GAMEMODE.CREATIVE.DESCRIPTION
+    USAGE: COMMAND.GAMEMODE.CREATIVE.USAGE
+    ALIASES:
+     - 1
+     - c
+     - cr
+    TAKE_REQUIREMENT: false
+    SUCCESS: COMMAND.GAMEMODE.CREATIVE.SUCCESS
+    ALREADY: COMMAND.GAMEMODE.CREATIVE.ALREADY
+    SUCCESS_OTHER: COMMAND.GAMEMODE.CREATIVE.SUCCESS_OTHER
+    SUCCESS_TO: COMMAND.GAMEMODE.CREATIVE.SUCCESS_TO
+    ALREADY_OTHER: COMMAND.GAMEMODE.CREATIVE.ALREADY_OTHER
+    ALREADY_TO: COMMAND.GAMEMODE.CREATIVE.ALREADY_TO
+    GAMEMODE: CREATIVE
+   survival:
+    TYPE: GAMEMODE
+    DESCRIPTION: COMMAND.GAMEMODE.SURVIVAL.DESCRIPTION
+    USAGE: COMMAND.GAMEMODE.SURVIVAL.USAGE
+    ALIASES:
+     - 0
+     - s
+     - sr
+    TAKE_REQUIREMENT: false
+    SUCCESS: COMMAND.GAMEMODE.SURVIVAL.SUCCESS
+    ALREADY: COMMAND.GAMEMODE.SURVIVAL.ALREADY
+    SUCCESS_OTHER: COMMAND.GAMEMODE.SURVIVAL.SUCCESS_OTHER
+    SUCCESS_TO: COMMAND.GAMEMODE.SURVIVAL.SUCCESS_TO
+    ALREADY_OTHER: COMMAND.GAMEMODE.SURVIVAL.ALREADY_OTHER
+    ALREADY_TO: COMMAND.GAMEMODE.SURVIVAL.ALREADY_TO
+    GAMEMODE: SURVIVAL
+   spectator:
+    TYPE: GAMEMODE
+    DESCRIPTION: COMMAND.GAMEMODE.SURVIVAL.DESCRIPTION
+    USAGE: COMMAND.GAMEMODE.SURVIVAL.USAGE
+    ALIASES:
+     - 3
+     - sp
+    TAKE_REQUIREMENT: false
+    SUCCESS: COMMAND.GAMEMODE.SPECTATOR.SUCCESS
+    ALREADY: COMMAND.GAMEMODE.SPECTATOR.ALREADY
+    SUCCESS_OTHER: COMMAND.GAMEMODE.SPECTATOR.SUCCESS_OTHER
+    SUCCESS_TO: COMMAND.GAMEMODE.SPECTATOR.SUCCESS_TO
+    ALREADY_OTHER: COMMAND.GAMEMODE.SPECTATOR.ALREADY_OTHER
+    ALREADY_TO: COMMAND.GAMEMODE.SPECTATOR.ALREADY_TO
+    GAMEMODE: SPECTATOR
+  DESCRIPTION: COMMAND.GAMEMODE.DESCRIPTION
+  USAGE: COMMAND.GAMEMODE.USAGE
+  TAKE_REQUIREMENT: false
+  REQUIREMENT: ADMIN
 ```
 
 </details>
