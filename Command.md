@@ -75,6 +75,26 @@ Each command have those node :
 <details>
 <summary>Type list</summary>
 
+* [Channel set](https://github.com/dracnis/VanillaPlus/wiki/Command#channel_set)
+* [Channel state](https://github.com/dracnis/VanillaPlus/wiki/Command#channel_state)
+* [Channel talk](https://github.com/dracnis/VanillaPlus/wiki/Command#channel_talk)
+* [Currency pay](https://github.com/dracnis/VanillaPlus/wiki/Command#currency_pay)
+* [Currency set](https://github.com/dracnis/VanillaPlus/wiki/Command#currency_set)
+* [Gamemode](https://github.com/dracnis/VanillaPlus/wiki/Command#gamemode)
+* [Language](https://github.com/dracnis/VanillaPlus/wiki/Command#lang)
+* [Menu open](https://github.com/dracnis/VanillaPlus/wiki/Command#menu_open)
+* [Message send](https://github.com/dracnis/VanillaPlus/wiki/Command#message_send)
+* [Message private](https://github.com/dracnis/VanillaPlus/wiki/Command#message_private)
+* [Multi](https://github.com/dracnis/VanillaPlus/wiki/Command#multi)
+* [Nickname](https://github.com/dracnis/VanillaPlus/wiki/Command#nick)
+* [Node](https://github.com/dracnis/VanillaPlus/wiki/Command#node)
+* [Op](https://github.com/dracnis/VanillaPlus/wiki/Command#op)
+* [Profil](https://github.com/dracnis/VanillaPlus/wiki/Command#profil)
+* [Reward](https://github.com/dracnis/VanillaPlus/wiki/Command#reward)
+* [Teleport location](https://github.com/dracnis/VanillaPlus/wiki/Command#teleport_location)
+* [Teleport player](https://github.com/dracnis/VanillaPlus/wiki/Command#teleport_player)
+* [Time](https://github.com/dracnis/VanillaPlus/wiki/Command#tod)
+
 ### `CHANNEL_SET`
 
 This command allow you to edit your channel's settings.
@@ -747,7 +767,7 @@ Usage : `<label> [player]`
 
 </details>
 
-### `TELEPORT_PLAYER`
+### `TELEPORT_LOCATION`
 
 This command allow you to teleport player to specific location.
 
@@ -771,7 +791,7 @@ Usage : `<label> [player]`
 ```
 ...
  spawn:
-  TYPE: TELEPORT_PLAYER
+  TYPE: TELEPORT_LOCATION
   DESCRIPTION: COMMAND.SPAWN.DESCRIPTION
   USAGE: COMMAND.SPAWN.USAGE
   TAKE_REQUIREMENT: false
