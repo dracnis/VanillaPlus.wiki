@@ -39,6 +39,7 @@ SETTINGS:
 
 <details>
 <summary>Example</summary>
+
 ```
 SETTINGS:
  INVALID_AMOUNT: CURRENCY.INVALID_AMOUNT
