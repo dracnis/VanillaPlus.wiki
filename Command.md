@@ -621,4 +621,40 @@ Usage : `<label> [arguments]` or `<label> <sub-command> [arguments]`
 
 </details>
 
+### `OP`
+
+This command allow you to run command as oped player.
+
+Usage : `<label> [player]`
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+
+`SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
+
+`OP` can be a regular command with `%sender_name%` as sender name like : `give %sender_name% apple 1` or a vanilla plus command.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ give:
+  TYPE: OP
+  DESCRIPTION: COMMAND.GIVE.DESCRIPTION
+  USAGE: COMMAND.GIVE.USAGE
+  REQUIREMENT: STAFF
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.GIVE.SUCCESS
+  OTHER_REQUIREMENT: ADMIN
+  SUCCESS_OTHER: COMMAND.GIVE.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.GIVE.SUCCESS_TO
+  OP: "give %sender_name% " #all other arguments will be added at the end of the command.
+```
+
+</details>
+
 </details>
