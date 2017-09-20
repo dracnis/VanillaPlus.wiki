@@ -142,9 +142,9 @@ Note, for smaller explanation, all IRequirement in this list have :
 
 `ITEM` is the item to give.
 
-`NAME_PATH` is the name of item for translation.
+`NAME_PATH` is message component's path of name of item for translation.
 
-Nbt: should I create translation for item reward ?
+`LORE_PATH` is message component's path of lore of item for translation.
 
 **PlaceHolder**
 
