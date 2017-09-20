@@ -119,3 +119,30 @@ Here you can edit vanilla block value. Node is block id. You can edit those sett
 `DURABILITY` is mining durability, if set on lower value than default, you'll mine the block faster but if you increase the value can make issues.
 
 `EXPLODE` if block can explode, not same as `RESISTANCE` if resistance is low but this is true, explosion will pass trough the block.
+
+<details>
+<summary>Example</summary>
+
+```
+BLOCK:
+ 8:
+  EXPLODE: true
+  RESISTANCE: 40
+ 9:
+  EXPLODE: true
+  RESISTANCE: 40
+ 10:
+  EXPLODE: true
+  RESISTANCE: 60
+ 11:
+  EXPLODE: true
+  RESISTANCE: 60
+ 49:
+  EXPLODE: true
+ 14:
+  EXPLODE: false
+ 56:
+  EXPLODE: false
+```
+
+</details>
