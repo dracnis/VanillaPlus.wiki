@@ -143,7 +143,6 @@ Extend the basic icon.
      TYPE: CURRENCY
      ID: 2
      KEEP: false
-     INVERSE: false
      AMOUNT: 1
   CLOSE: false
   MOVE: false
