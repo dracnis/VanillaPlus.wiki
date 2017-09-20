@@ -25,6 +25,11 @@ ICON_LIST:
 <details>
 <summary>Type list</summary>
 
+* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/Icon#achievement)
+* [Base](https://github.com/dracnis/VanillaPlus/wiki/Icon#base)
+* [Extended](https://github.com/dracnis/VanillaPlus/wiki/Icon#extended)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/Icon#title)
+
 ### `ACHIEVEMENT`
 
 This icon allow you to display achievement.
