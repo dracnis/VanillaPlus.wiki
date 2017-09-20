@@ -30,7 +30,7 @@ Is the storage's prefix you want use for your table. Result will look like this 
 
 ### `STORAGE`
 
-Is the storage you want use for save your titles.
+Is the storage you want use to save your titles.
 
 ### `ADMIN_USE`
 
