@@ -142,9 +142,11 @@ Note, for smaller explanation, all IRequirement in this list have :
 
 `ITEM` is the item to give.
 
-`NAME_PATH` is message component's path of name of item for translation.
+`DISPLAY_NAME_PATH` is message component's path of name of item for format.
 
-`LORE_PATH` is message component's path of lore of item for translation.
+`NAME_PATH` is message component's path of name of item for translation. Will set the name of give item to this value.
+
+`LORE_PATH` is message component's path of lore of item for translation. Will set the lore of give item to this value.
 
 **PlaceHolder**
 
@@ -161,7 +163,7 @@ Note, for smaller explanation, all IRequirement in this list have :
   ITEM:
    MATERIAL: diamond
    AMOUNT: 16
-  NAME_PATH: REWARD.DIAMOND
+  DISPLAY_NAME_PATH: REWARD.DIAMOND
   FORMAT: REWARD.ITEM
 ```
 
