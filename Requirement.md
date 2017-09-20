@@ -311,7 +311,6 @@ This'll check if your current title is same as required.
 ```
 ...
  TYPE: LEVEL
- ID: 1
  KEEP: true
  AMOUNT: 255
  FORMAT: FORMAT.LEVEL.1
