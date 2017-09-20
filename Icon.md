@@ -136,7 +136,6 @@ Extend the basic icon.
      TYPE: CURRENCY
      ID: 1
      KEEP: false
-     INVERSE: false
      AMOUNT: 500
   REWARD: 
     1:
