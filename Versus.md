@@ -1,5 +1,7 @@
 Here you can create death message for VanillaPlus, edit Damage amount and re-spawn type.
 
+This is inside Versus.yml
+
 ## `SETTINGS`
 
 Here you can configure the settings of versus. This is under settings section.
