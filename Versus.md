@@ -45,6 +45,8 @@ DAMAGE_MODIFIER:
  FALLING_BLOCK: -1 # Now you head is stronger than anvil
 ```
 
+</details>
+
 ## `PVP`
 
 Here you can configure message from pvp death. This is under pvp node.
