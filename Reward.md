@@ -238,3 +238,20 @@ Nbt: should I create translation for item reward ?
 
 Here you can create your rewards, the node will be the alias of the reward.
 
+
+<details>
+<summary>Example</summary>
+
+```
+REWARD_LIST:
+ heal
+  TYPE: HEAL
+  HEAL:
+   TYPE: BUILDUP
+   MAX: 30.0
+   AMOUNT: 0.5
+   FILL: true
+  FORMAT: REWARD.HEAL
+```
+
+</details>
