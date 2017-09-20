@@ -242,7 +242,7 @@ Example :
 
 ```
 REWARD_LIST:
- heal
+ heal:
   TYPE: HEAL
   HEAL:
    TYPE: BUILDUP
