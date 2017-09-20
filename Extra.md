@@ -22,7 +22,7 @@ Each food are created like this :
 
 `PITCH` is the speed of sound.
 
-`EFFECT_LIST` is a list of potion effect.
+`EFFECT_LIST` is a list of potion effect. With type as node.
 
 <details>
 <summary>Example</summary>
