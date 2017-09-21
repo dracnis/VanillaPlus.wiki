@@ -47,6 +47,8 @@ Shaped recipe is classic recipe, like diamond sword, enchanting table ...
   S: netherstar
 ```
 
+</details>
+
 ### `SHAPELESS`
 
 Shapeless recipe is like book, flint and steel, ...
