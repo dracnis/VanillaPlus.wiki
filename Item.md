@@ -77,10 +77,68 @@ All item have those nodes :
 
 `LORE` is a list of lore for the item. Note, default is purple and italic, set &r to have white line or any color you want.
 
-`COLOR` is for leather armor, is formatted like this : `red:green:blue` each value is color component from 0 to 255.
+`FLAG_LIST` is a list of [Item flag](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html)
 
-`AUTHOR` is for book , is the author of the book.
+`ENCHANT` is a list of enchantment with enchantment as node and level as value.
 
-`TITLE` is for book, is the title of the book.
+<details><summary>Example</summary>
 
-`PAGES` is for book is list of string, each one is a page of book.
+```
+ ENCHANT:
+  DURABILITY: 10
+  DAMAGE_ALL: 10
+```
+
+</details>
+
+**Leather armor**
+
+`COLOR` is formatted like this : `red:green:blue` each value is color component from 0 to 255.
+
+**Book**
+
+`AUTHOR` is the author of the book.
+
+`TITLE` is the title of the book.
+
+`PAGES` is list of string, each one is a page of book.
+
+**Banner**
+
+`BASE` is the base color of the banner.
+
+`PATTERN` is a list of pattern for the banner. Each pattern have [`COLOR`](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html) and [`TYPE`](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html)
+
+<details><summary>Example</summary>
+
+```
+ PATTERN:
+  1:
+   COLOR: WHITE
+   TYPE: STRIPE_MIDDLE
+  2:
+   COLOR: WHITE
+   TYPE: STRIPE_CENTER
+  3:
+   COLOR: WHITE
+   TYPE: STRIPE_DOWNLEFT
+  4: 
+   COLOR: WHITE
+   TYPE: STRIPE_DOWNRIGHT
+  5:
+   COLOR: RED
+   TYPE: STRAIGHT_CROSS
+  6:
+   COLOR: RED
+   TYPE: CROSS
+```
+
+</details>
+
+**Skull**
+
+`OWNER` is the skull owner.
+
+**Potion**
+
+`EFFECT_LIST` is list of potion effect with type as node.
