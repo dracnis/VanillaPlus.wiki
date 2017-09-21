@@ -4,7 +4,7 @@ This plugin allow you to create some rewards.
 
 All reward have zero or more IReward, each IReward have they own placeholder for format and they own configuration.
 
-Note, for smaller explanation, all IRequirement in this list have :
+Note, for smaller explanation, all IReward in this list have :
 
 `FORMAT` is message component's path for the format.
 
