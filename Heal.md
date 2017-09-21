@@ -40,7 +40,7 @@ Will increase your maximum amount of life.
 
 ## `REGEN` ( Powered )
 
-Will increase your maximum amount of life. Note, here amount is the amount in second.
+Will give you regeneration. Note, here amount is the amount in second.
 
 `ADD` is true will add amount to current effect if already have regeneration.
 
