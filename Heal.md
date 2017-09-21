@@ -40,11 +40,11 @@ Will increase your maximum amount of life.
 
 ## `REGEN`
 
-Will increase your maximum amount of life.
+Will increase your maximum amount of life. Note, here amount is the amount in second.
 
 `ADD` is true will add amount to current effect if already have regeneration.
 
-Have all node of potion effect except `TYPE`.
+Have all node of potion effect except `TYPE` and `DURATION`.
 
 <details><summary>Example</summary>
 
