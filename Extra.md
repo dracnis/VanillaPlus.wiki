@@ -108,7 +108,7 @@ REMOVE_LIST:
 
 ## `RECIPE_LIST`
 
-Here you can create your own recipes.
+Here you can create your own recipes. Node don't have importance and value is the recipe.
 
 ## `BLOCK`
 
