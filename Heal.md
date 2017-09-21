@@ -4,7 +4,7 @@ Each types of heal have the following nodes :
 
 `AMOUNT` is the amount of hp, it's a double so can be 1,123431234.
 
-## `BASE`
+## `BASE` ( Free )
 
 Is the default heal, will heal you.
 
@@ -20,7 +20,7 @@ This type don't have other nodes.
 
 </details>
 
-## `BUILDUP`
+## `BUILDUP` ( Powered )
 
 Will increase your maximum amount of life.
 
@@ -38,7 +38,7 @@ Will increase your maximum amount of life.
 
 </details>
 
-## `REGEN`
+## `REGEN` ( Powered )
 
 Will increase your maximum amount of life. Note, here amount is the amount in second.
 
