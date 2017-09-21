@@ -2,7 +2,7 @@ This plugin allow you to create heal, in other word you can configure all heal n
 
 Each types of heal have the following nodes :
 
-`AMOUNT` is the amount of hp, it's a double so can be 1.123431234.
+`AMOUNT` is the amount of hp, it's a double so can be 1,123431234.
 
 ## `BASE`
 
