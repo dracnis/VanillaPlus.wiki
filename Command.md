@@ -428,6 +428,7 @@ If `ALL` and `PRIVATE` are false message will be sent in sender channel.
   TAKE_REQUIREMENT: false
   SUCCESS_OTHER: COMMAND.RULES.SUCCESS_OTHER
   PRIVATE: true
+  MESSAGE: COMMAND.RULES.MESSAGE
 ```
 
 </details>
