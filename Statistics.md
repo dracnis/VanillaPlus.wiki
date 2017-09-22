@@ -116,7 +116,7 @@ This one allow you to count how many VanillaPlus food player eat.
 
 </details>
 
-### `JOIN` ( Powered )
+### `JOIN` ( Free )
 
 This one allow you to count how many time player join.
 
