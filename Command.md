@@ -259,6 +259,8 @@ Usage : `<label> <receiver> <amount> [currency's alias]`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder, `%amount%` for the amount formatted and `%currency%` for the currency name.
 
+`ALREADY` is message's path of message sent if `SET` is true and receiver already have required amount. Use `sender` as [tag] for sender's placeholder, `%amount%` for the amount formatted and `%currency%` for the currency name.
+
 `CURRENCY` the id of currency, log if invalid, used if currency not specified.
 
 `SET` if true will define the currency amount to the value specified.
