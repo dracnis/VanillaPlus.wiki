@@ -38,7 +38,7 @@ Each alias are created like command but have some other fields.
 
 ```
 ALIASES_LIST:
- 0:
+ 1:
   TYPE: "MENU_OPEN"
   MENU: "main"
   CONSUME: false
