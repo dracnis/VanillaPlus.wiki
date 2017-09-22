@@ -243,7 +243,7 @@ This command allow you to pay other player.
   USAGE: COMMAND.PAY.USAGE
   TAKE_REQUIREMENT: false
   #SUCCESS: COMMAND.PAY.SUCCESS
-  CURRENCY: coin
+  CURRENCY: 1
 ```
 
 </details>
@@ -271,7 +271,7 @@ This command allow you to set, give or remove money to player.
   USAGE: COMMAND.PAY.USAGE
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.PAY.SUCCESS
-  CURRENCY: coin
+  CURRENCY: 1
   SET: false
   REMOVE: false
 ```
