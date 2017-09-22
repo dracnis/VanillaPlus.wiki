@@ -62,7 +62,7 @@ Each command have those node :
 
 `DESCRIPTION` is message component's path, used in /help.
 
-`USAGE` is message component's path, used in /help or when fail command.
+`USAGE` is message component's path, used in /help or when fail command. Use `%label%` for command name.
 
 `REQUIREMENT` is a requirement, needed to execute the command, if not set will not require anything.
 
