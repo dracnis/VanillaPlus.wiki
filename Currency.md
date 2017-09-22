@@ -82,6 +82,8 @@ The node is the id of the currency, it's a number. Note, for faster save each mi
 
 `MIN` is the minimum value of this currency, by default it's 0 ( note if minimum value is bigger than 0, the default value will be this one. )
 
+`STEP` is the step amount. Can't be lower than 0,001. ( Transfert amount, `MIN` and `MAX` amount must be a multiple of this value. )
+
 `MAX` is the maximum value of this currency. Note, this isn't the max value you could have, just the max value you can win.
 
 `ALLOW_PAY` if true, player can pay each other.
