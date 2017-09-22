@@ -11,7 +11,7 @@ SETTINGS:
  ...
 ```
 
-`INVALID_AMOUNT` is message's path for invalid amount. ( Like negative or zero. )
+`INVALID_AMOUNT` is message's path for invalid amount. ( Like negative or zero. ). `%amount%` for input amount.
 
 `LOCKED` is message's path for locked currency. ( If you're not allowed to pay. )
 
