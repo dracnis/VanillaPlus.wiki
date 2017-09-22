@@ -35,7 +35,7 @@ Shaped recipe is classic recipe, like diamond sword, enchanting table ...
  ITEM:
   MATERIAL: diamond
   AMOUNT: 16
- TYPE: SHAPPED
+ TYPE: SHAPED
  SHAPE:
   - WDW
   - DSD
