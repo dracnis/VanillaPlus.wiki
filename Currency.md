@@ -25,7 +25,7 @@ SETTINGS:
 
 `RICH_SERVER` is message's path if server don't have enough money. Only if currency use server. Use `%currency%` for currency name.
 
-`RICH_PLAYER` is message's path if receiver can't get more of this currency. Use `%currency%` for currency name, `%value%` for currency amount formatted and `receiver` as [tag] for receiver placeholder.
+`RICH_PLAYER` is message's path if receiver can't get more of this currency. Use `%currency%` for currency name and `receiver` as [tag] for receiver placeholder.
 
 `WIN` is message's path if you win money. Use `%currency%` for currency name and `%value%` for currency amount formatted.
 
