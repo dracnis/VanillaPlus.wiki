@@ -230,7 +230,8 @@ This command allow you to pay other player.
 
 Usage : `<label> <receiver> <amount> [currency's alias]`
 
-`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and `%message%` for sender's message. Note, settlement message still display that's why I don't use this message. You can use `%currency%` to get the amount formatted.
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder, `%amount%` for the amount formatted and `%currency%` for the currency name.
+Note, settlement message still display that's why I don't use this message.
 
 `CURRENCY` the id of currency, log if invalid, used if currency not specified.
 
@@ -256,7 +257,7 @@ This command allow you to set, give or remove money to player.
 
 Usage : `<label> <receiver> <amount> [currency's alias]`
 
-`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message. You can use `%currency%` to get the amount formatted.
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder, `%amount%` for the amount formatted and `%currency%` for the currency name.
 
 `CURRENCY` the id of currency, log if invalid, used if currency not specified.
 
