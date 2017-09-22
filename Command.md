@@ -228,7 +228,7 @@ Usage : `<label> <message>`
 
 This command allow you to pay other player.
 
-`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and %message% for sender's message. Note, settlement message still display that's why I don't use this message. You can use `%currency%` to get the amount formatted.
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and `%message%` for sender's message. Note, settlement message still display that's why I don't use this message. You can use `%currency%` to get the amount formatted.
 
 `CURRENCY` the id of currency, log if invalid, used if currency not specified.
 
