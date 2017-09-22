@@ -11,9 +11,9 @@ SETTINGS:
  ...
 ```
 
-`INVALID_AMOUNT` is message's path for invalid amount. ( Like negative or zero. ). `%amount%` for input amount.
+`INVALID_AMOUNT` is message's path for invalid amount. ( Like negative or zero. ) `%amount%` for input amount.
 
-`LOCKED` is message's path for locked currency. ( If you're not allowed to pay. )
+`LOCKED` is message's path for locked currency. ( If you're not allowed to pay. ) Use `%currency%` for currency name.
 
 `SELF` is message's path if you try to pay yourself.
 
