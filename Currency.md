@@ -19,6 +19,8 @@ SETTINGS:
 
 `POOR` is message's path if you don't have enough money. Use `%currency%` for currency name.
 
+`POOR_PLAYER` is message's path if player don't have enough money. Only if currency use server. Use `%currency%` for currency name and `receiver` as [tag] for receiver placeholder.
+
 `POOR_SERVER` is message's path if server don't have enough money. Only if currency use server. Use `%currency%` for currency name.
 
 `RICH` is message's path if you can't get more of this currency. Use `%currency%` for currency name and `receiver` as [tag] for receiver placeholder.
