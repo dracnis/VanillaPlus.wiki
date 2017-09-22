@@ -54,7 +54,7 @@ Shaped recipe is classic recipe, like diamond sword, enchanting table ...
 
 Shapeless recipe is like book, flint and steel, ...
 
-`ITEM_LIST` is list of section with char as key and material as value. Note if want material data, value is section with `MATERIAL` for the material and `DATA` for the data.
+`ITEM_LIST` is list of section with material as key and amount as value. Note if want material data, value is section with `AMOUNT` for the amount and `DATA` for the data.
 
 <details><summary>Example</summary>
 
@@ -66,8 +66,7 @@ Shapeless recipe is like book, flint and steel, ...
   NAME: "&4Idiot"
  TYPE: SHAPELESS
  ITEM_LIST:
-  A: diamond
-  B: diamond
+  diamond: 2
 ```
 
 </details>
