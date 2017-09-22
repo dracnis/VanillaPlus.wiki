@@ -189,7 +189,7 @@ This allow you require some money.
  KEEP: false
  AMOUNT: 10000
  #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: FORMAT.CURRENCY.1
+ FORMAT: REQUIREMENT.CURRENCY.1
 ```
 </details>
 
@@ -231,7 +231,7 @@ This allow you require some item.
  AMOUNT: 64
  DATA: -1
  #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: FORMAT.ITEM.1
+ FORMAT: REQUIREMENT.ITEM.1
 ```
 </details>
 
@@ -266,7 +266,7 @@ This allow you require some item.
  KEEP: false
  AMOUNT: 8
  #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: FORMAT.ITEM_EXTRA.1
+ FORMAT: REQUIREMENT.ITEM_EXTRA.1
 ```
 </details>
 
@@ -287,7 +287,7 @@ This allow you require a specific server language.
 ...
  TYPE: LANG
  LANG: fr_FR
- FORMAT: FORMAT.LANG
+ FORMAT: REQUIREMENT.LANG
 ```
 </details>
 
@@ -313,7 +313,7 @@ This'll check if your current title is same as required.
  TYPE: LEVEL
  KEEP: true
  AMOUNT: 255
- FORMAT: FORMAT.LEVEL.1
+ FORMAT: REQUIREMENT.LEVEL.1
 ```
 </details>
 
@@ -341,7 +341,7 @@ This allow add some random on your requirement.
  TYPE: RANDOM
  RANDOM: 200
  AMOUNT: 99
- FORMAT: FORMAT.RANDOM
+ FORMAT: REQUIREMENT.RANDOM
 ```
 </details>
 
@@ -372,7 +372,7 @@ This'll check if your session stat is enough. The session stat is your state sin
  ID: 1
  AMOUNT: 12354 # Why not ?
  KEEP: true
- FORMAT: FORMAT.SESSION_STAT.1
+ FORMAT: REQUIREMENT.SESSION_STAT.1
 ```
 </details>
 
@@ -395,7 +395,7 @@ This'll check if you have enough free slot in your inventory.
 ...
  TYPE: SLOT
  AMOUNT: 2
- FORMAT: FORMAT.SLOT
+ FORMAT: REQUIREMENT.SLOT
 ```
 </details>
 
@@ -429,7 +429,7 @@ This'll check if your stat is enough.
  AMOUNT: 12354 # Why not ?
  KEEP: false
  RESET: true
- FORMAT: FORMAT.STAT.1
+ FORMAT: REQUIREMENT.STAT.1
 ```
 </details>
 
@@ -453,7 +453,7 @@ This'll check if you have a specific title.
  TYPE: TITLE
  ID: 1
  KEEP: true
- FORMAT: FORMAT.TITLE.1
+ FORMAT: REQUIREMENT.TITLE.1
 ```
 </details>
 
@@ -479,7 +479,7 @@ This'll check if you have enough title.
  TYPE: TITLE_AMOUNT
  LEVEL: 4
  AMOUNT: 2
- FORMAT: FORMAT.TITLE_AMOUNT
+ FORMAT: REQUIREMENT.TITLE_AMOUNT
 ```
 </details>
 
@@ -503,7 +503,7 @@ This'll check if your current title is same as required.
  TYPE: TITLE_CURRENT
  ID: 1
  KEEP: true
- FORMAT: FORMAT.TITLE_CURRENT.1
+ FORMAT: REQUIREMENT.TITLE_CURRENT.1
 ```
 </details>
 
@@ -526,13 +526,13 @@ REQUIREMENT_LIST:
    ID: 2
    KEEP: false
    AMOUNT: 1
-   FORMAT: FORMAT.CURRENCY.2
+   FORMAT: REQUIREMENT.CURRENCY.1
   coin:
    TYPE: CURRENCY
    ID: 1
    KEEP: false
    AMOUNT: 2000
-   FORMAT: FORMAT.CURRENCY.1
+   FORMAT: REQUIREMENT.CURRENCY.1
   ADMIN: "group.premium"
   RULE: ADMIN || ( whl && ( PREMIUM || coin ) )
 ```
