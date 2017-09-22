@@ -108,7 +108,7 @@ REMOVE_LIST:
 
 ## `RECIPE_LIST`
 
-Here you can create your own recipes. Node don't have importance and value is the recipe.
+Here you can create your own recipes. Node don't have importance and value is the [recipe](https://github.com/dracnis/VanillaPlus/wiki/Other#recipe).
 
 ## `BLOCK`
 
