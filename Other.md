@@ -24,7 +24,7 @@ You can create recipes like this :
 
 Shaped recipe is classic recipe, like diamond sword, enchanting table ...
 
-`SHAPE` is the shape of the recipe, can be 1, 2 or 3 line with letter
+`SHAPE` is the shape of the recipe, can be 1, 2 or 3 line with letter. Note, for air just put a space ( " D " ).
 
 `ITEM_LIST` is list of section with char as key and material as value. Note if want material data, value is section with `MATERIAL` for the material and `DATA` for the data.
 
