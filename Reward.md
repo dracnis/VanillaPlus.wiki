@@ -11,15 +11,15 @@ Note, for smaller explanation, all IReward in this list have :
 <details>
 <summary>Type list</summary>
 
-*[Achievement](https://github.com/dracnis/VanillaPlus/wiki/Reward#achievement--free-)
-*[Currency](https://github.com/dracnis/VanillaPlus/wiki/Reward#currency--free-)
-*[Damage](https://github.com/dracnis/VanillaPlus/wiki/Reward#damage--free-)
-*[Effect](https://github.com/dracnis/VanillaPlus/wiki/Reward#effect--powered-)
-*[Heal](https://github.com/dracnis/VanillaPlus/wiki/Reward#heal--free-)
-*[Item](https://github.com/dracnis/VanillaPlus/wiki/Reward#item--powered-)
-*[Level](https://github.com/dracnis/VanillaPlus/wiki/Reward#level--powered-)
-*[Statistic](https://github.com/dracnis/VanillaPlus/wiki/Reward#stat--free-)
-*[Title](https://github.com/dracnis/VanillaPlus/wiki/Reward#title--free-)
+* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/Reward#achievement--free-)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/Reward#currency--free-)
+* [Damage](https://github.com/dracnis/VanillaPlus/wiki/Reward#damage--free-)
+* [Effect](https://github.com/dracnis/VanillaPlus/wiki/Reward#effect--powered-)
+* [Heal](https://github.com/dracnis/VanillaPlus/wiki/Reward#heal--free-)
+* [Item](https://github.com/dracnis/VanillaPlus/wiki/Reward#item--powered-)
+* [Level](https://github.com/dracnis/VanillaPlus/wiki/Reward#level--powered-)
+* [Statistic](https://github.com/dracnis/VanillaPlus/wiki/Reward#stat--free-)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/Reward#title--free-)
 
 
 ### `ACHIEVEMENT` ( Free )
