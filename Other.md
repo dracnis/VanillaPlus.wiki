@@ -31,6 +31,7 @@ Shaped recipe is classic recipe, like diamond sword, enchanting table ...
 <details><summary>Example</summary>
 
 ```
+...
  ITEM:
   MATERIAL: diamond
   AMOUNT: 16
@@ -58,6 +59,7 @@ Shapeless recipe is like book, flint and steel, ...
 <details><summary>Example</summary>
 
 ```
+...
  ITEM:
   MATERIAL: diamond
   AMOUNT: 1
@@ -79,6 +81,7 @@ Furnace recipe, no need to explain.
 <details><summary>Example</summary>
 
 ```
+...
  ITEM:
   MATERIAL: diamond
   AMOUNT: 1
