@@ -11,7 +11,7 @@ SETTINGS:
  ...
 ```
 
-`INVALID_AMOUNT` is message's path for invalid amount. ( Like negative or zero. ) `%amount%` for input amount.
+`INVALID_AMOUNT` is message's path for invalid amount. ( Like negative or zero. ) `%amount%` for input amount and %step% for the step amount.
 
 `LOCKED` is message's path for locked currency. ( If you're not allowed to pay. ) Use `%currency%` for currency name.
 
@@ -89,3 +89,33 @@ The node is the id of the currency, it's a number. Note, for faster save each mi
 `ALLOW_PAY` if true, player can pay each other.
 
 `USE_SERVER` if true, currency limit is the server amount.
+
+
+<details>
+<summary>Example</summary>
+
+```
+CURRENCY_LIST:
+ 1:
+  NAME: CURRENCY.1.NAME
+  SINGLE: CURRENCY.1.SINGLE
+  ALIAS: Coin
+  FORMAT_TYPE: 1
+  FORMAT: "###,###.###"
+  MIN: 0
+  MAX: 9999999999.999
+  ALLOW_PAY: true
+  USE_SERVER: false
+ 2:
+  NAME: CURRENCY.2.NAME
+  SINGLE: CURRENCY.2.SINGLE
+  ALIAS: LegendaryCoin
+  FORMAT_TYPE: 1
+  FORMAT: "###,###"
+  MIN: 0
+  MAX: 9999999999
+  STEP: 1
+  ALLOW_PAY: true
+  USE_SERVER: false
+```
+</details>
