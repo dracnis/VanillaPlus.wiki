@@ -79,8 +79,6 @@ It's the basic icon.
 
 `MOVE` if true, allow you to move the item, but slot will still have the same functionality.
 
-`IS_STATIC` if true will not update name and lore, that also disable translation.
-
 `NAME_PATH` is message component's path, allow name translation.
 
 `LORE_PATH` is message component's path list, allow lore translation. Note you can use only one message with `\n` to split line.
@@ -90,7 +88,6 @@ It's the basic icon.
 
 ```
  ...
-  IS_STATIC: true
   ITEM:
    MATERIAL: stainedglasspane
    DATA: 7
