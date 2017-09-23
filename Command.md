@@ -793,7 +793,13 @@ Usage : `<label> [player]`
 
 `ONLINE` if true you'll can only teleport online player otherwise you can teleport loaded player. Note, if player don't reconnect while loaded the teleport will not be applied.
 
-`LOCATION` if the location of the teleport. If not set will send to spawn.
+`WORLD` is the world's where teleported.
+
+**or**
+
+`LOCATION` is the location where teleported.
+
+If `LOCATION` and `WORLD` not set will send to spawn.
 
 <details>
 <summary>Example</summary>
