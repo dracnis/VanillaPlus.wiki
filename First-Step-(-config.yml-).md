@@ -4,6 +4,8 @@ The main configuration folder for VanillaPlus can be found at /plugins/VanillaPl
 
 Please note that the configuration does not automatically update when new options are added. The default options are used if nothing is found in the file.
 
+`CONSOLE_NAME` is the name of the console, displayed when console execute command to player. Bukkit default is `CONSOLE`, VanillaPlus default is `@Console`.
+
 ## Index
 
 * [Language](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-)#language-configuration)
