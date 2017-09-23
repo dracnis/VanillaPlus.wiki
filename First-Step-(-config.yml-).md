@@ -115,10 +115,10 @@ Anti spam click delay in millisecond. Default is 1000. Prevent overloading serve
 ### `PLAYER_MENU`
 
 If you want use menu in a player inventory, useful on lobby server, rp server or if you want non-premium inventory's size.
-You can try lobby, rp and restriction.
+You can try Lobby and Restriction.
 
 `
- PLAYER_MENU: lobby
+ PLAYER_MENU: Lobby
 `
 *************
 ## Message component configuration
