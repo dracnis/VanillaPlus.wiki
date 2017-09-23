@@ -108,13 +108,13 @@ Extend the basic icon.
 
 `REQUIREMENT` is the requirement to use this icon. Note, if you can't see the icon you can't use it.
 
-`SHOW_REQUIREMENT` if true, will display requirement.
+`SHOW_REQUIREMENT` if true, will display requirement. Default is false.
 
 `REWARD` is the reward for this icon.
 
 `REWARD_MESSAGE` is message added in top of rewards information.
 
-`SHOW_REWARD` if true, will display reward.
+`SHOW_REWARD` if true, will display reward. Default is false.
 
 `RANDOM` is maximum value of random, if not 0, will randomize the data value.
 
