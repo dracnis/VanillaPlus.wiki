@@ -105,7 +105,7 @@ Usage : `<label> [player]`
 
 `ALREADY` is message's path of message sent if command interrupted because settings don't changed. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -142,7 +142,7 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
    - chnlstf
   SUCCESS: COMMAND.CHANNELSTAFF.SUCCESS
   ALREADY: COMMAND.CHANNELSTAFF.ALREADY
-  OTHER_REQUIREMENT: ADMIN
+  REQUIREMENT_OTHER: ADMIN
   SUCCESS_OTHER: COMMAND.CHANNELSTAFF.SUCCESS_OTHER
   SUCCESS_TO: COMMAND.CHANNELSTAFF.SUCCESS_TO
   ALREADY_OTHER: COMMAND.CHANNELSTAFF.ALREADY_OTHER
@@ -297,7 +297,7 @@ Usage : `<label> [player]`
 
 `ALREADY` is message's path of message sent if command interrupted because gamemode don't changed. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -376,7 +376,7 @@ Usage :
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -395,7 +395,7 @@ Usage :
   TYPE: MENU_OPEN
   DESCRIPTION: COMMAND.MENU.DESCRIPTION
   USAGE: COMMAND.MENU.USAGE
-  OTHER_REQUIREMENT: AMDIN
+  REQUIREMENT_OTHER: AMDIN
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.MENU.SUCCESS
   SUCCESS_OTHER: COMMAND.MENU.SUCCESS_OTHER
@@ -412,7 +412,7 @@ This command allow you to send configured message.
 
 Usage : `<label> [player]`
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `ALL` if should send message to all player.
 
@@ -433,7 +433,7 @@ If `ALL` and `PRIVATE` are false message will be sent in sender channel.
   TYPE: MESSAGE_SEND
   DESCRIPTION: COMMAND.RULES.DESCRIPTION
   USAGE: COMMAND.RULES.USAGE
-  OTHER_REQUIREMENT: AMDIN
+  REQUIREMENT_OTHER: AMDIN
   TAKE_REQUIREMENT: false
   SUCCESS_OTHER: COMMAND.RULES.SUCCESS_OTHER
   PRIVATE: true
@@ -528,7 +528,7 @@ Usage : `<label> [player] <new name>`
 
 `ALREADY` is message's path of message sent if command interrupted because nickname don't changed. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -560,7 +560,7 @@ Usage : `<label> [player] <new name>`
   DESCRIPTION: COMMAND.NICK.DESCRIPTION
   USAGE: COMMAND.NICK.USAGE
   REQUIREMENT: PREMIUM
-  OTHER_REQUIREMENT: AMDIN
+  REQUIREMENT_OTHER: AMDIN
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.NICK.SUCCESS
   ALREADY: COMMAND.NICK.ALREADY
@@ -659,7 +659,7 @@ Usage : `<label> [player]`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -679,7 +679,7 @@ Usage : `<label> [player]`
   REQUIREMENT: STAFF
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.GIVE.SUCCESS
-  OTHER_REQUIREMENT: ADMIN
+  REQUIREMENT_OTHER: ADMIN
   SUCCESS_OTHER: COMMAND.GIVE.SUCCESS_OTHER
   SUCCESS_TO: COMMAND.GIVE.SUCCESS_TO
   OP: "give %sender_name% " #all other arguments will be added at the end of the command.
@@ -697,7 +697,7 @@ Usage : `<label> [player]`
 
 `ALREADY` is message's path of message sent if command interrupted because setting don't changed. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -724,7 +724,7 @@ Usage : `<label> [player]`
   USAGE: COMMAND.DISABLE_MP.USAGE
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.DISABLE_MP.SUCCESS
-  OTHER_REQUIREMENT: ADMIN
+  REQUIREMENT_OTHER: ADMIN
   SUCCESS_OTHER: COMMAND.DISABLE_MP.SUCCESS_OTHER
   SUCCESS_TO: COMMAND.DISABLE_MP.SUCCESS_TO
   ALREADY: COMMAND.DISABLE_MP.ALREADY
@@ -743,7 +743,7 @@ Usage : `<label> [player]`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -785,7 +785,7 @@ Usage : `<label> [player]`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -812,7 +812,7 @@ If `LOCATION` and `WORLD` not set will send to spawn.
   USAGE: COMMAND.SPAWN.USAGE
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.SPAWN.SUCCESS
-  OTHER_REQUIREMENT: ADMIN
+  REQUIREMENT_OTHER: ADMIN
   SUCCESS_OTHER: COMMAND.SPAWN.SUCCESS_OTHER
   SUCCESS_TO: COMMAND.SPAWN.SUCCESS_TO
 ```
@@ -829,7 +829,7 @@ else `<label> [player] <player destination>`
 
 `SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder and `destination` as [tag] for destination player's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder and `destination` as [tag] for destination player's placeholder.
 
@@ -869,7 +869,7 @@ Usage : `<label> [player]`
 
 `ALREADY` is message's path of message sent if command interrupted because time don't changed. Use `sender` as [tag] for sender's placeholder.
 
-`OTHER_REQUIREMENT` Requirement to use this command on other player. In addition of `REQUIREMENT`.
+`REQUIREMENT_OTHER` Requirement to use this command on other player. In addition of `REQUIREMENT`.
 
 `SUCCESS_OTHER` is message's path of message sent to sender if command success as result if successfully executed to other player, use `receiver` as [tag] for receiver placeholder.
 
@@ -896,7 +896,7 @@ Usage : `<label> [player]`
   USAGE: COMMAND.DAY.USAGE
   TAKE_REQUIREMENT: false
   SUCCESS: COMMAND.DAY.SUCCESS
-  OTHER_REQUIREMENT: ADMIN
+  REQUIREMENT_OTHER: ADMIN
   SUCCESS_OTHER: COMMAND.DAY.SUCCESS_OTHER
   SUCCESS_TO: COMMAND.DAY.SUCCESS_TO
   ALREADY: COMMAND.DAY.ALREADY
