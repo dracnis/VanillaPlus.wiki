@@ -444,7 +444,7 @@ If `ALL` and `PRIVATE` are false message will be sent in sender channel.
 
 ### `MESSAGE_PRIVATE`
 
-This command allow you to send private message to other player.
+This command allow you to send private message to other player or to console.
 
 Note, you can ans a player even if he have this mp disabled. You can send back two message and have a limit of 30 second.
 
