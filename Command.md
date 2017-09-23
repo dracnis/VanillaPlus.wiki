@@ -386,6 +386,16 @@ Usage :
 
 `VIEW` if true will open other player menu.
 
+`CLOSE` if true will close the player's menu ( in inventory ).
+
+**If `CLOSE` is true**
+
+`ALREADY` is message's path of message sent if don't have menu in inventory. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY_OTHER` is message's path of message sent to sender if other player don't have menu in inventory, use `receiver` as [tag] for receiver placeholder.
+
+`ALREADY_TO` is message's path of message sent to receiver if other player don't have menu in inventory, use `sender` as [tag] for sender's placeholder.
+
 <details>
 <summary>Example</summary>
 
