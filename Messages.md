@@ -351,6 +351,7 @@ In addition of this, some message can use other replacement for [tag] I'll speci
 **********
 * [Absorption](https://github.com/dracnis/VanillaPlus/wiki/Messages#abso--powered-)
 * [Currency](https://github.com/dracnis/VanillaPlus/wiki/Messages#currency--free-)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/Messages#currency_amount--free-)
 * [Id](https://github.com/dracnis/VanillaPlus/wiki/Messages#id--free-)
 * [Life](https://github.com/dracnis/VanillaPlus/wiki/Messages#life--powered-)
 * [Name](https://github.com/dracnis/VanillaPlus/wiki/Messages#name--free-)
@@ -392,7 +393,7 @@ You have %player_abso_0.5% absorption's heart.
 
 ### `CURRENCY` ( Free )
 
-Will replace `%[tag]_currency_[id]%` by [tag]'s currency's amount formatted.
+Will replace `%[tag]_currency_[id]%` by [tag]'s currency's amount formatted and name.
 
 `[id]` is the id of currency.
 
@@ -401,6 +402,20 @@ Will replace `%[tag]_currency_[id]%` by [tag]'s currency's amount formatted.
 
 ```
 You have %player_currency_1%.
+```
+</details>
+
+### `CURRENCY_AMOUNT` ( Free )
+
+Will replace `%[tag]_currency_amount_[id]%` by [tag]'s currency's amount formatted without name.
+
+`[id]` is the id of currency.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_currency_1% Coin.
 ```
 </details>
 
