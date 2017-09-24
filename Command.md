@@ -426,7 +426,7 @@ Usage : `<label> [player]`
 
 `ALL` if should send message to all player.
 
-`PRIVATE` if should send message to sender only. Note, if private, SUCCES_OTHER will be send if execute to other player.
+`PRIVATE` if should send message to sender only. Note, if private, `MESSAGE` will not be be send to receiver. ( Useful if want get receiver placeholder like /ping )
 
 If `ALL` and `PRIVATE` are false message will be sent in sender channel.
 
