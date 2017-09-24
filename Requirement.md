@@ -172,11 +172,11 @@ This allow you require some money.
 
 `%current%` show you current amount of this currency.
 
-`%current_form%` show you current amount of this currency formatted.
+`%current_name%` show you current currency name. ( for singular or plural )
 
 `%required%` show required amount.
 
-`%required_form%` show you required amount formatted.
+`%required_name%` show you required currency name. ( for singular or plural )
 
 
 <details> 
