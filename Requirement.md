@@ -136,7 +136,7 @@ All requirement have zero or more IRequirement, each Irequirement have they own 
 
 Note for smaller explanation, all IRequirement in this list have :
 
-`FORMAT` is message component's path for the format.
+`FORMAT` is message component's path for the format. Default is `REQUIREMENT`. + type, example : for currency it's `REQUIREMENT.CURRENCY`.
 
 **PlaceHolder**
 
