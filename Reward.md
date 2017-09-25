@@ -6,7 +6,7 @@ All reward have zero or more IReward, each IReward have they own placeholder for
 
 Note, for smaller explanation, all IReward in this list have :
 
-`FORMAT` is message component's path for the format. Default is `REWARD.` + type, example : for achievements it's `REWARD.ACHIEVEMENT`
+`FORMAT` is message component's path for the format. Default is `REWARD.` + type, example : for achievements it's `REWARD.ACHIEVEMENT`.
 
 <details>
 <summary>Type list</summary>
