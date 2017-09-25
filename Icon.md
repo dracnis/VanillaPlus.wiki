@@ -81,7 +81,7 @@ It's the basic icon.
 
 `NAME_PATH` is message component's path, allow name translation.
 
-`LORE_PATH` is message component's path list, allow lore translation. Note you can use only one message with `\n` to split line.
+`LORE_PATH` is message component's path list, allow lore translation. Note you can use only one message with `\n` to split line, if you use only one message you can set in one line like : `LORE_PATH: MENU.ECHANGE.12.LORE`
 
 <details>
 <summary>Example</summary>
@@ -146,7 +146,7 @@ Extend the basic icon.
   NAME_PATH: MENU.ECHANGE.12.NAME
   LORE_PATH: 
   - FORMAT.SPACE
-  - MENU.ECHANGE.12.LORE1
+  - MENU.ECHANGE.12.LORE
   - FORMAT.SPACE
   ITEM: 
    MATERIAL: diamond
