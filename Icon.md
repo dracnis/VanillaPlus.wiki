@@ -38,13 +38,13 @@ This icon allow you to display achievement.
 
 `DISPLAY` this is display id, you can found it in `Achievement.yml` file.
 
-`SHOW_LOCKED_REQUIREMENT` if true will display requirement on locked achievement.
+`SHOW_LOCKED_REQUIREMENT` if true will display requirement on locked achievement. Default is true.
 
-`SHOW_LOCKED_REWARD` if true will display reward on locked achievement.
+`SHOW_LOCKED_REWARD` if true will display reward on locked achievement. Default is true.
 
-`SHOW_UNLOCKED_REQUIREMENT` if true will display requirement on owned achievement.
+`SHOW_UNLOCKED_REQUIREMENT` if true will display requirement on owned achievement. Default is false.
 
-`SHOW_UNLOCKED_REWARD` if true will display reward on owned achievement.
+`SHOW_UNLOCKED_REWARD` if true will display reward on owned achievement. Default is false.
 
 `REQUIREMENT_MESSAGE` if `SHOW_LOCKED_REQUIREMENT` or `SHOW_UNLOCKED_REQUIREMENT` is true, this message will be displayed before requirements.
 
