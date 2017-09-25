@@ -544,7 +544,7 @@ Usage : `<label> [player] <new name>`
 
 `SUCCESS_TO` is message's path of message sent to receiver as result if successfully executed to other player, use `sender` as [tag] for sender's placeholder.
 
-`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver nickname don't changed, 'receiver' for receiver placeholder.
+`ALREADY_OTHER` is message's path of message sent to sender if command interrupted because receiver nickname don't changed, `receiver` for receiver placeholder.
 
 `ALREADY_TO`is message's path of message sent to receiver if command interrupted because receiver nickname don't changed, use `sender` as [tag] for sender's placeholder.
 
