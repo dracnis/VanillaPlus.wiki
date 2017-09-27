@@ -18,7 +18,7 @@ You can change a number of settings in the config file. The file has detailed an
 
 VanillaPlus has only one requirement.
 
-If you use MySQL's storage, you need at least MySQL 5.6.5 .
+If you use MySQL's storage ( powered version ), you need at least MySQL 5.6.5 .
 
 If you control your own server, shame on you for not updating yet! The process is simple, there's tons of guides online if you're struggling to do it. It's not good to be running outdated software. :wink:
 
