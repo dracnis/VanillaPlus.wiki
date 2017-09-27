@@ -1,3 +1,5 @@
+![](https://image.ibb.co/cHUuZQ/Vanilla_Plus.png)
+
 ## VanillaPlus
 
 * [Why VanillaPlus ?](https://github.com/dracnis/VanillaPlus/wiki/Why-VanillaPlus)
