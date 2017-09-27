@@ -191,7 +191,7 @@ Will apply potion effect to receiver.
 
 Format is : `EFFECT_TYPE:DURATION:LEVEL:AMBIENT:PARTICLES`.
 
-Note that I use level, not amplifier, that mean level 1 is level 1 not as minecraft where amplifier 1 mean level 2.
+Note that I use level, not amplifier, that mean level 1 is level 1 not as minecraft where amplifier 1 mean level 2. Can use `\n` for multiple effects.
 
 <details> 
   <summary>Example :</summary>
