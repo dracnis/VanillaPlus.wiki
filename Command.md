@@ -125,6 +125,14 @@ Usage : `<label> [player]`
 
 `SET` default false, if true you'll talk in this channel.
 
+If leave or switch is true add those node :
+
+`CANCELED` is message's path of message sent if command interrupted because can't leave current channel ( channel where we talk ). Use `sender` as [tag] for sender's placeholder.
+
+`CANCELED_OTHER` is message's path of message sent to sender if command interrupted because other player can't leave current channel ( channel where we talk ). Use `sender` as [tag] for sender's placeholder.
+
+`CANCELED_TO` is message's path of message sent to receiver if command interrupted because other player can't leave current channel ( channel where we talk ). Use `sender` as [tag] for sender's placeholder.
+
 Note, if you join a channel that only mean you can hear in this channel. If `SWITCH`, `LEAVE`, `JOIN` and `SET` are false will log an error.
 
 <details>
