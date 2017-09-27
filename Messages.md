@@ -172,19 +172,6 @@ If you move your cursor on hover tag the hover message will be displayed.
 
 </details>
 
-### `CONSOLE` ( Free )
-
-Will send message in console.
-
-<details> 
-  <summary>Example :</summary>
-
-```
- ...
-  CONSOLE: "This will be displayed in console."
-```
-</details>
-
 ### `EFFECT` ( Powered )
 
 Will apply potion effect to receiver.
