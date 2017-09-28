@@ -90,7 +90,7 @@ Note, if id is negative, the achievement will reset if player is unloaded ( can 
 
 `LORE_PATH` is message component's path, link to the description of the achievement .
 
-`ANNOUNCE` this achievement should be announced ?
+`ANNOUNCE` should this achievement be announced ?
 
 `LISTEN` is a list of stat's id listened. That mean if the a player's stat with this id update that'll try unlock this achievement.
 
