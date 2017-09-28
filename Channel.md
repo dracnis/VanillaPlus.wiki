@@ -78,9 +78,9 @@ This channel will send message only to player who listen it.
 
 `LEAVE` message's path, will send to channel's players when a player leave the channel. `sender` as [tag] for leaver placeholder.
 
-`P_JOIN` message's, default VOID, will send to player who join the channel
+`P_JOIN` message's, default VOID, will send to player who join the channel.
 
-`P_LEAVE` message's default VOID, will send to player who leave the channel
+`P_LEAVE` message's default VOID, will send to player who leave the channel.
 
 `MUTED` message's path, default VOID, will send to players who talk without talk power. `sender` as [tag] for sender placeholder.
 
