@@ -16,7 +16,7 @@ This is the message's path for the message sent when a player unlock an achievem
 
 ### `STORAGE`
 
-Is the storage you want use for save your titles.
+Is the storage you want use for save your achievements.
 
 ### `ACHIEVEMENT_ON_JOIN`
 
