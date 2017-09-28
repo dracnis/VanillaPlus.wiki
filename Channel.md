@@ -4,7 +4,7 @@ This is inside you `Channel.yml` file.
 
 ## `SETTINGS`
 
-Here are the settings for the titles. This is under settings section.
+Here are the settings for the channels. This is under settings section.
 
 ```
 SETTINGS:
