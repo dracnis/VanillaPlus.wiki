@@ -82,7 +82,7 @@ ACHIEVEMENT_LIST:
 
 Each achievement are created like this :
 
-The node is the id of the achievement, it's a number. Note, for faster save each missing number will be added to the storage table. If you have lower than 32,767, equals to 0 or bigger than 32,767 the node will be ignored. ( I think 32,767 achievements in a server is large enough ).
+The node is the id of the achievement, it's a number. Note, for faster save each missing number will be added to the storage table. If you have lower than -32,768, equals to 0 or bigger than 32,767 the node will be ignored. ( I think 32,767 achievements in a server is large enough ).
 
 Note, if id is negative, the achievement will reset if player is unloaded ( can create kind of quest ).
 
