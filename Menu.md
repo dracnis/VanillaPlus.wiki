@@ -41,9 +41,38 @@ Node is icon alias and value is list of slot.
 ```
 FILL:
  PANNEL_7:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
   - 10
-  - 11
-  - 12
+  - 18
+  - 19
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+```
+
+</details>
+
+Note: Since version 1.0.1 you can configure slots in-line with `;` as separator and `-` for range.
+<details><summary>Example</summary>
+
+```
+FILL:
+ PANNEL_7: "1-10;18;19;27-35"
+ BACK_MENU: "36"
 ```
 
 </details>
