@@ -19,7 +19,7 @@ Here you can configure those nodes :
 
 `TYPE` is inventory type, default is `CHEST`, list of possibility are bukkit inventory types. Note, if is `CHEST` will be filled by `FILL` icon created in `Icon.yml`.
 
-`ROWS` if you use a chest you can chose how many rows you have in this chest. Note if bigger than 6, non modded client will see something weird. Allowed between 0 and 12 inclusive.
+`ROWS` if you use a chest you can chose how many rows you have in this chest. Note if bigger than 6, non modded client will see something weird. Allowed between 0 and 12 inclusive. Default's value is `3`.
 
 `REFRESH` in second, how many second should refresh the menu ? ( if bigger than 30 don't refresh )
 
