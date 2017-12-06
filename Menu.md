@@ -17,7 +17,7 @@ Here you can configure those nodes :
 
 `NAME_PATH` is message component path of menu name. You can use placeholder in this message.
 
-`TYPE` is inventory type, default is chest. Note, if is chest will be filled by `FILL` icon created in `Icon.yml`.
+`TYPE` is inventory type, default is `CHEST`, list of possibility are bukkit inventory types. Note, if is `CHEST` will be filled by `FILL` icon created in `Icon.yml`.
 
 `ROWS` if you use a chest you can chose how many rows you have in this chest. Note if bigger than 6, non modded client will see something weird. Allowed between 0 and 12 inclusive.
 
