@@ -374,7 +374,7 @@ Usage : `<label> [player]`
 
 ### `MENU_OPEN`
 
-This command allow you to change you name.
+This command allow you to open a menu.
 
 Usage : 
 
