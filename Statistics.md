@@ -26,7 +26,7 @@ STAT_LIST:
 
 Each statistic are created like this :
 
-The node is the id of the statistic, it's a number. Note, for faster save each missing number will be added to the storage table. If you have lower than 1 or bigger than 32,767 the node will be ignored. ( I think 32,767 titles in a server is large enough ).
+The node is the id of the statistic, it's a number. Note, for faster save each missing number will be added to the storage table. If you have lower than 1 or bigger than 32,767 the node will be ignored. ( I think 32,767 stats in a server is large enough ).
 
 `NAME_PATH` is message component's path, link to the name of the statistic.
 
