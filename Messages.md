@@ -195,14 +195,14 @@ Will send sound to receiver.
 
 Format is : `SOUND:VOLUME:PITCH`.
 
-Note, is sound not a vanilla sound will send as access path sound, that'll do something only if client has custom texture-pack.
+Note, if sound isn't a vanilla sound will send as access path sound, that'll do something only if client has custom texture-pack. For vanilla sounds, must be only uppercase with underscores, if so, will log if didn't found a sound.
 
 <details> 
   <summary>Example :</summary>
 
 ```
  ...
-  NOTE: "ARROW_HIT:1:2"
+  NOTE: "ARROW_HIT:1:2" #1.8 Sound
 ```
 
 ```
