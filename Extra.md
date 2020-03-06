@@ -6,7 +6,7 @@ This is inside `Extra.yml` file.
 
 Here you can create custom food. The node is the type of food, need to be specified under `EXTRA_TYPE` nbt.
 
-Important note, apple and napple are reserved for golden apple and notch apple if you want override them.
+Important note, gapple and napple are reserved for golden apple and notch apple if you want override them.
 
 Each food are created like this :
 
