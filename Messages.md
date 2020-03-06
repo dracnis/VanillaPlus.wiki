@@ -189,7 +189,7 @@ Note that I use level, not amplifier, that mean level 1 is level 1 not as minecr
 ```
 </details>
 
-### `NOTE` ( Powered )
+### `NOTE` ( Free )
 
 Will send sound to receiver.
 
