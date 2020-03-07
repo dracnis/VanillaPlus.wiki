@@ -71,7 +71,7 @@ This icon allow you to display achievement.
 
 It's the basic icon.
 
-`ITEM` under this node you can create you item.
+`ITEM` under this node you can create your item.
 
 `SKULL_SELF` if true and item is player skull, will display menu's owner's skull.
 
