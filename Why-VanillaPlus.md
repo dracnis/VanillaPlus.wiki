@@ -1,22 +1,14 @@
-## What new ?
+VanillaPlus was designed to provide for the needs I have when I create a minecraft server whether it's for me or for someone else.
 
-You can create menu with ChestCommand or BossChop, but ChestCommand isn't enought powerfull and BossChop isn't friendly user. And any plugin allow you translate your menu.
+First of all, it is a translation system that is the result of what I coded during the time I coded minecraft plugins.
+This system is powerful and fully configurable. Speaking of configurable, this plugin is very configurable and not only for translation.
 
-You can use PlaceHolderApi for placeholder but will be really less improved since for each message all loaded placeholder are tried.
+Then we find a placeholder system, so I know, placeholderAPI exists but unfortunately was not a solution at the time because it was too heavy and may still be.
 
-Since almost nobody use translation api I added death's message manager and achievement even if I know that some good plugin already do it.
+What would be the use of a translation and placeholder system without a message system? Actually, to many things, but that's not really the point, the point here is the presence of a fully configurable message system, each message has different types and the majority also have different message components. This means even more flexibility, you can delete a message or choose to display it differently, it's up to you.
 
-Message are created by access path, like this you can use same message lots of time without overload your server.
+Discover also a brand new way to manage your server with requirements, unlike permissions they allow you to choose the conditions to be met to be able to perform certain actions, thus allowing more flexibility because you can ask for an item, a statistic, a number of players a line, ... or ask for nothing, whether to allow it to everyone or on the contrary to no one, this way you will gain in performance.
 
-All message are configurable with MessageComponent which allow you to chose what kind of message it's ( raw message, title, subtitle, header and footer, action bar, ... ).
+Still not convinced?
 
-I use requirement instead of permission, this allow you to configure what is required for each action ( permission, object, currency, ... ).
-
-You can create your own command, instead of create lot of command you could never use you can create your own path, requiement, message and edit them if they do same thing ( ex: "/spawn" and "/warp mining" are just teleport to coordinates ).
-
-### Borred of minecraft "static" ?
-
-Create your own food, with effect, food, saturation and sound.
-
-Edit block value like explosion resistance, if can explode or not and even if can mine it.
-Remove item recipe and add new one.
+That's good because that's not all, this plugin also manages statistics, successes, titles, money, menus and much more, so don't hesitate anymore.
