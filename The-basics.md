@@ -42,8 +42,6 @@ These managers need to have the created objects directly in their file and acces
 
 These managers work like the indexed ones but have the added ability to create the object directly where it will be used, so you don't need to list an object that will only be used once.
 
-******
-
 # YAML
 
 The second important point to understand is the YAML, although the majority of the configuration files on bukkit use the yml extension, some are not in YAML format where others don't actually use the YAML system.
