@@ -41,3 +41,40 @@ These managers need to have the created objects directly in their file and acces
 ## On-site managers.
 
 These managers work like the indexed ones but have the added ability to create the object directly where it will be used, so you don't need to list an object that will only be used once.
+
+******
+
+# YAML
+
+The second important point to understand is the YAML, although the majority of the configuration files on bukkit use the yml extension, some are not in YAML format where others don't actually use the YAML system.
+
+The important point in YAML is the path system :
+
+```
+REQUIREMENT_LIST:
+   ADMIN: "group.admin" 
+   FONDA: "group.fonda"
+   MODO: "group.modo"
+   PREMIUM: "group.premium"
+   DEV: "group.dev"
+```
+
+Here the value `group.admin` has the path `REQUIREMENT_LIST.ADMIN`.
+
+Which means it would be the same thing to have this:
+
+```
+REQUIREMENT_LIST.ADMIN: "group.admin" 
+REQUIREMENT_LIST.FONDA: "group.fonda"
+REQUIREMENT_LIST.MODO: "group.modo"
+REQUIREMENT_LIST. PREMIUM: "group.premium"
+REQUIREMENT_LIST.DEV: "group.dev"
+```
+
+If it helps you to find your way around, don't hesitate, and it will also help you avoid making mistakes about the number of spaces to put before each line.
+
+If it's useful to know it is for the translation system because it uses the path to the text to be used.
+
+Moreover, if you configure one of your files wrongly, in the sense that your file does not respect the YAML format, it will probably generate a lot of errors, if you have a doubt about your file, do not hesitate to check it with tools such as [https://yamlchecker.com/](https://yamlchecker.com/) .
+
+To help you, the api has a logger system that can show you a lot of errors in case of bad configuration that should help you to correct them with the help of the documentation.
