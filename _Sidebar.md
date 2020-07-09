@@ -6,6 +6,7 @@
 
 ### Setup
 * [Instalation](https://github.com/dracnis/VanillaPlus/wiki/Setup)
+* [The basics](https://github.com/dracnis/VanillaPlus/wiki/The-basics)
 * [First step](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-))
 * [Messages](https://github.com/dracnis/VanillaPlus/wiki/Messages)
 * [Requirement](https://github.com/dracnis/VanillaPlus/wiki/Requirement)
