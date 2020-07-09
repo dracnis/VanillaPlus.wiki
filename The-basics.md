@@ -79,8 +79,14 @@ To help you, the api has a logger system that can show you a lot of errors in ca
 
 # API
 
-Finally, VanillaPlus is an API, which means that the content of this plugin is designed to be reused by other plugins.
+Then, VanillaPlus is an API, which means that the content of this plugin is designed to be reused by other plugins.
 
 For this reason, all the files present will have the same functionality with other plugins, except for the config.yml which contains parameters exclusive to VanillaPlus.
 
 We will therefore see the different functionalities as such and not per file, the majority of the options are grouped in the same file but some VanillaPlus exclusive parameters will be exported in the config.yml file.
+
+# Requirement
+
+Finally, you have to know that my plugin doesn't use permission, instead it has a fully configurable system of requirement which allows you to allow certain actions only in specific cases.
+
+Of course, you can always set permissions if you want, although I don't recommend it, the abundance of permissions tends to make minecraft servers heavier.
