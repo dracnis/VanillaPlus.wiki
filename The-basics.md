@@ -76,3 +76,11 @@ If it's useful to know it is for the translation system because it uses the path
 Moreover, if you configure one of your files wrongly, in the sense that your file does not respect the YAML format, it will probably generate a lot of errors, if you have a doubt about your file, do not hesitate to check it with tools such as [https://yamlchecker.com/](https://yamlchecker.com/) .
 
 To help you, the api has a logger system that can show you a lot of errors in case of bad configuration that should help you to correct them with the help of the documentation.
+
+# API
+
+Finally, VanillaPlus is an API, which means that the content of this plugin is designed to be reused by other plugins.
+
+For this reason, all the files present will have the same functionality with other plugins, except for the config.yml which contains parameters exclusive to VanillaPlus.
+
+We will therefore see the different functionalities as such and not per file, the majority of the options are grouped in the same file but some VanillaPlus exclusive parameters will be exported in the config.yml file.
