@@ -186,7 +186,7 @@ By adding this prefix, the action message will have priority 5 ( can replace 5 b
 Nb : if you don't provide the priority it will be 0.
 </details>
 
-### `BASE` ( Free )
+### `BASE`
 
 Will send message in client chat.
 
@@ -363,7 +363,7 @@ Note that I use level, not amplifier, that mean level 1 is level 1 not as minecr
 ```
 </details>
 
-### `SOUND` ( Free )
+### `SOUND`
 
 Will send sound to receiver.
 
@@ -389,7 +389,7 @@ Nb : Be carefull with sound since they changed 3 times since 1.8.
 ```
 </details>
 
-### `SUBTITLE` ( Free )
+### `SUBTITLE`
 
 Will send subtitle to receiver.
 
@@ -404,7 +404,7 @@ Note, if you don't send a title message after, the minecraft's mechanic do that 
 ```
 </details>
 
-### `TAB` ( Free )
+### `TAB`
 
 Will send header and footer to receiver.
 
@@ -419,7 +419,7 @@ To split message you must put `\n\n`, text before will be header and after will 
 ```
 </details>
 
-### `TITLE` ( Free )
+### `TITLE`
 
 Will send title to receiver.
 
@@ -460,7 +460,7 @@ FALLBACK_PLUGIN: VanillaPlus
 
 ## MESSAGE_LIST
 
-Here you can configure message that can be reused later. These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to maximum character.
+Here you can configure message that can be reused later. These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
 
 Common format for a message is : 
 
@@ -487,7 +487,7 @@ MESSAGE_LIST:
 <details> 
   <summary>Type list</summary>
 
-### `BASE` ( Free )
+### `BASE`
 
 Common type, you'll use this one almost every time. Require node `TYPE` with `BASE` as value and list of message component type and with message as value.
 <details> 
@@ -616,13 +616,512 @@ There are the static placeholders which will be replaced directly at the plugin 
 
 The general placeholders, which will display the same thing regardless of the player, depending or independently of the language.
 
+<details> 
+  <summary>Type list</summary>
+
+### `Java version`
+
+Will replace `%java_version% by the server java version .
+<details> 
+  <summary>Example :</summary>
+
+```
+Your server use java version %java_version%.
+```
+</details>
+
+</details>
+
 #### User placeholders
 
 And finally the user placeholders, which will display information about the user who is designated by a ``[tag]`` which can take several values depending on the messages to define different people related to it. In each of them, it is possible to replace ``[tag]`` by ``player`` to display the information of the person who receives the message.
+
+<details> 
+  <summary>Type list</summary>
+
+### Abso ( Powered )
+
+Will replace `%[tag]_abso%` or `%[tag]_abso_[rate]%` by the [tag]'s absorption's amount multiplied by `[rate]`.
+
+`[rate]` is a double value like `1`, `0.5`, `14.375`, ...
+
+The final amount is rounded with one value after dot, like `4.6`, only if rate had one `.`, else will round the value.
+
+Nb : useless 0 isn't allowed exepted for `1.0`.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_abso_0.5% absorption's heart.
+```
+</details>
+
+### Achievement ISO date ( Powered )
+
+Will replace `%[tag]_achievement_date_iso_[id]%` by the iso date `[tag]` got the achievement `[id]` ( 2020-07-24 ), can also display time if the achievement store it (2020-07-24T22:49:40).
+
+Will return empty text if `[tag]` didn't got the achievement.
+
+`[id]` is the achievement alias id.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have unlocked the god success the %player_achievement_data_iso_god%.
+```
+</details>
+
+### Border radius ( Powered )
+
+Will replace `%[tag]_border_radius%` by the `[tag]`'s world border radius ( half of the border size ).
+
+<details> 
+  <summary>Example :</summary>
+
+```
+The world border is -%player_border_radius%/+%player_border_radius% blocs from the center.
+```
+</details>
+
+### Currency
+
+Will replace `%[tag]_currency_[id]%` by [tag]'s currency's amount formatted and name.
+
+`[id]` is the alias id of currency you want to display.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_currency_1%.
+```
+</details>
+
+### Currency amount
+
+Will replace `%[tag]_currency_amount_[id]%` by [tag]'s currency's amount formatted without name.
+
+`[id]` is the alias id of currency you want to display.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_currency_1% Coin.
+```
+</details>
+
+### Id
+
+Will replace `%[tag]_id%` by [tag]'s id. Id is also your position on server join.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Your the %player_id%° player on this server.
+```
+</details>
+
+### Life ( Powered )
+
+Will replace `%[tag]_life%` or `%[tag]_life_[rate]%` by the [tag]'s life's amount multiplied by `[rate]`.
+
+`[rate]` is a double value like `1`, `0.5`, `14.375`, ...
+
+The final amount is rounded with one value after dot, like `4.6`, only if rate had one `.`, else will round the value.
+
+Nb : useless 0 isn't allowed exepted for `1.0`.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_abso_0.5% absorption's heart.
+```
+</details>
+
+### Name
+
+Will replace `%[tag]_name%` by the [tag]'s name or nickname if is nicknamed.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_name% and welcome on my server.
+```
+</details>
+
+
+### Ping ( Powered )
+
+Will replace `%[tag]_ping%` by the [tag]'s ping in millisecond.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Your ping is %player_ping% ms.
+```
+</details>
+
+### Position ( Powered )
+
+Will replace `%[tag]_pos_x%` by the [tag]'s x coordinate.
+
+Will replace `%[tag]_pos_y%` by the [tag]'s y coordinate.
+
+Will replace `%[tag]_pos_z%` by the [tag]'s z coordinate.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+I know your location is x : %player_pos_x%, y : %player_pos_y% and z : %player_pos_z%.
+```
+</details>
+
+### Prefix
+
+Will replace `%[tag]_prefix%` by the [tag]'s prefix if not nicknamed.
+
+Will replace `%[tag]_prefix_"[replacement]"%` by the [tag]'s prefix if not nicknamed or [replacement].
+
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_prefix_"you're nicknamed and you're nickname is : "%%player_name%.
+```
+</details>
+
+### Prefix color
+
+Will replace `%[tag]_prefix_color%` by the [tag]'s prefix color if not nicknamed.
+
+Will replace `%[tag]_prefix_color_"[replacement]"%` by the [tag]'s prefix color if not nicknamed or [replacement].
+
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+Prefix color is the actives color at the end of the prefix.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_prefix_color_"&8[&c-&8]&c"%%player_name%.
+```
+</details>
+
+### Real name
+
+Will replace `%[tag]_real_name%` by the [tag]'s name even if nicknamed.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_real_name%.
+```
+</details>
+
+### Real prefix
+
+Will replace `%[tag]_real_prefix%` by the [tag]'s prefix even if nicknamed.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_real_prefix%%player_real_name%.
+```
+</details>
+
+### Real prefix color
+
+Will replace `%[tag]_real_prefix_color%` by the [tag]'s prefix's color even if nicknamed.
+
+Prefix color is the actives color at the end of the prefix.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_real_prefix_color%%player_real_name%.
+```
+</details>
+
+### Real suffix
+
+Will replace `%[tag]_real_suffix%` by the [tag]'s suffix even if nicknamed.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_real_suffix%%player_real_name%.
+```
+</details>
+
+### Real suffix color
+
+Will replace `%[tag]_real_suffix_color%` by the [tag]'s suffix's color even if nicknamed.
+
+Suffix color is the actives color at the end of the suffix.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_real_suffix_color%%player_real_name%.
+```
+</details>
+
+### Setting current
+
+Will replace `%[tag]_current_setting_[setting]%` by the [tag]'s [setting]'s value.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Your mp are %player_current_setting_MP%.
+```
+</details>
+
+### Setting next
+
+Will replace `%[tag]_next_setting_[setting]%` by the [tag]'s next [setting]'s value.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Your mp are %player_current_setting_MP% click to change to %player_next_setting_MP%.
+```
+</details>
+
+### Setting previous
+
+Will replace `%[tag]_previous_setting_[setting]%` by the [tag]'s previous [setting]'s value.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You set your mp from %player_previous_setting_MP% to %player_current_setting_MP%.
+```
+</details>
+
+### Stat ratio ( Powered )
+
+Will replace `%[tag]_stat_ratio_[id1]/[id2]%` by the result of : [tag]'s stat [id1] amount / [tag]'s stat [id2] amount.
+
+`[id1]` is stat alias id.
+
+`[id2]` is stat alias id.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Your kdr is %player_stat_ratio_kill/death%.
+```
+</details>
+
+### Stat session
+
+Will replace `%[tag]_stat_session_value_[id]%` by [tag]'s stat session's amount.
+
+Session is determined by `KEEP_IN_MEMORY` time.
+
+`[id]` is the alias id of the stat.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_stat_session_value_kill% kill this session.
+```
+</details>
+
+### Stat value
+
+Will replace `%[tag]_stat_value_[id]%` by [tag]'s stat's value.
+
+`[id]` is the alias id of the stat.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_stat_value_kill% kill.
+```
+</details>
+
+### Suffix
+
+Will replace `%[tag]_suffix%` by the [tag]'s suffix if not nicknamed.
+
+Will replace `%[tag]_suffix_"[replacement]"%` by the [tag]'s suffix if not nicknamed or [replacement].
+
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_name%%player_suffix_"&7 <== this guy is nicknamed"%.
+```
+</details>
+
+### Suffix color
+
+Will replace `%[tag]_suffix_color%` by the [tag]'s suffix color if not nicknamed.
+
+Will replace `%[tag]_suffix_color_"[replacement]"%` by the [tag]'s suffix color if not nicknamed or [replacement].
+
+Note, replacement can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+Suffix color is the actives color at the end of the suffix.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_name%%player_suffix_color_"&8[&c<&7-&8]&c"%.
+```
+</details>
+
+### Title amount ( Powered )
+
+Will replace `%[tag]_title_amount_[value]%` by the [tag]'s title's amount.
+
+`[value]` is title's rank, if 0 count all owned title.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+You have %player_title_amount_0% title including %player_title_amount_1% in rank 1.
+```
+</details>
+
+
+### Title name
+
+Will replace `%[tag]_title_name%` by the [tag]'s title's name.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %player_title_name% %player_name%.
+```
+</details>
+
+### Title name format
+
+Will replace `%"[prefix]"_[tag]_title_name_form_"[suffix]"%` by the [tag]'s title's name with prefixed by [prefix] and suffixed by [suffix].
+
+Note, `[prefix]` can't have `"_` inside you still can do something like this if you need it `&7"&7_` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+Note, `[suffix]` can't have `"%` inside you still can do something like this if you need it `&7"&7%` ( add the same color between them ). Since I added this fix, long replacement can overload your server, by long I mean thousands of char but be careful.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+Hi %"&8["_player_title_name_form_"&8]"%%player_name%.
+```
+</details>
+
+### Title description
+
+Will replace `%[tag]_title_lore%` by the [tag]'s title's description.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+%player_title_name_form% -> %player_title_lore%.
+```
+</details>
+
+
+</details>
 
 Finally, there are placeholders that are already created and usable and others that can be created in the configuration file.
 
 ## PLACEHOLDER_LIST
 
-Here you can configure placeholder that can be reused later. 
-These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to maximum character.
+Here you can configure placeholder that can be reused later in message components. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+
+Common format is : 
+
+```
+ #Key is just for bukkit config support here.
+ `key`:
+  TYPE: `placeholder's type`
+  PLACEHOLDER: `placeholder`
+  REPLACEMENT: `replacement`
+ # for short format with only `BASE` placeholder.
+ # Nb : with this format the `placeholder` is limited to 24 character
+ `placeholder`: `replacement`
+```
+
+Nb : `placeholder` will be formated like this %`placeholder`% and search this exact char sequence.
+
+<details><summary>Example</summary>
+
+```
+PLACEHOLDER_LIST:
+ VPP: "&8[&cVanillaPlus&8]&7"
+ networkname: VPServer
+ 1:
+  TYPE: BASE
+  PLACEHOLDER: "tipsurl"
+  REPLACEMENT: "http://www.paypal.me/Soreth"
+ twitterurl: "https://twitter.com/Soreth__"
+ 
+```
+</details>
+
+<details> 
+  <summary>Type list</summary>
+
+### `BASE`
+
+This type allow you to create static placeholder.
+
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: BASE
+  PLACEHOLDER: "tipsurl"
+  REPLACEMENT: "http://www.paypal.me/Soreth"
+```
+</details>
+
+### `COMPONENT` ( Powered )
+
+This type allow you to create static translatable placeholder.
+
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: COMPONENT
+   PLACEHOLDER: "currencytag"
+   REPLACEMENT: "FORMAT.CURRENCY"
+```
+</details>
+</details>
