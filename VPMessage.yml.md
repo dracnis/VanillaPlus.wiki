@@ -174,6 +174,16 @@ Will send message in action's bar ( minecraft add api in 1.11 but created it lon
  ...
   ACTION: "This will be displayed in action's bar."
 ```
+or : 
+
+```
+ ...
+  ACTION: "¤¤5¤¤This will be displayed in action's bar."
+```
+
+By adding this prefix, the action message will have priority 5 ( can replace 5 by any value ) and will be sent only if the last action message was sent more than 2 second ago or has lower or equal priority.
+
+Nb : if you don't provide the priority it will be 0.
 </details>
 
 ### `BASE` ( Free )
@@ -611,3 +621,8 @@ The general placeholders, which will display the same thing regardless of the pl
 And finally the user placeholders, which will display information about the user who is designated by a "[tag]`` which can take several values depending on the messages to define different people related to it. In each of them, it is possible to replace ``[tag]`` by ``player`` to display the information of the person who receives the message.
 
 Finally, there are placeholders that are already created and usable and others that can be created in the configuration file.
+
+## PLACEHOLDER_LIST
+
+Here you can configure placeholder that can be reused later. 
+These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to maximum character.
