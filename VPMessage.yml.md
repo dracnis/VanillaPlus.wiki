@@ -618,7 +618,7 @@ The general placeholders, which will display the same thing regardless of the pl
 
 #### User placeholders
 
-And finally the user placeholders, which will display information about the user who is designated by a "[tag]`` which can take several values depending on the messages to define different people related to it. In each of them, it is possible to replace ``[tag]`` by ``player`` to display the information of the person who receives the message.
+And finally the user placeholders, which will display information about the user who is designated by a ``[tag]`` which can take several values depending on the messages to define different people related to it. In each of them, it is possible to replace ``[tag]`` by ``player`` to display the information of the person who receives the message.
 
 Finally, there are placeholders that are already created and usable and others that can be created in the configuration file.
 
