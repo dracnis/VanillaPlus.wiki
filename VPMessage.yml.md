@@ -639,7 +639,41 @@ And finally the user placeholders, which will display information about the user
 <details> 
   <summary>Type list</summary>
 
-### Abso ( Powered )
+
+**********
+* [Absorption](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#Absorption--powered-)
+* [Achievement ISO date](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#achievement-iso-date--powered-)
+* [Border radius](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#border-radius--powered-)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#currency)
+* [Currency amount](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#currency-amount)
+* [Id](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#id)
+* [Life](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#life--powered-)
+* [Name](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#name)
+* [Ping](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#ping--powered-)
+* [Position (x,y,z)](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#position--powered-)
+* [Prefix](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#prefix)
+* [Prefix color](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#prefix-color)
+* [Real name](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#real-name)
+* [Real prefix](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#real-prefix)
+* [Real prefix color](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#real-prefix-color)
+* [Real suffix](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#real-suffix)
+* [Real suffix color](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#real-suffix-color)
+* [Setting current](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#setting-current)
+* [Setting next](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#setting-next)
+* [Setting previous](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#setting-previous)
+* [Stat ratio](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#stat-ratio--powered-)
+* [Stat session](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#stat-session)
+* [Stat value](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#stat-value)
+* [Suffix](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#suffix)
+* [Suffix color](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#suffix-color)
+* [Title amount](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#title-amount--powered-)
+* [Title name](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#title-name)
+* [Title name format](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#title-name-format)
+* [Title description](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml#title-description)
+********
+
+
+### Absorption ( Powered )
 
 Will replace `%[tag]_abso%` or `%[tag]_abso_[rate]%` by the [tag]'s absorption's amount multiplied by `[rate]`.
 
