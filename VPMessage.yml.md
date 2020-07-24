@@ -323,6 +323,19 @@ If you move your cursor on hover tag the hover message will be displayed.
 
 </details>
 
+### `COMMAND` ( Powered )
+
+Will execute the command as the client.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+ ...
+  COMMAND: "teleport %sender_name%"
+```
+</details>
+
 ### `EFFECT` ( Powered )
 
 Will apply potion effect to receiver.
