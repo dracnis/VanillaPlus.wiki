@@ -465,6 +465,7 @@ Common format for a message is :
  `alias`: `component value`
 ```
 <details><summary>Example</summary>
+
 ```
 MESSAGE_LIST:
  #This way, if we use PLAYER_LIST as a value for a message in another configuration file, it will redirect to a `TAB` message with `FORMAT.TAB` as content.
