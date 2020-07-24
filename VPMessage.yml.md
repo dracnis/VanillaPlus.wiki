@@ -591,3 +591,23 @@ This type allow you send two messages, one for the players who validate the requ
 Nb : In the example above, I used direct translation to prevent you from seeing only path, but if you want translate your message you still need to provide message component with translation path.
 
 *************
+
+# Placeholder
+
+Now that we've seen all this, let's move on to the placeholders. The principle of placeholders is, as their name implies, to hold the place. In concrete terms, they are there to be replaced afterwards by something else.
+
+There are three types of placeholders.
+
+#### Static placeholders
+
+There are the static placeholders which will be replaced directly at the plugin startup because they will always return the same thing.
+
+#### General placeholders
+
+The general placeholders, which will display the same thing regardless of the player, depending or independently of the language.
+
+#### User placeholders
+
+And finally the user placeholders, which will display information about the user who is designated by a "[tag]`` which can take several values depending on the messages to define different people related to it. In each of them, it is possible to replace ``[tag]`` by ``player`` to display the information of the person who receives the message.
+
+Finally, there are placeholders that are already created and usable and others that can be created in the configuration file.
