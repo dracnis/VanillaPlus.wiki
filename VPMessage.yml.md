@@ -46,7 +46,7 @@ This system is based on a cache that will load in RAM all messages when the plug
 
 As I said, message components are meant to be translatable but also, as their name indicates, to be components of the messages and in general will be used for the majority of the texts used by my plugins.
 
-## COMPONENTS_SETTINGS
+## `COMPONENTS_SETTINGS`
 
 Here you will find the parameters related to the message components.
 
@@ -150,7 +150,7 @@ This option allow you to configure a FALLBACK_PLUGIN, that way if your translati
 FALLBACK_PLUGIN: VanillaPlus
 `
 
-## COMPONENTS_LIST
+## `COMPONENTS_LIST`
 
 Here you can configure message components that can be reused later. These are aliases, so you can use the name of the message component instead of its location. This feature is disabled if the translation is flat. Key can only have latin alphanumeric character, `-`, `.` or `_` up to 128 character and can't start or end with `.`.
 
@@ -446,7 +446,7 @@ Unlike message components, messages are designed to be sent to the player, for t
 
 In this way you will be able to fully configure the experience of your players.
 
-## MESSAGE_SETTINGS
+## `MESSAGE_SETTINGS`
 
 Here you will find the parameters related to the messages.
 
@@ -458,7 +458,7 @@ This option allow you to configure a FALLBACK_PLUGIN, that way if your message a
 FALLBACK_PLUGIN: VanillaPlus
 `
 
-## MESSAGE_LIST
+## `MESSAGE_LIST`
 
 Here you can configure message that can be reused later. These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
 
@@ -1092,7 +1092,7 @@ Will replace `%[tag]_title_lore%` by the [tag]'s title's description.
 
 Finally, there are placeholders that are already created and usable and others that can be created in the configuration file.
 
-## PLACEHOLDER_LIST
+## `PLACEHOLDER_LIST`
 
 Here you can configure placeholder that can be reused later in message components. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
 
@@ -1158,4 +1158,266 @@ This type allow you to create static translatable placeholder.
    REPLACEMENT: "FORMAT.CURRENCY"
 ```
 </details>
+</details>
+
+*************
+
+# Channel
+
+To finish with this file, it is possible to create channels, this way you will be able to separate the different players in different channels if you want or simply change the appearance of the minecraft channel.
+
+## `CHANNEL_SETTINGS`
+
+Here you will find the parameters related to the channels.
+
+##### `FALLBACK_PLUGIN`
+
+This option allow you to configure a FALLBACK_PLUGIN, that way if your channel ain't found, the API will search in the fallback plugin's channels, If the fallback plugin doesn't have the channel either, it will look in its fallback plugin if it has one and so on.
+
+`
+FALLBACK_PLUGIN: VanillaPlus
+`
+
+##### `BYPASS_MUTE_REQUIREMENT`
+
+Is the requirement to bypass channel mute.
+
+##### `DEFAULT`
+
+This is the name of the default channel.
+
+##### `CHANNEL_LIST`
+
+This node is optional, it allow you add some requirement to join some channel on server join.
+
+The node is the name of the channel.
+
+Each node have :
+
+`REQUIREMENT` is the requirement used to join this channel.
+
+`TALK` if true will talk in this channel by default, otherwise will just listen in this channel.
+
+<details>
+ <summary>Example</summary>
+
+```
+...
+ CHANNEL_LIST:
+  STAFF:
+   REQUIREMENT: STAFF
+   TALK: true
+```
+
+</details>
+
+
+
+## `CHANNEL_LIST`
+
+Here you can configure channels. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+Each channel has node as name.
+
+```
+CHANNEL_LIST:
+ `name`:
+ ...
+```
+
+<details>
+<summary>Type list</summary>
+
+### `BASE`
+
+This channel will send message only to player who listen it.
+
+`ALLOW_IN` default false, if true player will can talk in channel, else if ALLOW_OUT is true player will talk in broadcast.
+
+`ALLOW_OUT` default false, if true player will can talk in broadcast with `!` or `*`, if ALLOW_OUT and ALLOW_IN are false channel is muted.
+
+`TRY_OUT` default false, if true instead of getting alone message, will first try if can send message in broadcast.
+
+`MIN_CHAR` default 2, the amount of char required to send the message.
+
+`ALONE_MESSAGE` message's path, will send to players who talk alone. `sender` as [tag] for sender placeholder.
+
+`JOIN_MESSAGE` message's path, will send to channel's players when a player join the channel. `sender` as [tag] for joiner placeholder.
+
+`LEAVE_MESSAGE` message's path, will send to channel's players when a player leave the channel. `sender` as [tag] for leaver placeholder.
+
+`PRIVATE_JOIN_MESSAGE` message's, default VOID, will send to player who join the channel.
+
+`PRIVATE_LEAVE_MESSAGE` message's default VOID, will send to player who leave the channel.
+
+`MUTED_MESSAGE` message's path, default VOID, will send to players who talk without talk power. `sender` as [tag] for sender placeholder.
+
+`MUTE_IN_MESSAGE` message's path, default VOID, will send to channel's players when private become muted.
+
+`MUTE_OUT_MESSAGE` message's path, default VOID, will send to channel's players when broadcast become muted.
+
+`TALK_IN_MESSAGE` message's path, default VOID, will send to channel's players. `sender` as [tag] for sender placeholder, `%message%` for sender's message.
+
+`TALK_OUT_MESSAGE` message's path, will send to all players. `sender` for sender placeholder, `%message%` for sender's message.
+
+`UNMUTE_IN_MESSAGE` message's path, will send to channel's players when private is no longer muted.
+
+`UNMUTE_OUT_MESSAGE` message's path, will send to channel's players when broadcast is no longer muted.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ STAFF:
+  TYPE: BASE
+  ALLOW_OUT: true
+  ALLOW_IN: true
+  TRY_OUT: false
+  MIN_CHAR: 1
+  ALONE_MESSAGE: "CHANNEL.STAFF.ALONE"
+  JOIN_MESSAGE: "CHANNEL.STAFF.JOIN"
+  LEAVE_MESSAGE: "CHANNEL.STAFF.LEAVE"
+  PRIVATE_JOIN_MESSAGE: "CHANNEL.STAFF.P_JOIN"
+  PRIVATE_LEAVE_MESSAGE: "CHANNEL.STAFF.P_LEAVE"
+  MUTED_MESSAGE: "CHANNEL.STAFF.MUTED"
+  MUTE_IN_MESSAGE: "CHANNEL.STAFF.MUTE_IN"
+  MUTE_OUT_MESSAGE: "CHANNEL.STAFF.MUTE_OUT"
+  TALK_IN_MESSAGE: "CHANNEL.STAFF.TALK_IN"
+  TALK_OUT_MESSAGE: "CHANNEL.STAFF.TALK_OUT"
+  UNMUTE_IN_MESSAGE: "CHANNEL.STAFF.UNMUTE_IN" 
+  UNMUTE_OUT_MESSAGE: "CHANNEL.STAFF.UNMUTE_OUT" 
+```
+
+</details>
+
+### `GLOBAL` ( Powered )
+
+This channel will send message to all player every time and has same fields as `BASE`.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ GLOBAL:
+  TYPE: GLOBAL
+  ALLOW_OUT: true
+  ALLOW_IN: true
+  TRY_OUT: false
+  MIN_CHAR: 1
+  ALONE_MESSAGE: "CHANNEL. GLOBAL.ALONE"
+  JOIN_MESSAGE: "CHANNEL. GLOBAL.JOIN"
+  LEAVE_MESSAGE: "CHANNEL. GLOBAL.LEAVE"
+  PRIVATE_JOIN_MESSAGE: "CHANNEL. GLOBAL.P_JOIN"
+  PRIVATE_LEAVE_MESSAGE: "CHANNEL. GLOBAL.P_LEAVE"
+  MUTED_MESSAGE: "CHANNEL. GLOBAL.MUTED"
+  MUTE_IN_MESSAGE: "CHANNEL. GLOBAL.MUTE_IN"
+  MUTE_OUT_MESSAGE: "CHANNEL. GLOBAL.MUTE_OUT"
+  TALK_IN_MESSAGE: "CHANNEL. GLOBAL.TALK_IN"
+  TALK_OUT_MESSAGE: "CHANNEL. GLOBAL.TALK_OUT"
+  UNMUTE_IN_MESSAGE: "CHANNEL. GLOBAL.UNMUTE_IN" 
+  UNMUTE_OUT_MESSAGE: "CHANNEL. GLOBAL.UNMUTE_OUT" 
+```
+
+</details>
+
+### `PRIVATE` ( Powered )
+
+This channel will send message only to sender and has same fields as `BASE`.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ PRIVATE:
+  TYPE: PRIVATE
+  ALLOW_OUT: true
+  ALLOW_IN: true
+  TRY_OUT: false
+  MIN_CHAR: 1
+  ALONE_MESSAGE: "CHANNEL. PRIVATE.ALONE"
+  JOIN_MESSAGE: "CHANNEL. PRIVATE.JOIN"
+  LEAVE_MESSAGE: "CHANNEL. PRIVATE.LEAVE"
+  PRIVATE_JOIN_MESSAGE: " CHANNEL. PRIVATE.P_JOIN"
+  PRIVATE_LEAVE_MESSAGE: " CHANNEL. PRIVATE.P_LEAVE"
+  MUTED_MESSAGE: "CHANNEL. PRIVATE.MUTED"
+  MUTE_IN_MESSAGE: "CHANNEL. PRIVATE.MUTE_IN"
+  MUTE_OUT_MESSAGE: "CHANNEL. PRIVATE.MUTE_OUT"
+  TALK_IN_MESSAGE: "CHANNEL. PRIVATE.TALK_IN"
+  TALK_OUT_MESSAGE: "CHANNEL. PRIVATE.TALK_OUT"
+  UNMUTE_IN_MESSAGE: "CHANNEL. PRIVATE.UNMUTE_IN" 
+  UNMUTE_OUT_MESSAGE: "CHANNEL. PRIVATE.UNMUTE_OUT" 
+```
+
+</details>
+
+### `PROXIMITY` ( Powered )
+
+This channel will send message only to nearby players and has same fields as `BASE` plus theses :
+
+`DISTANCE` default 16, the distance in block to see message from the sender.
+
+`IGNORE_WORLD` default false, if true will be only coordinate relative, otherwise should be in same wold.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ PROXIMITY:
+  TYPE: PROXIMITY
+  ALLOW_OUT: true
+  ALLOW_IN: true
+  TRY_OUT: false
+  MIN_CHAR: 1
+  DISTANCE: 16
+  IGNORE_WORLD: false
+  ALONE_MESSAGE: "CHANNEL. PROXIMITY.ALONE"
+  JOIN_MESSAGE: "CHANNEL. PROXIMITY.JOIN"
+  LEAVE_MESSAGE: "CHANNEL. PROXIMITY.LEAVE"
+  PRIVATE_JOIN_MESSAGE: " CHANNEL. PROXIMITY.P_JOIN"
+  PRIVATE_LEAVE_MESSAGE: " CHANNEL. PROXIMITY.P_LEAVE"
+  MUTED_MESSAGE: "CHANNEL. PROXIMITY.MUTED"
+  MUTE_IN_MESSAGE: "CHANNEL. PROXIMITY.MUTE_IN"
+  MUTE_OUT_MESSAGE: "CHANNEL. PROXIMITY.MUTE_OUT"
+  TALK_IN_MESSAGE: "CHANNEL. PROXIMITY.TALK_IN"
+  TALK_OUT_MESSAGE: "CHANNEL. PROXIMITY.TALK_OUT"
+  UNMUTE_IN_MESSAGE: "CHANNEL. PROXIMITY.UNMUTE_IN" 
+  UNMUTE_OUT_MESSAGE: "CHANNEL. PRIVATE.UNMUTE_OUT" 
+```
+
+</details>
+
+### `TEAM` ( Powered )
+
+This channel will send message to player member of same vanilla team and has same fields as `BASE`.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ TEAM:
+  TYPE: TEAM
+  ALLOW_OUT: true
+  ALLOW_IN: true
+  TRY_OUT: false
+  MIN_CHAR: 1
+  ALONE_MESSAGE: "CHANNEL. TEAM.ALONE"
+  JOIN_MESSAGE: "CHANNEL. TEAM.JOIN"
+  LEAVE_MESSAGE: "CHANNEL. TEAM.LEAVE"
+  PRIVATE_JOIN_MESSAGE: " CHANNEL. TEAM.P_JOIN"
+  PRIVATE_LEAVE_MESSAGE: " CHANNEL. TEAM.P_LEAVE"
+  MUTED_MESSAGE: "CHANNEL. TEAM.MUTED"
+  MUTE_IN_MESSAGE: "CHANNEL. TEAM.MUTE_IN"
+  MUTE_OUT_MESSAGE: "CHANNEL. TEAM.MUTE_OUT"
+  TALK_IN_MESSAGE: "CHANNEL. TEAM.TALK_IN"
+  TALK_OUT_MESSAGE: "CHANNEL. TEAM.TALK_OUT"
+  UNMUTE_IN_MESSAGE: "CHANNEL. TEAM.UNMUTE_IN" 
+  UNMUTE_OUT_MESSAGE: "CHANNEL. TEAM.UNMUTE_OUT" 
+```
+
+</details>
+
 </details>
