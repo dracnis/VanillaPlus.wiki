@@ -363,6 +363,33 @@ Note that I use level, not amplifier, that mean level 1 is level 1 not as minecr
 ```
 </details>
 
+### `GLOBAL_SOUND`
+
+Will play sound where the receiver is.
+
+Format is : `SOUND:VOLUME:PITCH`.
+
+Sound can be either a minecraft sound path like `entity.enderman.stare`, a custom minecraft sound path like `atryom.die` or a bukkit sound.
+
+Note, if sound is a custom minecraft sound, that'll do something only if client has custom texture-pack. For bukkit sounds, must be only uppercase with underscores, if so, will log if didn't found a sound.
+
+Nb : Be carefull with sound since they changed 3 times since 1.8.
+
+<details> 
+  <summary>Example :</summary>
+
+```
+ ...
+  GLOBAL_SOUND: "ARROW_HIT:1:2" #1.8 Sound
+```
+
+```
+ ...
+  GLOBAL_SOUND: "random.successful_hit:1:2"
+```
+</details>
+
+
 ### `SOUND`
 
 Will send sound to receiver.
@@ -380,12 +407,12 @@ Nb : Be carefull with sound since they changed 3 times since 1.8.
 
 ```
  ...
-  NOTE: "ARROW_HIT:1:2" #1.8 Sound
+  SOUND: "ARROW_HIT:1:2" #1.8 Sound
 ```
 
 ```
  ...
-  NOTE: "random.successful_hit:1:2"
+  SOUND: "random.successful_hit:1:2"
 ```
 </details>
 
