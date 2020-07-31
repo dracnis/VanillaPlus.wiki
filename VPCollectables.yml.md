@@ -6,6 +6,8 @@ Let's start with the most common one, the currencies. They are intended to suppo
 
 Here you can create an infinite number of currencies but I don't recommend it, firstly because it is not possible to reach such a value, and secondly because your server wouldn't support it either, to make it simple, stay reasonable.
 
+#### `Options`
+
 Remember to look [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#currency_settings) to configure the general currency options.
 
 ## `CURRENCY_LIST`
