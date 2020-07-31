@@ -1,0 +1,53 @@
+Here you can configure all VanillaPlus settings. Unlike other VanillaPlus files, VanillaPlus does not share its options with other API-enabled plugins. It therefore has all the general API options.
+
+
+## `CURRENCY_SETTINGS`
+
+Here are the settings for currency. This is optional especially if you don't use currencies.
+
+`INVALID_AMOUNT_MESSAGE` is message's path for invalid amount. ( Like negative or zero. ) `%amount%` for input amount and %step% for the step amount.
+
+`LOCKED_MESSAGE` is message's path for locked currency. ( If you're not allowed to pay. ) Use `%currency%` for currency name.
+
+`LOSE_MESSAGE` is message's path if you lose money. Use `%currency%` for currency name and `%value%` for currency amount formatted.
+
+`POOR_MESSAGE` is message's path if you don't have enough money to pay. Use `%currency%` for currency name.
+
+`POOR_PLAYER_MESSAGE` is message's path if player don't have enough money. Use `%currency%` for currency name and `receiver` as [tag] for receiver placeholder.
+
+`POOR_SERVER_MESSAGE` is message's path if server don't have enough money. Only if currency use server. Use `%currency%` for currency name.
+
+`RECEIVED_MESSAGE` is message's path if you receive money from other player. Use `%currency%` for currency name, `%value%` for currency amount formatted and `sender` as [tag] for receiver's placeholders.
+
+`RICH_MESSAGE` is message's path if you can't get more of this currency. Use `%currency%` for currency name and `receiver` as [tag] for receiver placeholder.
+
+`RICH_PLAYER_MESSAGE` is message's path if receiver can't get more of this currency. Use `%currency%` for currency name and `receiver` as [tag] for receiver placeholder.
+
+`RICH_SERVER_MESSAGE` is message's path if server don't have enough money. Only if currency use server. Use `%currency%` for currency name.
+
+`SELF_MESSAGE` is message's path if you try to pay yourself.
+
+`SENT_MESSAGE` is message's path if you send money to other player. Use `%currency%` for currency name, `%value%` for currency amount formatted and `receiver` as [tag] for receiver's placeholders.
+
+`WIN_MESSAGE` is message's path if you win money. Use `%currency%` for currency name and `%value%` for currency amount formatted.
+
+<details>
+<summary>Example</summary>
+
+```
+CURRENCY_SETTINGS:
+ INVALID_AMOUNT_MESSAGE: CURRENCY.INVALID_AMOUNT
+ LOCKED_MESSAGE: CURRENCY.LOCKED
+ LOSE_MESSAGE: CURRENCY.LOSE
+ POOR_MESSAGE: CURRENCY.POOR
+ POOR_PLAYER_MESSAGE: POOR_PLAYER
+ POOR_SERVER_MESSAGE: CURRENCY.POOR_SERVER
+ RECEIVED_MESSAGE: CURRENCY.RECEIVED
+ RICH_MESSAGE: CURRENCY.RICH
+ RICH_PLAYER_MESSAGE: CURRENCY.RICH_PLAYER
+ RICH_SERVER_MESSAGE: CURRENCY.RICH_SERVER
+ SELF_MESSAGE: CURRENCY.SELF
+ SENT_MESSAGE: CURRENCY.SENT
+ WIN_MESSAGE: CURRENCY.WIN
+```
+</details>
