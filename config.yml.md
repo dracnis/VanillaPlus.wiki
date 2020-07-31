@@ -51,3 +51,18 @@ CURRENCY_SETTINGS:
  WIN_MESSAGE: CURRENCY.WIN
 ```
 </details>
+
+## `STAT_SETTINGS`
+
+Here are the settings for statistics. This is optional especially if you don't use statistics.
+
+`REFRESH_RATE` is the amount in second the stats will be manualy refreshed ( only for vanilla stats for now ). Default value is 90, if value is lower than 1, stats won't be manualy refreshed.
+
+<details>
+<summary>Example</summary>
+
+```
+STAT_SETTINGS:
+ REFRESH_RATE: 90
+```
+</details>
