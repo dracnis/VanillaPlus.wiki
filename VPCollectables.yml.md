@@ -465,7 +465,7 @@ Remember to look [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#t
 
 ## `TITLE_DISPLAY`
 
-Here you can create display icons that can be reused later, mainly for the `TITLE' icon, although other plugins may also be useful.
+Here you can create display icons that can be reused later, mainly for the `TITLE' icon, although other plugins may also use them.
 
 The key is the id to use, can be from 1 to 127. The configuration look like this : 
 
@@ -475,7 +475,7 @@ The key is the id to use, can be from 1 to 127. The configuration look like this
    OWNED: 'icon'
    UNOWNED: 'icon'
 ```
-
+`CURRENT` is the icon returned when it's your current title. `OWNED` is returned when you own it but isn't your current title. `UNOWNED` is returned when you don't own this title and it isn't your current one.
 
 <details>
 <summary>Example 1.12.*-</summary>
@@ -576,7 +576,7 @@ The suffix for title is `title`.
 
 Each `BASE` title add theses fields :
 
-`DESCRIPTION_PATH` is the message component for the description ( aka lore ) of the title.
+`DESCRIPTION_PATH` is the message component for the description ( aka lore ) of the title. The default path is `TITLE.'ALIAS_ID'.DESCRIPTION`.
 
 `LEVEL` is the rank level from 1 to 127. If not set will be 1.
 
@@ -587,12 +587,218 @@ Each `BASE` title add theses fields :
 
 ```yaml
 TITLE_LIST:
- 1:
+ VP_Main:VPPlayer_:
+  1:
    NAME_PATH: TITLE.newbie.NAME
    DESCRIPTION_PATH: TITLE.newbie.LORE
    LEVEL: 1
    ALIAS_ID: newbie
    SAVE_TIME: true
+```
+
+</details>
+
+# Achievements
+
+Now let's finish the collectables with the biggest piece, the success / achievements. They allow you to detect certain actions through statistics to test if a player has the requirement to unlock success / achievements and the rewards associated with it.
+
+## `ACHIEVEMENT_SETTINGS`
+
+Here you can configure options for achievements.
+
+Remember to look [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#achievement_settings) to configure the general title options.
+
+#### MESSAGE_LIST
+
+Here you can configure the messages sent when a player unlock a message. The message will be sent as a player message.
+
+The key is the level of the achievement.
+
+`REQUIREMENT` is the requirement to send `MESSAGE` as message when a player unlock an achivement else will send `NO_REQUIREMENT_MESSAGE`.
+
+`REQUIREMENT` and `MESSAGE` are required ( you can set `""` as value if you don't want them ) where `NO_REQUIREMENT_MESSAGE` can be skiped.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+  1: 
+   REQUIREMENT: "VIP"
+   MESSAGE: "ACHIEVEMENT.ANNOUNCE_VIP_1"
+   NO_REQUIREMENT_MESSAGE: "ACHIEVEMENT.ANNOUNCE_1"
+```
+
+</details>
+
+
+## `ACHIEVEMENT_DISPLAY`
+
+Here you can create display icons that can be reused later, mainly for the `ACHIEVEMENT' icon, although other plugins may also use them.
+
+The key is the id to use, can be from 1 to 127. The configuration look like this : 
+
+```yaml
+ 'key':
+   CURRENT: 'icon'
+   OWNED: 'icon'
+   UNOWNED: 'icon'
+```
+`OWNED` is returned when you unlocked it. `UNOWNED` is returned when you didn't unlocked it.
+
+<details>
+<summary>Example 1.12.*-</summary>
+
+```yaml
+ACHIEVEMENT_DISPLAY:
+ 1:
+  OWNED:
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.OWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.OWNED_DESCRIPTION
+   ITEM: 
+    MATERIAL: wool
+    DAMAGES: 5
+  UNOWNED: 
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.UNOWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.UNOWNED_DESCRIPTION
+   ITEM:
+    MATERIAL: wool
+    DAMAGES: 8
+ 2:
+  OWNED:
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.OWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.OWNED_DESCRIPTION
+   ITEM: 
+    MATERIAL: dye
+    DAMAGES: 10
+  UNOWNED: 
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.UNOWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.UNOWNED_DESCRIPTION
+   ITEM:
+    MATERIAL: dye
+    DAMAGES: 8
+ 3:
+  OWNED:
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.OWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.OWNED_DESCRIPTION
+   ITEM: 
+    MATERIAL: dye
+    DAMAGES: 10
+  UNOWNED: 
+   TYPE: BASE
+   IS_STATIC: false
+   NAME_PATH: ACHIEVEMENT.UNOWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.UNOWNED_DESCRIPTION2
+   ITEM:
+    MATERIAL: dye
+    DAMAGES: 8
+
+```
+
+</details>
+
+<details>
+<summary>Example 1.13+</summary>
+
+```yaml
+ACHIEVEMENT_DISPLAY:
+ 1:
+  OWNED:
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.OWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.OWNED_DESCRIPTION
+   ITEM: lime_wool
+  UNOWNED: 
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.UNOWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.UNOWNED_DESCRIPTION
+   ITEM: light_gray_wool
+ 2:
+  OWNED:
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.OWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.OWNED_DESCRIPTION
+   ITEM: lime_dye
+  UNOWNED: 
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.UNOWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.UNOWNED_DESCRIPTION
+   ITEM: light_gray_dye
+ 3:
+  OWNED:
+   TYPE: BASE
+   NAME_PATH: ACHIEVEMENT.OWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.OWNED_DESCRIPTION
+   ITEM: lime_dye
+  UNOWNED: 
+   TYPE: BASE
+   IS_STATIC: false
+   NAME_PATH: ACHIEVEMENT.UNOWNED_NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.UNOWNED_DESCRIPTION2
+   ITEM: light_gray_dye
+```
+
+</details>
+
+</details>
+
+
+## `ACHIEVEMENT_LIST`
+
+The suffix for title is `achievement`.
+
+#### `BASE`
+
+Each `BASE` title add theses fields :
+
+`DESCRIPTION_PATH` is the message component for the description ( aka lore ) of the achievement. The default path is `ACHIEVEMENT.'ALIAS_ID'.DESCRIPTION`.
+
+`LEVEL` is the rank level from 1 to 127. If not set will be 1.
+
+`SAVE_TIME` if true, it will save the date and time it was unlocked, else will only save date. Default value is false. Be careful with this value, if you change it, the database will have to convert the saved data which can be heavy for some.
+
+ANNOUNCE should this achievement be announced ? If true will use the message with this LEVEL, else won't send message.
+
+LISTEN_LIST is a list of stat's alias listened. That mean if a player's stat with this id update that'll try unlock this achievement.
+
+REQUIREMENT is the requirement required to unlock this achievement.
+
+REWARD is the reward for unlocked this achievement.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ACHIEVEMENT_LIST:
+ VP_Main:VPPlayer_:
+  1:
+   NAME_PATH: ACHIEVEMENT.newbie.NAME
+   DESCRIPTION_PATH: ACHIEVEMENT.newbie.LORE
+   LEVEL: 1
+   ALIAS_ID: newbie
+   SAVE_TIME: true
+   ANNOUNCE: true
+   LISTEN_LIST:
+   - newbie
+   REQUIREMENT:
+    TYPE: STAT
+    ALIAS_ID: newbie
+    AMOUNT: 1
+    KEEP: true
+    RESET: false
+    FORMAT: REQUIREMENT.STAT_1
+   REWARD:
+    coin:
+     TYPE: CURRENCY
+     ALIAS_ID: coin
+     AMOUNT: 100
+    title:
+     TYPE: TITLE
+     ALIAS_ID: newbie
 ```
 
 </details>
