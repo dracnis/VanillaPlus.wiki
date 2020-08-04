@@ -622,6 +622,8 @@ The key is the level of the achievement.
 <summary>Example</summary>
 
 ```yaml
+ACHIEVEMENT_SETTINGS:
+ MESSAGE_LIST:
   1: 
    REQUIREMENT: "VIP"
    MESSAGE: "ACHIEVEMENT.ANNOUNCE_VIP_1"
