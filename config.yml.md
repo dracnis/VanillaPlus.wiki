@@ -90,3 +90,23 @@ TITLE_SETTINGS:
  USE_REQUIREMENT: null
 ```
 </details>
+
+## `ACHIEVEMENT_SETTINGS`
+
+Here are the settings for achievement. This is optional especially if you don't use achievement.
+
+`ACHIEVEMENT_ON_JOIN` : Should try to unlock achievement when player join ? If true will try to unlock every achievement when player join, can be heavy if you have crazy amount of achievement with complexes requirements but most of the time it isn't an issue. Default is false.
+
+Nb : Don't set to true on lobby or server where you have free achievement otherwise every player will unlock them.
+
+`SWITCH_REQUIREMENT` : This is the requirement for unlocking / locking your achievement.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ACHIEVEMENT_SETTINGS:
+ ACHIEVEMENT_ON_JOIN: false
+ SWITCH_REQUIREMENT: ADMIN
+```
+</details>
