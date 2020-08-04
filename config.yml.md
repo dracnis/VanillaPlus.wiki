@@ -66,3 +66,27 @@ STAT_SETTINGS:
  REFRESH_RATE: 90
 ```
 </details>
+
+## `TITLE_SETTINGS`
+
+Here are the settings for titles. This is optional especially if you don't use titles.
+
+`UNLOCK_MESSAGE` : This is the message sent to a player when a he unlock a title. %title_name% will display the title's name. %title_lore% will display the title's lore.
+
+`ADMIN_USE_REQUIREMENT` : This is the requirement for using if unowned.
+
+`USE_REQUIREMENT` : This is the requirement for using if owned.
+
+`SWITCH_REQUIREMENT` : This is the requirement for unlocking / locking your titles.
+
+<details>
+<summary>Example</summary>
+
+```
+TITLE_SETTINGS:
+ UNLOCK_MESSAGE: TITLE.UNLOCK
+ ADMIN_USE_REQUIREMENT: "ADMIN"
+ SWITCH_REQUIREMENT: "ADMIN"
+ USE_REQUIREMENT: null
+```
+</details>
