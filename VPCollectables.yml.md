@@ -6,7 +6,7 @@ All collectables are configured under `'type'_LIST` following the following rule
 
 Here you can create an infinite number of collectable but I don't recommend it, firstly because it is not possible to reach such a value, and secondly because your server wouldn't support it either, to make it simple, stay reasonable.
 
-```
+```yaml
 'type'_LIST:
  'storage id':'prefix':
   'id':
@@ -15,7 +15,8 @@ Here you can create an infinite number of collectable but I don't recommend it, 
  ...
 ```
 
-The name of the node will allow you to choose the different storages you want to use. 
+The name of the node will allow you to choose the different storages you want to use. `storage id` is the id of the storage as configured in the current plugin `VPConfig.yml` file. `prefix` is the prefix for the table to use to create table's name like this : `prefix``suffix`
+Nb : The suffix depend on the collectable. If the prefix end with `!` or `#` the name of the table will be only the prefix without the last char.
 
 The `id` is the id of the collectable, it's a number. Note, for faster save each missing number will be added to the storage table, so try don't skip them. If you have a non-number, 0, lower than 1024 or bigger than 1023 the node will be ignored. ( I think 1023 in a server is large enough, and if you need more you still can use a second storage ). Negative number won't be saved, they are intended to provide session value.
 
@@ -26,7 +27,7 @@ The `id` is the id of the collectable, it's a number. Note, for faster save each
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 'type'_LIST:
  VP_Main:VPPlayer_:
   1:
@@ -35,7 +36,7 @@ The `id` is the id of the collectable, it's a number. Note, for faster save each
  ...
 ```
 
-In the example, currencies will be stored using the storage `VP_Main` in the table `VPPlayer_'suffix'`. The suffix depend on the collectable.
+In the example, currencies will be stored using the storage `VP_Main` in the table `VPPlayer_'suffix'`.
 
 </details>
 
@@ -53,7 +54,7 @@ The suffix for currency is `currency`.
 
 #### `BASE`
 
-Each `BASE` currency are created like this :
+Each `BASE` currency add theses fields :
 
 `SINGLE_PATH` is message component path of currency name when single, the default path is `CURRENCY.'ALIAS_ID'.SINGLE`.
 
@@ -75,7 +76,7 @@ Each `BASE` currency are created like this :
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 CURRENCY_LIST:
  VP_Main:VPPlayer_:
   1:
@@ -133,7 +134,7 @@ Note, if you use multiple server and want load the statistic but not increment i
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : BASE
@@ -157,7 +158,7 @@ This one allow you to count block break in real time. Register as a **integer**.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  2:
   TYPE : BLOCK_BREAK
@@ -181,10 +182,10 @@ This one allow you to count the change on player currency, won't work on pay com
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
-  TYPE : BLOCK_BREAK
+  TYPE : CURRENCY
   NAME_PATH: STAT.coinWin.NAME
   ALIAS_ID: coinWin
   WIN: true
@@ -202,7 +203,7 @@ This statistics don't have additional fields.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : DEATH
@@ -221,7 +222,7 @@ Note, if you use multiple server and want load the statistic but not increment i
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : DOUBLE
@@ -241,7 +242,7 @@ This one allow you to count how many VanillaPlus food player eat. Register as a 
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : FOOD
@@ -261,7 +262,7 @@ This statistics don't have additional fields.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : JOIN
@@ -280,7 +281,7 @@ This statistics don't have additional fields.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : KILL
@@ -290,7 +291,7 @@ This statistics don't have additional fields.
 
 </details>
 
-### `LOAD`
+### `LOAD`  ( Powered )
 
 This one allow you to count how many time a player has been loaded. Register as a **integer**.
 
@@ -299,7 +300,7 @@ This statistics don't have additional fields.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : LOAD
@@ -318,7 +319,7 @@ This statistics don't have additional fields.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : MAX
@@ -338,7 +339,7 @@ This one will increase each time one of listed statistics will increment. Regist
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : MULTI
@@ -364,7 +365,7 @@ This one will count pve damage you toke.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : PVE_DAMAGE
@@ -390,7 +391,7 @@ This one will count pvp damage you toke.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : PVP_DAMAGE
@@ -416,7 +417,7 @@ This one will count pvp damage you dealed.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : PVP_DAMAGE_DONE
@@ -438,7 +439,7 @@ This one will use vanilla objectives, the alias will be the objective name.
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  1:
   TYPE : VANILLA
@@ -448,5 +449,150 @@ This one will use vanilla objectives, the alias will be the objective name.
 ```
 
 </details>
+
+</details>
+
+
+# Titles
+
+Another new thing that this plugin add, the titles. The titles can serve as a distinction, players want to have the rarest titles which adds lifespan to your server.
+
+You can make unlockable titles with easter egg, free to you to find out how to create them.
+
+#### `Options`
+
+Remember to look [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#title_settings) to configure the general title options.
+
+## `TITLE_DISPLAY`
+
+Here you can create display icons that can be reused later, mainly for the `TITLE' icon, although other plugins may also be useful.
+
+The key is the id to use, can be from 1 to 127. The configuration look like this : 
+
+```yaml
+ 'key':
+   CURRENT: 'icon'
+   OWNED: 'icon'
+   UNOWNED: 'icon'
+```
+
+
+<details>
+<summary>Example 1.12.*-</summary>
+
+```yaml
+TITLE_DISPLAY:
+ 1:
+  CURRENT: 
+   NAME_PATH: TITLE.OWNED_NAME
+   DESCRIPTION_PATH:
+   - FORMAT.SPACE
+   - TITLE.LORE
+   - FORMAT.SPACE
+   - TITLE.CURRENT
+   - FORMAT.SPACE
+   ITEM:
+    MATERIAL: dye
+    DAMAGES: 10
+    ENCHANT: 
+     DURABILITY : 1
+    FLAG_LIST:
+     - HIDE_ENCHANTS
+  OWNED: 
+   NAME_PATH: TITLE.OWNED_NAME
+   DESCRIPTION_PATH:
+   - FORMAT.SPACE
+   - TITLE.LORE
+   - FORMAT.SPACE
+   - TITLE.OWNED
+   - FORMAT.SPACE
+   ITEM:
+    MATERIAL: dye
+    DAMAGES: 10
+  UNOWNED: 
+   NAME_PATH: TITLE.UNOWNED_NAME
+   DESCRIPTION_PATH:
+   - FORMAT.SPACE
+   - TITLE.LORE
+   - FORMAT.SPACE
+   - TITLE.UNOWNED
+   - FORMAT.SPACE
+   ITEM:
+    MATERIAL: dye
+    DAMAGES: 8
+```
+
+</details>
+
+<details>
+<summary>Example 1.13+</summary>
+
+```yaml
+TITLE_DISPLAY:
+ 1:
+  CURRENT: 
+   NAME_PATH: TITLE.OWNED_NAME
+   DESCRIPTION_PATH:
+   - FORMAT.SPACE
+   - TITLE.LORE
+   - FORMAT.SPACE
+   - TITLE.CURRENT
+   - FORMAT.SPACE
+   ITEM:
+    MATERIAL: lime_dye
+    ENCHANT: 
+     DURABILITY : 1
+    FLAG_LIST:
+     - HIDE_ENCHANTS
+  OWNED: 
+   NAME_PATH: TITLE.OWNED_NAME
+   DESCRIPTION_PATH:
+   - FORMAT.SPACE
+   - TITLE.LORE
+   - FORMAT.SPACE
+   - TITLE.OWNED
+   - FORMAT.SPACE
+   ITEM:
+    MATERIAL: lime_dye
+  UNOWNED: 
+   NAME_PATH: TITLE.UNOWNED_NAME
+   DESCRIPTION_PATH:
+   - FORMAT.SPACE
+   - TITLE.LORE
+   - FORMAT.SPACE
+   - TITLE.UNOWNED
+   - FORMAT.SPACE
+   ITEM:
+    MATERIAL: light_gray_dye
+```
+
+</details>
+
+## `TITLE_LIST`
+
+The suffix for title is `title`.
+
+#### `BASE`
+
+Each `BASE` title add theses fields :
+
+`DESCRIPTION_PATH` is the message component for the description ( aka lore ) of the title.
+
+`LEVEL` is the rank level from 1 to 127. If not set will be 1.
+
+`SAVE_TIME` if true, it will save the date and time it was unlocked, else will only save date. Default value is false. Be careful with this value, if you change it, the database will have to convert the saved data which can be heavy for some.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+TITLE_LIST:
+ 1:
+   NAME_PATH: TITLE.newbie.NAME
+   DESCRIPTION_PATH: TITLE.newbie.LORE
+   LEVEL: 1
+   ALIAS_ID: newbie
+   SAVE_TIME: true
+```
 
 </details>
