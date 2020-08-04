@@ -34,7 +34,7 @@ Here are the settings for currency. This is optional especially if you don't use
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 CURRENCY_SETTINGS:
  INVALID_AMOUNT_MESSAGE: CURRENCY.INVALID_AMOUNT
  LOCKED_MESSAGE: CURRENCY.LOCKED
@@ -61,7 +61,7 @@ Here are the settings for statistics. This is optional especially if you don't u
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 STAT_SETTINGS:
  REFRESH_RATE: 90
 ```
@@ -82,11 +82,11 @@ Here are the settings for titles. This is optional especially if you don't use t
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 TITLE_SETTINGS:
  UNLOCK_MESSAGE: TITLE.UNLOCK
- ADMIN_USE_REQUIREMENT: "ADMIN"
- SWITCH_REQUIREMENT: "ADMIN"
+ ADMIN_USE_REQUIREMENT: ADMIN
+ SWITCH_REQUIREMENT: ADMIN
  USE_REQUIREMENT: null
 ```
 </details>
