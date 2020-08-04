@@ -761,13 +761,13 @@ Each `BASE` title add theses fields :
 
 `SAVE_TIME` if true, it will save the date and time it was unlocked, else will only save date. Default value is false. Be careful with this value, if you change it, the database will have to convert the saved data which can be heavy for some.
 
-ANNOUNCE should this achievement be announced ? If true will use the message with this LEVEL, else won't send message.
+`ANNOUNCE` should this achievement be announced ? If true will use the message with this LEVEL, else won't send message.
 
-LISTEN_LIST is a list of stat's alias listened. That mean if a player's stat with this id update that'll try unlock this achievement.
+`LISTEN_LIST` is a list of stat's alias listened. That mean if a player's stat with this id update that'll try unlock this achievement.
 
-REQUIREMENT is the requirement required to unlock this achievement.
+`REQUIREMENT` is the requirement required to unlock this achievement.
 
-REWARD is the reward for unlocked this achievement.
+`REWARD` is the reward for unlocked this achievement.
 
 <details>
 <summary>Example</summary>
