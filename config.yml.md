@@ -110,3 +110,26 @@ ACHIEVEMENT_SETTINGS:
  SWITCH_REQUIREMENT: ADMIN
 ```
 </details>
+
+## `COMMAND_SETTINGS`
+
+Here you can configure options for commands.
+
+`TOP_HELP_MESSAGE` this is the top part of help message, with `%command%` as replacement for the command used, `%page%` for the current page and `%page_max%` for the max page amount.
+
+`HELP_MESSAGE` this is the format part of help message, with `%usage%` as replacement for the command usage, `%description%` for the command's description.
+
+`NO_REQUIREMENT_MESSAGE` this is the default message if player don't have requirement.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+COMMAND_SETTINGS:
+ TOP_HELP_MESSAGE: COMMAND.TOP_HELP
+ HELP_MESSAGE: COMMAND.HELP
+ NO_REQUIREMENT_MESSAGE:
+  BASE: COMMAND.NO_REQUIREMENT_BASE
+  SOUND: COMMAND.NO_REQUIREMENT_SOUND
+```
+</details>
