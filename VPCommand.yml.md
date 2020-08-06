@@ -279,3 +279,91 @@ COMMAND_LIST:
   MIN: 2
 ```
 </details>
+
+
+<details>
+<summary>Type list</summary>
+
+### Other
+
+Many commands implement this functionality, so instead of describing it in each one, they will link to that description. With this type of command you can execute commands for another sender ( player, console, commandblock and any extension from other plugin ).
+
+This type of command looks like this : "\<label\> [-GNU] [victim] ...".
+
+Arguments are ( see argument ) :
+* `SILENT` as boolean gnu `--silent` `-s` : will silent success from the command.
+* `SUPER-SILENT` as boolean gnu `super-silent` `S` : will silent all result from the command.
+* `VICTIM` as optional argument : is fake command executor list.
+
+Fields are : 
+
+`TAKE_ONCE` if true will take requirement ( if `TAKE_REQUIREMENT` is also true ) only once even if `VICTIM` return multiples senders.
+
+`SUCCESS_MESSAGE` is message sent to executor when command succed. Use `sender` as [tag] for sender's placeholder.
+
+`SUCCESS_OTHER_MESSAGE` is message sent to executor when command succed as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
+
+`SUCCESS_TO_MESSAGE` is message sent to fake executor when command succed as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
+
+`CANCELED_MESSAGE` is message sent to executor when command cancel ( when nothing happens ). Use `sender` as [tag] for sender's placeholder.
+
+`CANCELED_OTHER_MESSAGE` is message sent to executor when command cancel as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
+
+`CANCELED_TO_MESSAGE` is message sent to fake executor when command cancel as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
+
+`ARGUMENT_LIST` is a node to configure aboves arguments ( see arguments ).
+
+### Player
+
+Many commands implement this functionality, so instead of describing it in each one, they will link to that description. This command type is the same as "other" but victim must be a player ( non-player executor must provide `VICTIM` argument ).
+
+### `CHANNEL_SET`
+
+This command allow you to edit your channel's settings. This is a `Player` command.
+
+`CHANNEL` the alias of channel, log if invalid.
+
+`SWITCH` default false, if true `LEAVE`, `JOIN` and `SET` are useless, you'll switch your channel status ( join if not in otherwise leave )
+
+`LEAVE` default false, if true `JOIN` and `SET` are useless, you'll leave the channel.
+
+`JOIN` default false, if true, you'll join the channel.
+
+`SET` default false, if true you'll talk in this channel.
+
+If leave or switch is true will throw cancel if player isn't in the channel or if try to leave and is the main channel of the player. Else, will throw it if nothing happens ( already in / out / main ).
+
+Note, if you join a channel that only mean you can hear in this channel. If `SWITCH`, `LEAVE`, `JOIN` and `SET` are false will log an error.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ channelstaff:
+  TYPE: CHANNEL_SET
+  DESCRIPTION: COMMAND.CHANNELSTAFF.DESCRIPTION
+  USAGE: COMMAND.CHANNELSTAFF.USAGE
+  REQUIREMENT: STAFF
+  TAKE_REQUIREMENT: false
+  ALIAS_LIST:
+   - staffchannel
+  SUCCESS_MESSAGE: COMMAND.CHANNELSTAFF.SUCCESS
+  SUCCESS_OTHER_MESSAGE: COMMAND.CHANNELSTAFF.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.CHANNELSTAFF.SUCCESS_TO
+  CANCELED_MESSAGE: COMMAND.CHANNELSTAFF.CANCELED
+  CANCELED_OTHER_MESSAGE: COMMAND.CHANNELSTAFF.CANCELED_OTHER
+  CANCELED_TO_MESSAGE: COMMAND.CHANNELSTAFF.CANCELED_TO
+  CHANNEL: STAFF
+  SWITCH: false
+  LEAVE: false
+  JOIN: true
+  SET: true
+  ARGUMENT_LIST:
+   VICTIM:
+    REQUIREMENT: ADMIN
+```
+
+</details>
+
+</details>
