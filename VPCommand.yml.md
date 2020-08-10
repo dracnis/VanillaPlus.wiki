@@ -284,16 +284,15 @@ COMMAND_LIST:
 <details>
 <summary>Type list</summary>
 
-### Other
+### Simple
 
-Many commands implement this functionality, so instead of describing it in each one, they will link to that description. With this type of command you can execute commands for another sender ( player, console, commandblock and any extension from other plugin ).
+Many commands implement this functionality, so instead of describing it in each one, they will link to that description. This is the simple command format.
 
-This type of command looks like this : "\<label\> [-GNU] [victim] ...".
+This type of command looks like this : "\<label\> [-GNU] ...".
 
 Arguments are ( see argument ) :
 * `SILENT` as boolean gnu `--silent` `-s` : will silent success from the command.
 * `SUPER-SILENT` as boolean gnu `super-silent` `S` : will silent all result from the command.
-* `VICTIM` as optional argument : is fake command executor list.
 
 Fields are : 
 
@@ -301,21 +300,37 @@ Fields are :
 
 `SUCCESS_MESSAGE` is message sent to executor when command succed. Use `sender` as [tag] for sender's placeholder.
 
+`CANCELED_MESSAGE` is message sent to executor when command cancel ( when nothing happens ). Use `sender` as [tag] for sender's placeholder.
+
+`ARGUMENT_LIST` is a node to configure aboves arguments ( see arguments ).
+
+### Other
+
+This type extends the `Simple` command and has same base. Many commands implement this functionality, so instead of describing it in each one, they will link to that description. With this type of command you can execute commands for another sender ( player, console, commandblock and any extension from other plugin ).
+
+This type of command looks like this : "\<label\> [-GNU] [victim] ...".
+
+Arguments are ( see argument ) :
+* `VICTIM` as optional argument : is fake command executor list.
+
+Fields are : 
+
+`TAKE_ONCE` if true will take requirement ( if `TAKE_REQUIREMENT` is also true ) only once even if `VICTIM` return multiples senders.
+
 `SUCCESS_OTHER_MESSAGE` is message sent to executor when command succed as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
 
 `SUCCESS_TO_MESSAGE` is message sent to fake executor when command succed as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
-
-`CANCELED_MESSAGE` is message sent to executor when command cancel ( when nothing happens ). Use `sender` as [tag] for sender's placeholder.
 
 `CANCELED_OTHER_MESSAGE` is message sent to executor when command cancel as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
 
 `CANCELED_TO_MESSAGE` is message sent to fake executor when command cancel as fake executor ( for each of them ). Use `sender` as [tag] for sender's placeholder and use `receiver` as [tag] for receiver placeholder.
 
-`ARGUMENT_LIST` is a node to configure aboves arguments ( see arguments ).
+`VICTIM_REQUIREMENT` is an alias for `ARGUEMENT_LIST.VICTIM.REQUIREMENT` ( see arguments ).
 
 ### Player
 
 Many commands implement this functionality, so instead of describing it in each one, they will link to that description. This command type is the same as "other" but victim must be a player ( non-player executor must provide `VICTIM` argument ).
+
 
 ### `CHANNEL_SET`
 
@@ -365,5 +380,45 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
 ```
 
 </details>
+
+### `CHANNEL_STATE`
+
+This command allow you to edit your channel's settings.
+
+`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
+
+`ALREADY` is message's path of message sent if command interrupted because settings don't changed. Use `sender` as [tag] for sender's placeholder.
+
+`CHANNEL` the id of channel, log if invalid.
+
+`SWITCH_IN` default false, if true will switch if can talk in or not.
+
+`SWITCH_OUT` default false, if true will switch if can talk out or not.
+
+`MUTE_IN` default false, if true will mute the channel in. If `SWITCH_IN` is true this node is useless.
+
+`UNMUTE_IN` default false, if true will unmute the channel in.  If `SWITCH_IN` or `MUTE_IN` is true this node is useless.
+
+`MUTE_OUT` default false, if true will mute the channel out. If `SWITCH_OUT` is true this node is useless.
+
+`UNMUTE_OUT` default false, if true will unmute the channel out.  If `SWITCH_OUT` or `MUTE_OUT` is true this node is useless.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ mute:
+  TYPE: CHANNEL_STATE
+  CHANNEL: GOLBAL
+  DESCRIPTION: COMMAND.MUTE.DESCRIPTION
+  USAGE: COMMAND.MUTE.USAGE
+  REQUIREMENT: STAFF
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.MUTE.SUCCESS
+  ALREADY: COMMAND.MUTE.ALREADY
+  MUTE_IN: true
+```
+
 
 </details>
