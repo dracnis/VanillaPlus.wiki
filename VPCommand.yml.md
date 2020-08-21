@@ -357,8 +357,8 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
 ...
  channelstaff:
   TYPE: CHANNEL_SET
-  DESCRIPTION: COMMAND.CHANNELSTAFF.DESCRIPTION
-  USAGE: COMMAND.CHANNELSTAFF.USAGE
+  DESCRIPTION_PATH: COMMAND.CHANNELSTAFF.DESCRIPTION
+  USAGE_PATH: COMMAND.CHANNELSTAFF.USAGE
   REQUIREMENT: STAFF
   TAKE_REQUIREMENT: false
   ALIAS_LIST:
@@ -383,11 +383,9 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
 
 ### `CHANNEL_STATE`
 
-This command allow you to edit your channel's settings.
+This command allow you to edit your channel's settings. This is a `Simple` command.
 
-`SUCCESS` is message's path of message sent if command success. Use `sender` as [tag] for sender's placeholder.
-
-`ALREADY` is message's path of message sent if command interrupted because settings don't changed. Use `sender` as [tag] for sender's placeholder.
+`CANCELED_MESSAGE` is sent if command interrupted because settings don't changed.
 
 `CHANNEL` the id of channel, log if invalid.
 
@@ -411,14 +409,303 @@ This command allow you to edit your channel's settings.
  mute:
   TYPE: CHANNEL_STATE
   CHANNEL: GOLBAL
-  DESCRIPTION: COMMAND.MUTE.DESCRIPTION
-  USAGE: COMMAND.MUTE.USAGE
+  DESCRIPTION_PATH: COMMAND.MUTE.DESCRIPTION
+  USAGE_PATH: COMMAND.MUTE.USAGE
   REQUIREMENT: STAFF
   TAKE_REQUIREMENT: false
-  SUCCESS: COMMAND.MUTE.SUCCESS
-  ALREADY: COMMAND.MUTE.ALREADY
+  SUCCESS_MESSAGE: COMMAND.MUTE.SUCCESS
+  CANCELED_MESSAGE: COMMAND.MUTE.ALREADY
   MUTE_IN: true
 ```
+
+</details>
+
+
+### `CHANNEL_TALK`
+
+This command allow you to send message inside a channel ( like in /helpop ). This is a `Simple` command.
+
+Usage : `<label> <message>`
+
+Arguments are ( see argument ) :
+* `MESSAGE` as optional argument : is the string sent in the channel as if the player was talkin in.
+
+`SUCCESS_MESSAGE` is the message sent to the player. Use %message% for sender's message.
+
+`CHANNEL` the id of channel, log if invalid.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ helpop:
+  TYPE: CHANNEL_TALK
+  DESCRIPTION_PATH: COMMAND.HELPOP.DESCRIPTION
+  USAGE_PATH: COMMAND.HELPOP.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.HELPOP.SUCCESS
+  MUTE_IN: true
+  CHANNEL: STAFF
+```
+
+</details>
+
+
+
+### `CURRENCY`
+
+This command allow you to manage currency. This is a `Simple` command.
+
+Usage : `<label> <receiver> <amount> [currency]`
+
+Arguments are ( see argument ) :
+* `RECEIVER` as required argument : is list if receiver. ( for now only players )
+* `AMOUNT` as required argument : is the amount.
+* `RECEIVER` as optional argument : is a currency.
+
+`SUCCESS_MESSAGE` use %currency% for currency name, %amount% for the final amount and `receiver` as `[tag]` for receiver's placeholders.
+
+`SUBTYPE` is the sub type of the command and can be :
+* ADD will add / give the amount to the receiver.
+* PAY will transfert currency from your account to receiver account.
+* REMOVE will remove currency from the receiver account.
+* SET will set the amount on the receiver account.
+
+See [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#currency_settings) for currency messages.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ pay:
+  TYPE: CURRENCY
+  DESCRIPTION_PATH: COMMAND.pay.DESCRIPTION
+  USAGE_PATH: COMMAND.pay.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.pay.SUCCESS
+  SUBTYPE: PAY
+```
+
+</details>
+
+
+### `GAMEMODE`
+
+This command allow you to change gamemode. It's a `Player` command.
+
+Usage : `<label> [player] [gamemode]`
+
+`GAMEMODE` the gamemode, log if invalid.
+
+Arguments are ( see argument ) :
+* `GAMEMODE` as required argument if `GAMEMODE` option isn't set : it's a bukkit gamemode name.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ creative:
+  TYPE: GAMEMODE
+  DESCRIPTION_PATH: COMMAND.GAMEMODE.DESCRIPTION
+  USAGE_PATH: COMMAND.GAMEMODE.USAGE
+  REQUIREMENT: ADMIN
+  ALIAS_LIST:
+   - 1
+   - c
+   - cr
+  TAKE_REQUIREMENT: false
+  SUCCESS: COMMAND.GAMEMODE.SUCCESS
+  CANCELED: COMMAND.GAMEMODE.ALREADY
+  SUCCESS_OTHER: COMMAND.GAMEMODE.SUCCESS_OTHER
+  SUCCESS_TO: COMMAND.GAMEMODE.SUCCESS_TO
+  CANCELED_OTHER: COMMAND.GAMEMODE.ALREADY_OTHER
+  CANCELED_TO: COMMAND.GAMEMODE.ALREADY_TO
+  GAMEMODE: CREATIVE
+```
+
+</details>
+
+
+### `LANG`
+
+This command allow you to change your language ( if translation is enabled on the server ). It's a `Simple` command
+
+Usage : `<label> <lang>`
+
+Arguments are ( see argument ) :
+* `LANG` as required argument : is the required lang, for now can only be lang used by the server.
+
+`CANCELED_MESSAGE` sent if command interrupted because lang don't changed.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ fr:
+  TYPE: LANG
+  DESCRIPTION_PATH: COMMAND.FR.DESCRIPTION
+  USAGE_PATH: COMMAND.FR.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.FR.SUCCESS
+  CANCELED_MESSAGE: COMMAND.FR.CANCELED
+  # Set fr_FR as default value.
+  ARGUMENT_LIST:
+   LANG: fr_FR
+  # Set fr_FR as default value and prevent the use of the argument.
+  #ARGUMENT_LIST:
+  # LANG:
+  #  DEFAULT: fr_FR
+  #  USE_REQUIREMENT: FALSE
+```
+
+</details>
+
+### `MENU_CLOSE`
+
+This command allow you to close a player inventory menu. It's a `Player` command.
+
+`CANCELED_MESSAGE` sent if player don't have inventory menu.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ close:
+  TYPE: MENU_CLOSE
+  DESCRIPTION_PATH: COMMAND.CLOSE.DESCRIPTION
+  USAGE_PATH: COMMAND.CLOSE.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.CLOSE.SUCCESS
+  CANCELED_MESSAGE: COMMAND.CLOSE.CANCELED
+  VICTIM_REQUIREMENT: ADMIN
+```
+
+</details>
+
+### `MENU_OPEN`
+
+This command allow you to open a menu.  It's a `Player` command.
+
+Usage : 
+
+* view is false : `<label> [player]`
+
+* view is true: `<label> [player] <view>`
+
+
+Arguments are ( see argument ) :
+* `VIEW` as required argument : a single player.
+
+`MENU` is the menu name to open, log if invalid.
+
+`VIEW` if true will open player menu as the `view` player. Default is false.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ menu:
+  TYPE: MENU_OPEN
+  DESCRIPTION_PATH: COMMAND.MENU.DESCRIPTION
+  USAGE_PATH: COMMAND.MENU.USAGE
+  REQUIREMENT_OTHER: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.MENU.SUCCESS
+  SUCCESS_OTHER_MESSAGE: COMMAND.MENU.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.MENU.SUCCESS_TO
+  MENU: menu
+  VIEW: false
+```
+
+</details>
+
+
+### `MESSAGE_PRIVATE`
+
+This command allow you to send private message to other player or to console. It's a `Simple` command.
+
+Note, you can ans a player even if he have this mp disabled. You can send back two message and have a limit of 30 second.
+
+Usage : `<label> <player> <message>`
+
+Arguments are ( see argument ) :
+* `RECEIVER` as required argument : a single online player.
+* `MESSAGE` as required argument : a string.
+
+`CHANNEL_SPY` if set, is a channel id for spy.
+
+`SPY_MESSAGE` is message path for spy message ( only if `CHANNEL_SPY` is set ). Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`BYPASS_CHANNEL_MUTE` if true player will be able to send message even if they are in muted channel and don't have bypass requirement.
+
+`FROM_MESSAGE` is message path, this message is message received by receiver. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`TO_MESSAGE` is message path, this message is message received by sender. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`TO_LOCKED_MESSAGE` is message path, this message is message received by sender if receiver have disabled mp. Use `sender` as [tag] for sender placeholder, `receiver` as [tag] for receiver placeholder and `%message%` for message.
+
+`MIN` is minimum message length.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ message:
+  TYPE: MESSAGE_PRIVATE
+  DESCRIPTION_PATH: COMMAND.MESSAGE.DESCRIPTION
+  USAGE_PATH: COMMAND.MESSAGE.USAGE
+  ALIAS_LIST:
+   - msg
+  TAKE_REQUIREMENT: false
+  CHANNEL_SPY: SPY
+  SPY_MESSAGE: COMMAND.MESSAGE.SPY
+  BYPASS_CHANNEL_MUTE: false
+  FROM_MESSAGE: COMMAND.MESSAGE.FROM
+  TO_MESSAGE: COMMAND.MESSAGE.TO
+  TO_LOCKED_MESSAGE: COMMAND.MESSAGE.TO_LOCKED
+  MIN: 2
+```
+
+</details>
+
+
+### `MESSAGE_SEND`
+
+This command allow you to send configured message. It's an `Other` command.
+
+Usage : `<label> [victim]`
+
+`SUBTYPE` is the sub type of the command and can be :
+* ALL will send the success message to all player.
+* SINGLE will send the message as the sender.
+* PRIVATE will send the message to the sender.
+
+If you specify victim, victim will receive `SUCCESS_MESSAGE` only and only if `SUBTYPE` isn't private.
+
+<details>
+<summary>Example</summary>
+
+```
+...
+ rules:
+  TYPE: MESSAGE_SEND
+  DESCRIPTION_PATH: COMMAND.RULES.DESCRIPTION
+  USAGE_PATH: COMMAND.RULES.USAGE
+  REQUIREMENT_OTHER: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS_OTHER_MESSAGE: COMMAND.RULES.SUCCESS_OTHER
+  SUBTYPE: PRIVATE
+  SUCCESS_MESSAGE: COMMAND.RULES.SUCCESS
+```
+
+</details>
 
 
 </details>
