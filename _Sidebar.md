@@ -12,7 +12,6 @@
 * [Requirement](https://github.com/dracnis/VanillaPlus/wiki/Requirement)
 
 ### Other files
-* [Command](https://github.com/dracnis/VanillaPlus/wiki/Command)
 * [Extra](https://github.com/dracnis/VanillaPlus/wiki/Extra)
 * [Icon](https://github.com/dracnis/VanillaPlus/wiki/Icon)
 * [Menu](https://github.com/dracnis/VanillaPlus/wiki/Menu)
@@ -20,3 +19,4 @@
 * [Storage](https://github.com/dracnis/VanillaPlus/wiki/Storage)
 * [Versus](https://github.com/dracnis/VanillaPlus/wiki/Versus)
 * [VPCollectables](https://github.com/dracnis/VanillaPlus/wiki/VPCollectables.yml)
+* [VPCommand](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml)
