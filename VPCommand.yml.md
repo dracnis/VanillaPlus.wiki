@@ -353,7 +353,7 @@ Note, if you join a channel that only mean you can hear in this channel. If `SWI
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  channelstaff:
   TYPE: CHANNEL_SET
@@ -404,7 +404,7 @@ This command allow you to edit your channel's settings. This is a `Simple` comma
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  mute:
   TYPE: CHANNEL_STATE
@@ -437,7 +437,7 @@ Arguments are ( see argument ) :
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  helpop:
   TYPE: CHANNEL_TALK
@@ -477,7 +477,7 @@ See [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#currency_setti
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  pay:
   TYPE: CURRENCY
@@ -505,7 +505,7 @@ Arguments are ( see argument ) :
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  creative:
   TYPE: GAMEMODE
@@ -543,7 +543,7 @@ Arguments are ( see argument ) :
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  fr:
   TYPE: LANG
@@ -573,7 +573,7 @@ This command allow you to close a player inventory menu. It's a `Player` command
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  close:
   TYPE: MENU_CLOSE
@@ -608,7 +608,7 @@ Arguments are ( see argument ) :
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  menu:
   TYPE: MENU_OPEN
@@ -655,7 +655,7 @@ Arguments are ( see argument ) :
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  message:
   TYPE: MESSAGE_PRIVATE
@@ -680,8 +680,6 @@ Arguments are ( see argument ) :
 
 This command allow you to send configured message. It's an `Other` command.
 
-Usage : `<label> [victim]`
-
 `SUBTYPE` is the sub type of the command and can be :
 * ALL will send the success message to all player.
 * SINGLE will send the message as the sender.
@@ -692,7 +690,7 @@ If you specify victim, victim will receive `SUCCESS_MESSAGE` only and only if `S
 <details>
 <summary>Example</summary>
 
-```
+```yaml
 ...
  rules:
   TYPE: MESSAGE_SEND
@@ -703,6 +701,407 @@ If you specify victim, victim will receive `SUCCESS_MESSAGE` only and only if `S
   SUCCESS_OTHER_MESSAGE: COMMAND.RULES.SUCCESS_OTHER
   SUBTYPE: PRIVATE
   SUCCESS_MESSAGE: COMMAND.RULES.SUCCESS
+```
+
+</details>
+
+### `MULTI`
+
+This command allow you to run multiple commands at once.
+
+Note, you can add args to this command but they'll be used in all sub commands.
+
+Usage : `<label> [args]`
+
+`SUB_LIST` here you can create all sub command you want.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ spectate:
+  SUB_LIST:
+   gamemode:
+    TYPE: GAMEMODE
+    GAMEMODE: spectator
+   channel:
+    TYPE: CHANNEL_SET
+    CHANNEL: SPEC
+  DESCRIPTION_PATH: COMMAND.SPECTATE.DESCRIPTION
+  USAGE_PATH: COMMAND.SPECTATE.USAGE
+  TAKE_REQUIREMENT: false
+  REQUIREMENT: PREMIUM
+```
+
+</details>
+
+
+### `NICK`
+
+This command allow you to change your name. It's an `Other` command.
+
+Usage : `<label> [player] [new name]`
+
+Arguments are ( see argument ) :
+* `RESET` as boolean gnu `--reset` `-r` : will reveal the player.
+* `NICK` as string : the new nick.
+
+`RESET_MESSAGE` is message's path of message sent if you reveal. Use `sender` as [tag] for sender's placeholder.
+
+`RESET_OTHER_MESSAGE` is message's path of message sent to sender if you reveal. Use `receiver` as [tag] for receiver placeholder.
+
+`RESET_TO_MESSAGE` is message's path of message sent to receiver if you reveal, use `sender` as [tag] for sender's placeholder.
+
+`COLOR_REQUIREMENT` the requirement to use color in nickname.
+
+`CUSTOM_CHAR_REQUIREMENT` the requirement to use custom char in nickname, if you don't have requirement you'll only can use basic name char.
+
+`PREFIX` if you want impose a prefix to all nickname.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ nick:
+  TYPE: NICK
+  DESCRIPTION_PATH: COMMAND.NICK.DESCRIPTION
+  USAGE_PATH: COMMAND.NICK.USAGE
+  REQUIREMENT: PREMIUM
+  REQUIREMENT_OTHER: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.NICK.SUCCESS
+  CANCELED_MESSAGE: COMMAND.NICK.ALREADY
+  SUCCESS_OTHER_MESSAGE: COMMAND.NICK.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.NICK.SUCCESS_TO
+  CANCELED_OTHER_MESSAGE: COMMAND.NICK.ALREADY_OTHER
+  CANCELED_TO_MESSAGE: COMMAND.NICK.ALREADY_TO
+  RESET_MESSAGE: COMMAND.NICK.RESET
+  RESET_OTHER_MESSAGE: COMMAND.NICK.RESET_OTHER
+  RESET_TO_MESSAGE: COMMAND.NICK.RESET_TO
+  COLOR_REQUIREMENT: ADMIN
+  CUSTOM_CHAR_REQUIREMENT: ADMIN
+  PREFIX: "Nick_"
+```
+
+</details>
+
+### `NODE`
+
+This command allow you to create sub-commands.
+
+Usage : `<label> [arguments]` or `<label> <sub-command> [arguments]`
+
+`NODE_LIST` here you can create all sub command you want.
+
+`DEFAULT` the default command if sub-command isn't found. Can be removed if don't want default command.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ gamemode:
+  TYPE: NODE
+  NODE_LIST:
+   creative:
+    TYPE: GAMEMODE
+    DESCRIPTION_PATH: COMMAND.GAMEMODE.CREATIVE.DESCRIPTION
+    USAGE_PATH: COMMAND.GAMEMODE.CREATIVE.USAGE
+    ALIAS_LIST:
+     - 1
+     - c
+     - cr
+    TAKE_REQUIREMENT: false
+    SUCCESS_MESSAGE: COMMAND.GAMEMODE.CREATIVE.SUCCESS
+    CANCELED_MESSAGE: COMMAND.GAMEMODE.CREATIVE.ALREADY
+    SUCCESS_OTHER_MESSAGE: COMMAND.GAMEMODE.CREATIVE.SUCCESS_OTHER
+    SUCCESS_TO_MESSAGE: COMMAND.GAMEMODE.CREATIVE.SUCCESS_TO
+    CANCELED_OTHER_MESSAGE: COMMAND.GAMEMODE.CREATIVE.ALREADY_OTHER
+    CANCELED_TO_MESSAGE: COMMAND.GAMEMODE.CREATIVE.ALREADY_TO
+    GAMEMODE: CREATIVE
+   survival:
+    TYPE: GAMEMODE
+    DESCRIPTION_PATH: COMMAND.GAMEMODE.SURVIVAL.DESCRIPTION
+    USAGE_PATH: COMMAND.GAMEMODE.SURVIVAL.USAGE
+    ALIAS_LIST:
+     - 0
+     - s
+     - sr
+    TAKE_REQUIREMENT: false
+    SUCCESS_MESSAGE: COMMAND.GAMEMODE.SURVIVAL.SUCCESS
+    CANCELED_MESSAGE: COMMAND.GAMEMODE.SURVIVAL.ALREADY
+    SUCCESS_OTHER_MESSAGE: COMMAND.GAMEMODE.SURVIVAL.SUCCESS_OTHER
+    SUCCESS_TO_MESSAGE: COMMAND.GAMEMODE.SURVIVAL.SUCCESS_TO
+    CANCELED_OTHER_MESSAGE: COMMAND.GAMEMODE.SURVIVAL.ALREADY_OTHER
+    CANCELED_TO_MESSAGE: COMMAND.GAMEMODE.SURVIVAL.ALREADY_TO
+    GAMEMODE: SURVIVAL
+   spectator:
+    TYPE: GAMEMODE
+    DESCRIPTION: COMMAND.GAMEMODE.SURVIVAL.DESCRIPTION
+    USAGE: COMMAND.GAMEMODE.SURVIVAL.USAGE
+    ALIASES:
+     - 3
+     - sp
+    TAKE_REQUIREMENT: false
+    SUCCESS_MESSAGE: COMMAND.GAMEMODE.SPECTATOR.SUCCESS
+    CANCELED_MESSAGE: COMMAND.GAMEMODE.SPECTATOR.ALREADY
+    SUCCESS_OTHER_MESSAGE: COMMAND.GAMEMODE.SPECTATOR.SUCCESS_OTHER
+    SUCCESS_TO_MESSAGE: COMMAND.GAMEMODE.SPECTATOR.SUCCESS_TO
+    CANCELED_OTHER_MESSAGE: COMMAND.GAMEMODE.SPECTATOR.ALREADY_OTHER
+    CANCELED_TO_MESSAGE: COMMAND.GAMEMODE.SPECTATOR.ALREADY_TO
+    GAMEMODE: SPECTATOR
+  DESCRIPTION_PATH: COMMAND.GAMEMODE.DESCRIPTION
+  USAGE_PATH: COMMAND.GAMEMODE.USAGE
+  TAKE_REQUIREMENT: false
+  REQUIREMENT: ADMIN
+```
+
+</details>
+
+
+### `PROFIL`
+
+This command allow you to edit player settings. It's a `Player` command.
+
+`PLAYER_SETTING` is the player settings, log if invalid.
+
+`SUBTYPE` is the sub type of the command and can be :
+* NEXT will change the player setting to his next value.
+* PREVIOUS will change the player setting to his previous value.
+* SET will set the player setting to the `VALUE`'s value.
+
+`VALUE` the value to use with the `SET` `SUBTYPE`.
+
+Nb : canceled can only append with the `SET` `SUBTYPE`.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ disableMp:
+  TYPE: PROFIL
+  DESCRIPTION_PATH: COMMAND.DISABLE_MP.DESCRIPTION
+  USAGE_PATH: COMMAND.DISABLE_MP.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.DISABLE_MP.SUCCESS
+  REQUIREMENT_OTHER: ADMIN
+  SUCCESS_OTHER_MESSAGE: COMMAND.DISABLE_MP.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.DISABLE_MP.SUCCESS_TO
+  CANCELED_MESSAGE: COMMAND.DISABLE_MP.ALREADY
+  CANCELED_OTHER_MESSAGE: COMMAND.DISABLE_MP.ALREADY_OTHER
+  CANCELED_TO_MESSAGE: COMMAND.DISABLE_MP.ALREADY_TO
+  PLAYER_SETTING: MP
+  SUBTYPE: SET
+  VALUE: DISABLE
+```
+
+</details>
+
+### `REQUIREMENT`
+
+This command allow you to perform a command to take or test requirement. It's a `Player` command.
+
+Usage : `<label> [victim] [amount]`
+
+Arguments are ( see argument ) :
+* `AMOUNT` as optionnal positive integer : the amount of time the requirement should be taked.
+
+Nb : canceled never append. If `TAKE_REQUIREMENT` is true will take the requirement for the sender once and `amount` type for the receiver.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ testRequirement:
+  TYPE: REQUIREMENT
+  DESCRIPTION_PATH: COMMAND.TEST_REQUIREMENT.DESCRIPTION
+  USAGE_PATH: COMMAND.TEST_REQUIREMENT.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.DISABLE_MP.SUCCESS
+  REQUIREMENT_OTHER: ADMIN
+  SUCCESS_OTHER_MESSAGE: COMMAND.DISABLE_MP.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.DISABLE_MP.SUCCESS_TO
+```
+
+</details>
+
+### `REWARD`
+
+This command allow you to give rewards. This is a `Player` command.
+
+Usage : `<label> [victim] [amount]`
+
+Arguments are ( see argument ) :
+* `AMOUNT` as optionnal positive integer : the amount of time the reward will be gived.
+
+`REWARD` is the reward node.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ heal:
+  TYPE: REWARD
+  DESCRIPTION_PATH: COMMAND.REWARD.DESCRIPTION
+  USAGE_PATH: COMMAND.REWARD.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.REWARD.SUCCESS
+  REQUIREMENT: ADMIN
+  SUCCESS_OTHER_PATH: COMMAND.REWARD.SUCCESS_OTHER
+  SUCCESS_TO_PATH: COMMAND.REWARD.SUCCESS_TO
+  REWARD:
+   heal:
+    TYPE: HEAL
+    HEAL:
+     TYPE: BASE
+     AMOUNT: 2
+```
+
+</details>
+
+
+
+### `SKIN`
+
+This command allow you to change your skin. It's an `Other` command.
+
+Usage : `<label> [player] [new skin]`
+
+Arguments are ( see argument ) :
+* `RESET` as boolean gnu `--reset` `-r` : will reveal the player.
+* `SKIN` as string : the new skin.
+
+`RESET_MESSAGE` is message's path of message sent if you reveal. Use `sender` as [tag] for sender's placeholder.
+
+`RESET_OTHER_MESSAGE` is message's path of message sent to sender if you reveal. Use `receiver` as [tag] for receiver placeholder.
+
+`RESET_TO_MESSAGE` is message's path of message sent to receiver if you reveal, use `sender` as [tag] for sender's placeholder.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ skin:
+  TYPE: SKIN
+  DESCRIPTION_PATH: COMMAND.SKIN.DESCRIPTION
+  USAGE_PATH: COMMAND.SKIN.USAGE
+  REQUIREMENT: PREMIUM
+  REQUIREMENT_OTHER: AMDIN
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.SKIN.SUCCESS
+  CANCELED_MESSAGE: COMMAND.SKIN.ALREADY
+  SUCCESS_OTHER_MESSAGE: COMMAND.SKIN.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.SKIN.SUCCESS_TO
+  CANCELED_OTHER_MESSAGE: COMMAND.SKIN.ALREADY_OTHER
+  CANCELED_TO_MESSAGE: COMMAND.SKIN.ALREADY_TO
+  RESET_MESSAGE: COMMAND.SKIN.RESET
+  RESET_OTHER_MESSAGE: COMMAND.SKIN.RESET_OTHER
+  RESET_TO_MESSAGE: COMMAND.SKIN.RESET_TO
+```
+
+</details>
+
+
+### `TELEPORT_LOCATION`
+
+This command allow you to teleport player to specific location. It's a `Player` command
+
+`ONLINE` if true you'll can only teleport online player otherwise you can teleport loaded player. Note, if player don't reconnect while loaded the teleport will not be applied.
+
+`WORLD` is the world's where teleported.
+
+**or**
+
+`LOCATION` is the location where teleported.
+
+If `LOCATION` and `WORLD` not set will send to spawn.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ spawn:
+  TYPE: TELEPORT_LOCATION
+  DESCRIPTION_PATH: COMMAND.SPAWN.DESCRIPTION
+  USAGE_PATH: COMMAND.SPAWN.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.SPAWN.SUCCESS
+  REQUIREMENT_OTHER: ADMIN
+  SUCCESS_OTHER_MESSAGE: COMMAND.SPAWN.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.SPAWN.SUCCESS_TO
+```
+
+</details>
+
+### `TELEPORT_PLAYER`
+
+This command allow you to teleport to specific player. It's a `Player` command
+
+Usage : 
+if random `<label> [player]`
+else `<label> [player] <destination>`
+
+Arguments are ( see argument ) :
+* `DESTINATION` as a single player : the destination of the teleportation.
+
+`ONLINE` if true you'll can only teleport online player / to online player otherwise you can teleport loaded player. Note, if player don't reconnect while loaded the teleport will not be applied.
+
+`RANDOM` if true will teleport to random player.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ teleport:
+  TYPE: TELEPORT_PLAYER
+  DESCRIPTION_PATH: COMMAND.TELEPORT.DESCRIPTION
+  USAGE_PATH: COMMAND.TELEPORT.USAGE
+  REQUIREMENT: ADMIN
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.TELEPORT.SUCCESS
+  SUCCESS_OTHER_MESSAGE: COMMAND.TELEPORT.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.TELEPORT.SUCCESS_TO
+  ONLINE: true
+  RANDOM: false
+```
+
+</details>
+
+### `TOD`
+
+This command allow you to edit player time of day. This is a `Player` command.
+
+Usage : `<label> [player] <time> [relative]`
+
+Arguments are ( see argument ) :
+* `VALUE` as an integer : the time to set if relative and 0 will reset to real time same if lower than 0 and not relative.
+* `RELATIVE` as a boolean : should the time be relative or absolute.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+...
+ day:
+  TYPE: TOD
+  DESCRIPTION: COMMAND.DAY.DESCRIPTION
+  USAGE: COMMAND.DAY.USAGE
+  TAKE_REQUIREMENT: false
+  SUCCESS_MESSAGE: COMMAND.DAY.SUCCESS
+  REQUIREMENT_OTHER: ADMIN
+  SUCCESS_OTHER_MESSAGE: COMMAND.DAY.SUCCESS_OTHER
+  SUCCESS_TO_MESSAGE: COMMAND.DAY.SUCCESS_TO
+  CANCELED_MESSAGE: COMMAND.DAY.ALREADY
+  CANCELED_OTHER_MESSAGE: COMMAND.DAY.ALREADY_OTHER
+  CANCELED_TO_MESSAGE: COMMAND.DAY.ALREADY_TO
 ```
 
 </details>
