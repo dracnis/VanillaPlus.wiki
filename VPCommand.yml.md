@@ -492,14 +492,16 @@ Arguments are ( see argument ) :
 
 This command allow you to manage currency. This is a `Simple` command.
 
-Usage : `<label> <receiver> <amount> [currency]`
+Usage : `<label> <receiver> <amount> <currency>`
 
 Arguments are ( see argument ) :
 * `RECEIVER` as required argument : is list if receiver. ( for now only players )
 * `AMOUNT` as required argument : is the amount.
-* `RECEIVER` as optional argument : is a currency.
+* `CURRENCY` as required argument : is a currency id.
 
 `SUCCESS_MESSAGE` use %currency% for currency name, %amount% for the final amount and `receiver` as `[tag]` for receiver's placeholders.
+
+`CURRENCY` is an alias for `ARGUEMENT_LIST.CURRENCY.DEFAULT` ( see arguments ).
 
 `SUBTYPE` is the sub type of the command and can be :
 * ADD will add / give the amount to the receiver.
