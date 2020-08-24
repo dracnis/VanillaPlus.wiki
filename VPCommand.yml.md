@@ -288,6 +288,9 @@ COMMAND_LIST:
 
 Many commands implement this functionality, so instead of describing it in each one, they will link to that description. This is the simple command format.
 
+<details>
+<summary>Details</summary>
+
 This type of command looks like this : "\<label\> [-GNU] ...".
 
 Arguments are ( see argument ) :
@@ -304,9 +307,14 @@ Fields are :
 
 `ARGUMENT_LIST` is a node to configure aboves arguments ( see arguments ).
 
+</details>
+
 ### Other
 
 This type extends the `Simple` command and has same base. Many commands implement this functionality, so instead of describing it in each one, they will link to that description. With this type of command you can execute commands for another sender ( player, console, commandblock and any extension from other plugin ).
+
+<details>
+<summary>Details</summary>
 
 This type of command looks like this : "\<label\> [-GNU] [victim] ...".
 
@@ -327,9 +335,36 @@ Fields are :
 
 `VICTIM_REQUIREMENT` is an alias for `ARGUEMENT_LIST.VICTIM.REQUIREMENT` ( see arguments ).
 
+</details>
+
 ### Player
 
 Many commands implement this functionality, so instead of describing it in each one, they will link to that description. This command type is the same as "other" but victim must be a player ( non-player executor must provide `VICTIM` argument ).
+
+
+
+**********
+* [Channel set](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#channel_set)
+* [Channel state](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#channel_state)
+* [Channel talk](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#channel_talk)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#currency)
+* [Gamemode](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#gamemode)
+* [Language](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#lang)
+* [Menu close](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#menu_close)
+* [Menu open](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#menu_open)
+* [Message private](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#message_private)
+* [Message send](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#message_send)
+* [Multi](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#multi)
+* [Nick](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#nick)
+* [Node](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#node)
+* [Profil](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#profil)
+* [Requirement](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#requirement)
+* [Reward](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#reward)
+* [Skin](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#skin)
+* [Teleport location](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#teleport_location)
+* [Teleport player](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#teleport_player)
+* [Time of day](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml#tod)
+********
 
 
 ### `CHANNEL_SET`
