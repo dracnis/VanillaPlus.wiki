@@ -232,15 +232,15 @@ ALIAS_LIST:
 
 Here we can create all the commands we'll use on the server.
 
-`NAME` is the command name, if not set will be node value.
+`NAME` is the command name, if not set will be node name.
 
 `TYPE` is the type of the command you want config. Default is `REQUIREMENT`.
 
 `ALIAS_LIST` is a list of alias for this command.
 
-`DESCRIPTION_PATH` is message component's description used for help, if not set will search `COMMAND.'NAME'.DESCRIPTION`.
+`DESCRIPTION_PATH` is message component's description used for help, if not set will search `COMMAND.'NAME'.DESCRIPTION` ( `NAME` is the uppercase version of the command name ).
 
-`USAGE_PATH` is message component's usage used for help, if not set will search `COMMAND.'NAME'.USAGE`.
+`USAGE_PATH` is message component's usage used for help, if not set will search `COMMAND.'NAME'.USAGE` ( `NAME` is the uppercase version of the command name ).
 
 `DEFAULT_PATH` is optionnal, these is the default arguments, as message component, used with the command if none have been entered.
 
