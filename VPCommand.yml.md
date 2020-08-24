@@ -238,9 +238,9 @@ Here we can create all the commands we'll use on the server.
 
 `ALIAS_LIST` is a list of alias for this command.
 
-`DESCRIPTION_PATH` is message component's description used for help, if not set will search `COMMAND.'NAME'.DESCRIPTION` ( `NAME` is the uppercase version of the command name ).
+`DESCRIPTION_PATH` is message component's description used for help, if not set will search `COMMAND.'PATH'.DESCRIPTION` ( `PATH` is the uppercase version of the command path, ex : /balance add => BALANCE.ADD ).
 
-`USAGE_PATH` is message component's usage used for help, if not set will search `COMMAND.'NAME'.USAGE` ( `NAME` is the uppercase version of the command name ).
+`USAGE_PATH` is message component's usage used for help, if not set will search `COMMAND.'PATH'.USAGE` ( `PATH` is the uppercase version of the command path, ex : /balance add => BALANCE.ADD ).
 
 `DEFAULT_PATH` is optionnal, these is the default arguments, as message component, used with the command if none have been entered.
 
