@@ -133,3 +133,35 @@ COMMAND_SETTINGS:
   SOUND: COMMAND.NO_REQUIREMENT_SOUND
 ```
 </details>
+
+## `VERSUS_SETTINGS`
+
+Here you can configure the settings of versus.
+
+`RESPAWN_TYPE` is the respawn type, can be :
+* WORLD_SPAWN, will send player to world spawn when die.
+* SERVER_SPAWN, will send player to server spawn when die.
+* PLAYER_SPAWN, will send player to his bed spawn if set otherwise will send to server spawn when die.
+* SPEC, will set player in spectator gamemode when die.
+* CUSTOM, will do nothing, usefull if respawn is managed by another plugin.
+
+`MAX_XP_DROP` this is the maximum of experience to drop when a player die. Default is vanilla value ( 100 ). Nb use -1 to disable limit.
+
+`DROP_RATE` this is the drop rate of experience when a player die, it's a rate so 0.5 is 50% of the player xp or `MAX_XP_DROP` if lower. If not set will use vanilla value ( 7 experience per level ).
+
+
+### `DEATH_BUILDER`
+
+Here you can configure the base of the death message builder. See [here](https://github.com/dracnis/VanillaPlus/wiki/VPVersus.yml/death_builder) for more information about the other nodes you can put here since it depend on the `TYPE`.
+
+`TYPE` the type of the death message builder.
+
+```yaml
+VERSUS_SETTINGS:
+ RESPAWN_TYPE: PLAYER_SPAWN
+ MAX_XP_DROP: -1
+ DROP_RATE: 1
+ DEATH_BUILDER:
+  TYPE: BASE
+  ...
+```
