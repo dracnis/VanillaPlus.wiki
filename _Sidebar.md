@@ -17,6 +17,6 @@
 * [Menu](https://github.com/dracnis/VanillaPlus/wiki/Menu)
 * [Reward](https://github.com/dracnis/VanillaPlus/wiki/Reward)
 * [Storage](https://github.com/dracnis/VanillaPlus/wiki/Storage)
-* [Versus](https://github.com/dracnis/VanillaPlus/wiki/Versus)
 * [VPCollectables](https://github.com/dracnis/VanillaPlus/wiki/VPCollectables.yml)
 * [VPCommand](https://github.com/dracnis/VanillaPlus/wiki/VPCommand.yml)
+* [VPVersus](https://github.com/dracnis/VanillaPlus/wiki/VPVersus.yml)
