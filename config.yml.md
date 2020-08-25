@@ -152,7 +152,7 @@ Here you can configure the settings of versus.
 
 ### `DEATH_BUILDER`
 
-Here you can configure the base of the death message builder. See [here](https://github.com/dracnis/VanillaPlus/wiki/VPVersus.yml/death_builder) for more information about the other nodes you can put here since it depend on the `TYPE`.
+Here you can configure the base of the death message builder. See [here](https://github.com/dracnis/VanillaPlus/wiki/VPVersus.yml#death_builder) for more information about the other nodes you can put here since it depend on the `TYPE`.
 
 `TYPE` the type of the death message builder.
 
