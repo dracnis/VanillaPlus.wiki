@@ -1,4 +1,4 @@
-Here you can configure all VanillaPlus settings. Unlike other VanillaPlus files, VanillaPlus does not share its options with other API-enabled plugins. It therefore has all the general API options.
+Here you can configure all VanillaPlus settings. Unlike other VanillaPlus files, config.yml does not share its options with other API-enabled plugins. It therefore has all the general API options.
 
 
 ## `CURRENCY_SETTINGS`
