@@ -1,5 +1,7 @@
 In this file you will find various options that can be used with the different plugins using the API.
 
+# Logger
+
 ## `LOGGER_SETTINGS`
 
 Here you can configure the loggers for the plugin using the API. Each plugin has its own loggers, they are used to display different information and there are 4 types: 
@@ -39,4 +41,160 @@ LOGGER_SETTINGS:
   LOG_TO_PLAYER: true
   LOG_TO_SERVER: true
 ```
+</details>
+
+# Damages
+
+This plugin allow you to create damage, in other word, you can configure all damage node as wanted.
+
+## `DAMAGES_SETTINGS`
+
+Here you will find the parameters related to damages.
+
+### `FALLBACK_PLUGIN`
+
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your damage ain't found, the API will search in the fallback plugin's damage. If the fallback plugin doesn't have the damage either, it will look in its fallback plugin if it has one and so on.
+
+FALLBACK_PLUGIN: VanillaPlus
+
+## `DAMAGES_LIST`
+
+Here you can configure damage that can be reused later. These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+
+Common format for a damage is : 
+
+```
+ `alias`:
+  AMOUNT: `amount`
+  #Optional, if not set will be `CLASSIC` type.
+  TYPE: `damage's type`
+```
+
+`AMOUNT` is the amount of hp, it's a double so can be 1,123431234. Nb : 1 heart is 2 hp.
+
+<details><summary>Example</summary>
+
+```
+DAMAGES_LIST:
+ calamity:
+  TYPE: CLASSIC
+  AMOUNT: 10000
+```
+</details>
+
+<details> 
+  <summary>Type list</summary>
+
+### `CLASSIC`
+
+It's like you took a hit, armor will reduce amount of damage.
+
+`DAMAGE_TYPE` is for versus message, if this damage kill you will display the custom message for this.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: CLASSIC
+ AMOUNT: 10
+ DAMAGE_TYPE: hard_training
+```
+
+</details>
+
+### `EROSION` ( Powered )
+
+Will reduce your maximum amount of health. Note, persist after death.
+
+`DAMAGE_TYPE` is for versus message, if this damage kill you will display the custom message for this.
+
+`MIN` is the minimum amount of max health you can have with this damage. Note, can't be lower or equal to zero. Your max amount of health will not reduce under this value but you'll still take damage.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: EROSION
+ AMOUNT: 10
+ MIN: 0.1
+ DAMAGE_TYPE: hard_training
+```
+
+</details>
+
+### `LIFE` ( Powered )
+
+Will reduce your life to amount.
+
+This type don't have additional fields.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: LIFE
+ AMOUNT: 10
+```
+
+</details>
+
+### `MAGIC` ( Powered )
+
+It's like an damage potion.
+
+`DAMAGE_TYPE` is for versus message, if this damage kill you will display the custom message for this.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: MAGIC
+ AMOUNT: 10
+ DAMAGE_TYPE: hard_training
+```
+
+</details>
+
+### `POISON` ( Powered )
+
+Will give you poison. Note, here amount is the amount in second.
+
+`ADD` if true will add amount to current effect if already have poison.
+
+Have all node of potion effect except TYPE and DURATION.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: POISON
+ AMOUNT: 10
+ LEVEL: 2
+```
+
+</details>
+
+### `WITHER` ( Powered )
+
+Will give you wither. Note, here amount is the amount in second.
+
+`DAMAGE_TYPE` is for versus message, if this damage kill you will display the custom message for this.
+
+`ADD` if true will add amount to current effect if already have wither caused by same damage type.
+
+Have all node of potion effect except TYPE and DURATION.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: WITHER
+ AMOUNT: 10
+ LEVEL: 2
+ DAMAGE_TYPE: jail
+```
+
+</details>
+
+
 </details>
