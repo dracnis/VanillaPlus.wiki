@@ -199,6 +199,9 @@ Have all node of potion effect except TYPE and DURATION.
 
 </details>
 
+# Connection
+
+Since this plugin store information, we need to connect to the storage.
 
 ## `CONNECTION_LIST`
 
@@ -240,4 +243,106 @@ Main:
  USER: root
  PASSWORD: ""
 ```
+</details>
+
+# Heal
+
+Like the damages, with this plugin you can configure every heal created.
+
+
+# Damages
+
+This plugin allow you to create damage, in other word, you can configure all damage node as wanted.
+
+## `HEAL_SETTINGS`
+
+Here you will find the parameters related to heal.
+
+### `FALLBACK_PLUGIN`
+
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your healain't found, the API will search in the fallback plugin's heal. If the fallback plugin doesn't have the heal either, it will look in its fallback plugin if it has one and so on.
+
+FALLBACK_PLUGIN: VanillaPlus
+
+## `HEAL_LIST`
+
+Here you can configure damage that can be reused later. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+
+Common format for a heal is : 
+
+```
+ `alias`:
+  AMOUNT: `amount`
+  #Optional, if not set will be `BASE` type.
+  TYPE: `healtype`
+```
+
+`AMOUNT` is the amount of hp, it's a double so can be 1,123431234. Nb : 1 heart is 2 hp.
+
+<details><summary>Example</summary>
+
+```
+HEAL_LIST:
+ full:
+  AMOUNT: 100000
+```
+</details>
+
+<details> 
+  <summary>Type list</summary>
+
+
+### `BASE`
+
+Is the default heal, will heal you.
+
+This type don't have other nodes.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: BASE
+ AMOUNT: 5
+```
+
+</details>
+
+### `BUILDUP` ( Powered )
+
+Will increase your maximum amount of life.
+
+`MAX` is the maximum of hp you can have ( to avoid to big value )
+
+`FILL` is true will heal you
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: BUILDUP
+ AMOUNT: 5
+```
+
+</details>
+
+### `REGEN` ( Powered )
+
+Will give you regeneration. Note, here amount is the amount in second.
+
+`ADD` if true will add amount to current effect if already have regeneration.
+
+Have all node of potion effect except `TYPE` and `DURATION`.
+
+<details><summary>Example</summary>
+
+```
+...
+ TYPE: REGEN
+ AMOUNT: 5
+ LEVEL: 2
+```
+
+</details>
+
 </details>
