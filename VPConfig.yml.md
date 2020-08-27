@@ -59,7 +59,7 @@ FALLBACK_PLUGIN: VanillaPlus
 
 ## `DAMAGES_LIST`
 
-Here you can configure damage that can be reused later. These are aliases, so you can use the name of the message instead of its location. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+Here you can configure damage that can be reused later. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
 
 Common format for a damage is : 
 
@@ -197,4 +197,47 @@ Have all node of potion effect except TYPE and DURATION.
 </details>
 
 
+</details>
+
+
+## `CONNECTION_LIST`
+
+Here you can configure connection for storage. These are id, so you'll use them when connection is needed. Key can only have latin alphanumeric character, `-` or `_` up to 16 character.
+
+<details><summary>Example</summary>
+
+```
+CONNECTION_LIST:
+ main:
+  TYPE: SQLITE
+```
+</details>
+
+
+<details> 
+  <summary>Type list</summary>
+
+### `SQLITE`
+
+Default storage type, not improved for big server.
+
+```
+Main:
+ TYPE: SQLITE
+ #Optionnal, will create folder as base.
+ BASE: VP
+```
+### `MySQL` ( Powered )
+
+The classic MySQL.
+
+```
+Main:
+ TYPE: MySQL
+ HOST: localhost
+ BASE: VP
+ PORT: 3306
+ USER: root
+ PASSWORD: ""
+```
 </details>
