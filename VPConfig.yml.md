@@ -260,7 +260,7 @@ Here you will find the parameters related to heal.
 
 ### `FALLBACK_PLUGIN`
 
-This option allow you to configure a `FALLBACK_PLUGIN`, that way if your healain't found, the API will search in the fallback plugin's heal. If the fallback plugin doesn't have the heal either, it will look in its fallback plugin if it has one and so on.
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your heal ain't found, the API will search in the fallback plugin's heal. If the fallback plugin doesn't have the heal either, it will look in its fallback plugin if it has one and so on.
 
 FALLBACK_PLUGIN: VanillaPlus
 
@@ -346,3 +346,38 @@ Have all node of potion effect except `TYPE` and `DURATION`.
 </details>
 
 </details>
+
+# Requirements
+
+This plugin allow you to create requirements, for more information see [here](https://github.com/dracnis/VanillaPlus/wiki/Requirement).
+
+## `REQUIREMENT_SETTINGS`
+
+Here you will find the parameters related to requirements. Remember to see [here](https://github.com/dracnis/VanillaPlus/wiki/config.yml#requirement_settings) for more options.
+
+### `FALLBACK_PLUGIN`
+
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your requirement ain't found, the API will search in the fallback plugin's requirement. If the fallback plugin doesn't have the requirements either, it will look in its fallback plugin if it has one and so on.
+
+FALLBACK_PLUGIN: VanillaPlus
+
+### `SIMPLE_REQUIREMENT_FORMAT_LIST`
+
+Each node represents a simple requirement with message component's path as value, this message component will be used if you want display the requirement with this, like in achievement icon but we'll go back later, and have `%state%` and `%state_color%` as placeholder.
+
+<details><summary>Example</summary>
+
+```
+SIMPLE_REQUIREMENT_FORMAT_LIST:
+ FALSE: FORMAT.REQUIREMENT.FALSE
+ ONLINE: FORMAT.REQUIREMENT.ONLINE
+ VP_NICK: FORMAT.REQUIREMENT.VP_NICK
+```
+
+</details>
+
+## `REQUIREMENT_LIST`
+
+Here you can configure requirement that can be reused later. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+
+I know you have this feature with almost all components of my plugin but I highly recommend you to use it for one, it'll be this one. That way you can easily find all requirements used by your plugin as well as change them.
