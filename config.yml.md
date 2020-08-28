@@ -165,3 +165,41 @@ VERSUS_SETTINGS:
   TYPE: BASE
   ...
 ```
+## `REQUIREMENT_SETTINGS`
+
+Here you can configure global values for requirements.
+
+`OWN_FORMAT_PATH` is the text returned by `%state%` in requirement format when you have it. Default value is `FORMAT.REQUIREMENT_SETTINGS.OWN`.
+
+`LACK_FORMAT_PATH` is the text returned by `%state%` in requirement format when you don't have it. Default value is `FORMAT.REQUIREMENT_SETTINGS.LACK`.
+
+`PERMISSION_FORMAT_PATH` is the format for permission. Default value is `FORMAT.REQUIREMENT_SETTINGS.PREMISSION`. Placeholders are `%state%` for the state, `%state_color%` for the state color and `%permission%` for the name of the permission.
+
+`AND_FORMAT_PATH` is the format for and requirement. Default value is `FORMAT.REQUIREMENT_SETTINGS.AND`. Placeholders are `%and1%` for the first requirement and `%and2%` for the second requirement.
+
+`NOT_FORMAT_PATH` is the format for not requirement. Default value is `FORMAT.REQUIREMENT_SETTINGS.NOT`. Placeholders is `%not%` for the requirement.
+
+`OR_FORMAT_PATH` is the format for and requirement. Default value is `FORMAT.REQUIREMENT_SETTINGS.OR`. Placeholders are `%or1%` for the first requirement and `%or2%` for the second requirement.
+
+`EMPTY_FORMAT_PATH` is the format for empty requirement ( when always true ). Default value is `FORMAT.REQUIREMENT_SETTINGS.EMPTY`.
+
+`OWN_COLOR` is the text returned by `%state_color%` in requirement format when you have it. Default value is &a.
+
+`LACK_COLOR` is the text returned by `%state_color%` in requirement format when you have it. Default value is &c.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+REQUIREMENT_SETTINGS:
+ OWN_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.OWN
+ LACK_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.LACK
+ PERMISSION_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.PREMISSION
+ AND_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.AND
+ NOT_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.NOT
+ OR_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.OR
+ EMPTY_FORMAT_PATH: FORMAT.REQUIREMENT_SETTINGS.EMPTY
+ OWN_COLOR: &a
+ LACK_COLOR: &c
+```
+</details>
