@@ -6,9 +6,9 @@ Finally, the requirements are not necessarily permissions and are compatible wit
 
 ## First step
 
-If you don't need complex requirement or want use only permission you only need to know this.
+If you don't need complex requirement or want use only permission, you only need to know this.
 
-In your `Requirement.yml` file you have `REQUIREMENT_LIST`, in this node you can create alias for requirement like this :
+In your `VPConfig.yml` file you have `REQUIREMENT_LIST`, in this node you can create alias for requirement like this :
 
 ```
 ...
@@ -28,43 +28,6 @@ But you could do simplest than this, you can write `group.admin` each time inste
 
 Note if you write this : `ADMIN: minecraft.command.teleport` `ADMIN` will be the alias of `minecraft.command.teleport`.
 
-## Little further
-
-Still here ? Nice, if you want you can use logical expression for requirement.
-
-If you have this:
-
-```
-REQUIREMENT_LIST:
- ADMIN: "group.admin"
- FONDA: "group.fonda"
- MODO: "group.modo"
- PREMIUM: "group.premium"
- DEV: "group.dev"
-```
-
-And you want add a requirement to check if player is in staff group, you can add a `staff` permission to each group or create a `STAFF` alias like this :
-
-```
-...
- STAFF: ADMIN || FONDA || MODO || DEV
-```
-What I recommend is if you have lot of group to test or lot of permission in each group, it's better to add the `staff` permission in each group, but if you improved you permission with this plugin you can do like this.
-
-Note: In logical expression you can use only already declared alias otherwise it'll be considered as a vanilla permission.
-
-Example:
-
-```
- ADMIN: "group.admin"
- FONDA: "group.fonda"
- MODO: "group.modo"
- PREMIUM: "group.premium"
- STAFF: ADMIN || FONDA || MODO || DEV
- DEV: "group.dev"
-```
-Gonna try of you have `group.admin` permission or `group.fonda` premission or `group.modo` permission or `dev` permission since `DEV` isn't already declared.
-
 ## Simple requirement
 
 Still here ?
@@ -73,12 +36,12 @@ Yeah I called this "Simple requirement" but they aren't easy for everyone.
 
 **First of all, what's simple requirement ?**
 
-Good question, the simple requirement are requirement you can configure except for the display. Like `NICK`, so you can always use `NICK` as alias to try if player is nicknamed or not. As example you can see on `config.yml` this line :
+Good question, the simple requirements are requirements you can’t configure except for the display and who’s always created. Like `NICK`, so you can always use `NICK` as alias to try if player is nicknamed or not. As example you can see  :
 
 ```
-MESSAGE_REQUIREMENT: PREMIUM && !NICK
+MESSAGE_REQUIREMENT: VP_NICK
 ```
-That mean if you're premium and aren't nicknamed,  server will display you joined.
+That mean if you need to be nicknamed for this action.
 
 
 <details> 
@@ -90,11 +53,15 @@ Will try if player is blocking.
 
 ### `FALL` ( Powered )
 
-Will try if player fall.
+Will try if player fall. 
 
-### `NICK` ( Free )
+### `FALSE`
 
-Will try if player is nicknamed.
+Will invalid the requirement, useful if you want to forbid an action. 
+
+### `ONLINE`
+
+Will test if player is online.
 
 ### `PICKUP` ( Powered )
 
@@ -106,63 +73,53 @@ Will try if player is sleeping.
 
 ### `SNEAK` ( Powered )
 
-Will try if player is sneak.
+Will try if player sneak.
 
 ### `SPRINT` ( Powered )
 
-Will try if player sprint.
+Will try if player sprint. 
+
+### `VP_NICK`
+
+Will try if player is nicknamed. 
 
 </details>
 
 ******
 
-Take back your `Requirement.yml` file, you should see `SETTINGS` and `SIMPLE_REQUIREMENT_LIST`, now just take `SIMPLE_REQUIREMENT_LIST` will go back on `SETTINGS` later.
-
-Each node represent a simple requirement with message component's path as value, this message component will be used if you want display the requirement with this, like in achievement icon but we'll go back later, and have `%state%` as placeholder.
-
-Now look in `SETTINGS`, you have `OWN` and `LACK` for message component's path, the `%state%` will be replaced by `OWN` value if you have the requirement otherwise by `LACK` value.
-
-`PERMISSION` is format for permission requirement with `%state%` for the state and `%permission%` for the name of the permission.
-
-`AND` is format for AND requirement with `%state%` for the state, `%and1%` for the first requirement and  `%and2%` for the second requirement.
-
-`OR` is format for OR requirement with `%state%` for the state, `%or1%` for the first requirement and  `%or2%` for the second requirement.
-
-`NOT` is format for NOT requirement with `%state%` for the state, `%not%` for the requirement.
-
-## IRequirement
-
-All requirement have zero or more IRequirement, each Irequirement have they own placeholder for format and they own configuration.
-
+## Custom requirements
+You saw simple requirement as well as basic permission requirement but you can create a lot more requirement for your plugin.
 Note for smaller explanation, all IRequirement in this list have :
 
-`FORMAT` is message component's path for the format. Default is `REQUIREMENT`. + type, example : for currency it's `REQUIREMENT.CURRENCY`.
+`FORMAT_PATH` is message component's path for the format. Default is `FORMAT.REQUIREMENT`. + type, example : for currency it's `FORMAT.REQUIREMENT.CURRENCY`.
 
 **PlaceHolder**
 
 `%state%` for the current state.
 
+`%state_color%` for the current state’s color.
+
 <details> 
   <summary>Type list</summary>
 
-* [Currency](https://github.com/dracnis/VanillaPlus/wiki/Requirement#currency--free-)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/Requirement#currency)
 * [Item](https://github.com/dracnis/VanillaPlus/wiki/Requirement#item--powered-)
 * [Item Extra](https://github.com/dracnis/VanillaPlus/wiki/Requirement#item_extra--powered-)
-* [Lang](https://github.com/dracnis/VanillaPlus/wiki/Requirement#lang--powered-)
+* [Lang](https://github.com/dracnis/VanillaPlus/wiki/Requirement#lang)
 * [Level](https://github.com/dracnis/VanillaPlus/wiki/Requirement#level--powered-)
 * [Random](https://github.com/dracnis/VanillaPlus/wiki/Requirement#random--powered-)
 * [Session Stat](https://github.com/dracnis/VanillaPlus/wiki/Requirement#session_stat--powered-)
 * [Slot](https://github.com/dracnis/VanillaPlus/wiki/Requirement#slot--powered-)
-* [Stat](https://github.com/dracnis/VanillaPlus/wiki/Requirement#stat--free-)
-* [Title](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title--free-)
+* [Stat](https://github.com/dracnis/VanillaPlus/wiki/Requirement#stat)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title)
 * [Title Amount](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title_amount--powered-)
 * [Title Current](https://github.com/dracnis/VanillaPlus/wiki/Requirement#title_current--powered-)
 
-## `CURRENCY` ( Free )
+## `CURRENCY`
 
 This allow you require some money.
 
-`ID` is the currency id.
+`ALIAS_ID` is the currency id.
 
 `KEEP` if true just require some money, if false will take you money each time you perform action.
 
@@ -182,14 +139,14 @@ This allow you require some money.
 <details> 
   <summary>Example</summary>
 
-```
+```yaml
 ...
  TYPE: CURRENCY
- ID: 1
+ ALIAS_ID: coin
  KEEP: false
  AMOUNT: 10000
- #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: REQUIREMENT.CURRENCY.1
+ #I put '1' because I don't use same format if we keep or not but fell free to use message component's path you want.
+ FORMAT_PATH: FORMAT.REQUIREMENT.CURRENCY.1
 ```
 </details>
 
@@ -207,7 +164,7 @@ This allow you require some item.
 
 `AMOUNT` the amount of item required.
 
-`DATA` the item's data, if -1 data are ignored.
+`DAMAGES` the item's damages, if -1 damages are ignored. ( For pre 1.13 it also work for item data )
 
 **PlaceHolder**
 
@@ -217,11 +174,10 @@ This allow you require some item.
 
 `%name%` show item name translated.
 
-
 <details> 
   <summary>Example</summary>
 
-```
+```yaml
 ...
  TYPE: ITEM
  MATERIAL: wool
@@ -231,7 +187,7 @@ This allow you require some item.
  AMOUNT: 64
  DATA: -1
  #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: REQUIREMENT.ITEM.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.ITEM.1
 ```
 </details>
 
@@ -266,11 +222,11 @@ This allow you require some item.
  KEEP: false
  AMOUNT: 8
  #I put '1' because I don't use same message if we keep or not but fell free to use message component's path you want.
- FORMAT: REQUIREMENT.ITEM_EXTRA.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.ITEM_EXTRA.1
 ```
 </details>
 
-## `LANG` ( Powered )
+## `LANG`
 
 This allow you require a specific server language.
 
@@ -287,7 +243,7 @@ This allow you require a specific server language.
 ...
  TYPE: LANG
  LANG: fr_FR
- FORMAT: REQUIREMENT.LANG
+ FORMAT_PATH: FORMAT.REQUIREMENT.LANG
 ```
 </details>
 
@@ -313,7 +269,7 @@ This'll check if your current title is same as required.
  TYPE: LEVEL
  KEEP: true
  AMOUNT: 255
- FORMAT: REQUIREMENT.LEVEL.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.LEVEL.1
 ```
 </details>
 
@@ -341,7 +297,7 @@ This allow add some random on your requirement.
  TYPE: RANDOM
  RANDOM: 200
  AMOUNT: 99
- FORMAT: REQUIREMENT.RANDOM
+ FORMAT_PATH: FORMAT.REQUIREMENT.RANDOM
 ```
 </details>
 
@@ -349,7 +305,7 @@ This allow add some random on your requirement.
 
 This'll check if your session stat is enough. The session stat is your state since your load, can change if you edit `KEEP_IN_MEMORY` in `config.yml`.
 
-`ID` is the stat's id.
+`ALIAS_ID` is the stat's id.
 
 `AMOUNT` is the minimum value required. 
 
@@ -369,10 +325,10 @@ This'll check if your session stat is enough. The session stat is your state sin
 ```
 ...
  TYPE: SESSION_STAT
- ID: 1
+ ALIAS_ID: death
  AMOUNT: 12354 # Why not ?
  KEEP: true
- FORMAT: REQUIREMENT.SESSION_STAT.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.SESSION_STAT.1
 ```
 </details>
 
@@ -395,15 +351,15 @@ This'll check if you have enough free slot in your inventory.
 ...
  TYPE: SLOT
  AMOUNT: 2
- FORMAT: REQUIREMENT.SLOT
+ FORMAT_PATH: FORMAT.REQUIREMENT.SLOT
 ```
 </details>
 
-## `STAT` ( Free )
+## `STAT`
 
 This'll check if your stat is enough.
 
-`ID` is the stat's id.
+` ALIAS_ID` is the stat's id.
 
 `AMOUNT` is the minimum value required. 
 
@@ -425,19 +381,19 @@ This'll check if your stat is enough.
 ```
 ...
  TYPE: STAT
- ID: 1
+ ALIAS_ID: death
  AMOUNT: 12354 # Why not ?
  KEEP: false
  RESET: true
- FORMAT: REQUIREMENT.STAT.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.STAT.1
 ```
 </details>
 
-## `TITLE` ( Free )
+## `TITLE`
 
 This'll check if you have a specific title.
 
-`ID` is the title's id.
+` ALIAS_ID` is the title's id.
 
 `KEEP` if true just require the title, if false will take you title each time you perform action.
 
@@ -451,9 +407,9 @@ This'll check if you have a specific title.
 ```
 ...
  TYPE: TITLE
- ID: 1
+ ALIAS_ID: 1
  KEEP: true
- FORMAT: REQUIREMENT.TITLE.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.TITLE.1
 ```
 </details>
 
@@ -461,7 +417,7 @@ This'll check if you have a specific title.
 
 This'll check if you have enough title.
 
-`LEVEL` is the title level required, see title page for more information. If set to 0 count all title.
+`LEVEL` is the title level required, see titles for more information. If set to 0 count all title.
 
 `AMOUNT` is the amount of title required.
 
@@ -479,7 +435,7 @@ This'll check if you have enough title.
  TYPE: TITLE_AMOUNT
  LEVEL: 4
  AMOUNT: 2
- FORMAT: REQUIREMENT.TITLE_AMOUNT
+ FORMAT_PATH: FORMAT.REQUIREMENT.TITLE_AMOUNT
 ```
 </details>
 
@@ -487,7 +443,7 @@ This'll check if you have enough title.
 
 This'll check if your current title is same as required.
 
-`ID` is the title's id.
+`ALIAS_ID` is the title's id.
 
 `KEEP` if true just require the title, if false will take you title each time you perform action.
 
@@ -503,11 +459,35 @@ This'll check if your current title is same as required.
  TYPE: TITLE_CURRENT
  ID: 1
  KEEP: true
- FORMAT: REQUIREMENT.TITLE_CURRENT.1
+ FORMAT_PATH: FORMAT.REQUIREMENT.TITLE_CURRENT.1
 ```
 </details>
 
 </details>
+ 
+
+## Little further
+
+Still here ? Nice, if you want you can use logical expression for requirement.
+
+If you have this:
+
+```
+REQUIREMENT_LIST:
+ ADMIN: "group.admin"
+ FONDA: "group.fonda"
+ MODO: "group.modo"
+ PREMIUM: "group.premium"
+ DEV: "group.dev"
+```
+
+And you want add a requirement to check if player is in staff group, you can add a `staff` permission to each group or create a `STAFF` alias like this :
+
+```
+...
+ STAFF: ADMIN || FONDA || MODO || DEV
+```
+What I recommend is if you have lot of group to test or lot of permission in each group, it's better to add the `staff` permission in each group, but if you improved you permission with this plugin you can do like this.
 
 ## Complex requirement
 
@@ -526,13 +506,13 @@ REQUIREMENT_LIST:
    ID: 2
    KEEP: false
    AMOUNT: 1
-   FORMAT: REQUIREMENT.CURRENCY.1
+   FORMAT_PATH: FORMAT.REQUIREMENT.CURRENCY.1
   coin:
    TYPE: CURRENCY
    ID: 1
    KEEP: false
    AMOUNT: 2000
-   FORMAT: REQUIREMENT.CURRENCY.1
+   FORMAT_PATH: FORMAT.REQUIREMENT.CURRENCY.1
   ADMIN: "group.premium"
   RULE: ADMIN || ( whl && ( PREMIUM || coin ) )
 ```
