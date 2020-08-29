@@ -327,3 +327,30 @@ Furnace recipe, no need to explain.
 ```
 
 </details>
+
+# Click type
+
+To allow more configuration with click type, my plugin implements his own click types.
+* ALL will match any click type
+** CLICK will match LEFT, RIGHT or MIDDLE.
+*** MIDDLE correspond to a middle click in the inventory.
+*** LEFT will match LEFT_CLICK, CONTROL_LEFT, SHIFT_LEFT
+**** LEFT_CLICK correspond to a left click in the inventory.
+**** CONTROL_LEFT correspond to a control left click in the inventory.
+**** SHIFT_LEFT correspond to a shift left click in the inventory.
+*** RIGHT will match RIGHT_CLICK, CONTROL_RIGHT, SHIFT_RIGHT
+**** RIGHT_CLICK correspond to a right click in the inventory.
+**** CONTROL_RIGHT correspond to a control right click in the inventory.
+**** SHIFT_RIGHT correspond to a shift right click in the inventory.
+*** CONTROL match CONTROL_LEFT or CONTROL_RIGHT.
+*** SHIFT match SHIFT_LEFT or CONTROL.
+** DOUBLE_CLICK is a double click on the inventory.
+** DROP_ALL match DROP_KEY, DROP_CONTROL or DROP_HOTBAR.
+*** DROP_KEY is when you press the drop key on inventory.
+*** DROP_CONTROL is when you press the control drop key on inventory.
+*** DROP_HOTBAR is when you press the drop key from hotbar.
+** NUMBER_KEY will match the KEY_*
+*** KEY_1 to KEY_9 is when you press the corresponding hotbar key.
+** USE match USE_LEFT or USE_RIGHT.
+*** USE_LEFT is when you left click with item in hand.
+*** USE_RIGHT is when you right click with item in hand.
