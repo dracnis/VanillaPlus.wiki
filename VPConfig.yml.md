@@ -670,3 +670,227 @@ For now the format is only a list ( each line is the format of a reward ).
 
 </details>
 
+
+# Icon
+
+This plugin allow you to create icon for menu.
+
+## `ICON_SETTINGS`
+
+Here you will find the parameters related to icons. 
+Menu are created with Icon in inventory, here you can configure the icons. This file is for optimizing time in menu configuration if you use same icon multiple times.
+
+### `FALLBACK_PLUGIN`
+
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your icon ain't found, the API will search in the fallback plugin's icon. If the fallback plugin doesn't have the icon either, it will look in its fallback plugin if it has one and so on.
+
+FALLBACK_PLUGIN: VanillaPlus
+
+## `ICON_LIST`
+
+Here you can configure icon that can be reused later. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+
+<details>
+<summary>Type list</summary>
+
+* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#achievement)
+* [Base](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#base)
+* [Extended](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#extended)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#title)
+
+
+### `ACHIEVEMENT`
+
+This icon allows you to display achievement.
+
+`ALIAS_ID` this is the achievement's id, log if invalid.
+
+`DISPLAY` this is display id, you can find it in `VPCollectables.yml` file.
+
+`SHOW_LOCKED_REQUIREMENT` if true will display requirement on locked achievement with `%requirement%` placeholder. Default is true.
+
+`SHOW_LOCKED_REWARD` if true will display reward on locked achievement with `%reward%` placeholder. Default is true.
+
+`SHOW_UNLOCKED_REQUIREMENT` if true will display requirement on owned achievement with `%requirement%` placeholder. Default is false.
+
+`SHOW_UNLOCKED_REWARD` if true will display reward on owned achievement with `%reward%` placeholder. Default is false.
+
+`REQUIREMENT_DESCRIPTION_PATH` if `SHOW_LOCKED_REQUIREMENT` or `SHOW_UNLOCKED_REQUIREMENT` is true, this message will be displayed with `%requirement_description%` placeholder in description.
+
+`REWARD_DESCRIPTION_PATH` if `SHOW_LOCKED_REWARD` or `SHOW_UNLOCKED_REWARD` is true, this message will be displayed with `%reward_description%` placeholder in description.
+
+Nb : `REQUIREMENT_DESCRIPTION_PATH` and `REWARD_DESCRIPTION_PATH` was created to simplify configuration and reduce the amount of `DISPLAY` to create, but if you want improve performance I recommend you to take the time to create few more `DISPLAY` to not use these values.
+
+** Placeholders **
+
+You can add theses placeholders in description.
+
+`%description%` to display the achievement description.
+
+`%lore_server_date%` to display the date and / or time when you unlocked the achievement.
+
+`%requirement_description%` to display `REWARD_DESCRIPTION_PATH`.
+
+`%requirement%` to display the requirement to unlock the achievement.
+
+`%reward_description%` to display `REWARD_DESCRIPTION_PATH`.
+
+`%reward%` to display the reward when unlock the achievement.
+
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: ACHIEVEMENT
+  ALIAS_ID: adventurer
+  DISPLAY: 1
+  SHOW_LOCKED_REQUIREMENT: true
+  SHOW_LOCKED_REWARD: true
+  SHOW_UNLOCKED_REQUIREMENT: false
+  SHOW_UNLOCKED_REWARD: false
+  REQUIREMENT_DESCRIPTION_PATH: FORMAT.REQUIREMENT_DESCRIPTION
+  REWARD_DESCRIPTION_PATH: FORMAT.REWARD_DESCRIPTION
+```
+
+</details>
+
+### `BASE`
+
+It's the basic icon.
+
+`ITEM` under this node you can create your item.
+
+`SKULL_SELF` if true and item is player skull, will display menu's owner's skull. Nb : if true will change the item to a player head.
+
+`CLOSE` if true will close the menu when click.
+
+`BACK_ON_CLOSE` if `CLOSE` is true, you can choose to go back when close instead of fully close.
+* TOP_FIRST will back top menu if one open, else will back the bottom one.
+* BOTTOM_FIRST will back bottom menu if one open, else will back the top one.
+* CLICKED_ONLY will back the menu who contain this icon.
+* CLICKED_FIRST should be the same as CLICKED_ONLY but exist for support.
+* TOP_ONLY Will back only top menu.
+* BOTTOM_ONLY Will back only bottom menu.
+* BOTH Will go back for top and bottom menu.
+
+`USE` You click with this item on hand ? Default is false. Nb : if true, you'll be able to place it in itemframe.
+
+`CLICK` if true, allow you to move the item, but slot will still have the same functionality. Default is false.
+
+`DROP` if true, allow you to drop the item, but slot will still have the same functionality. Default is false.
+
+`NAME_PATH` is message component's path, allow name translation.
+
+`DESCRIPTION_PATH` is message component's path, allow lore translation.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ ITEM: player_head
+ SKULL_SELF: true
+```
+
+</details>
+
+### `EXTENDED`
+
+Extend the basic icon.
+
+`NO_VIEW_ICON` this node allow you to create default icon if can't see this one ( see `VIEW_REQUIREMENT` ). Note, you can crate them in cascade.
+
+`VIEW_REQUIREMENT` is the requirement to view this icon. If you don't have the requirement, you'll see the `NO_VIEW_ICON` if set or none.
+
+`RANDOM` is maximum value of random, if not 0, will randomize the data / damage value of the item. Nb, this option isn't improved for post 1.13.
+
+`NO_REQUIREMENT_MESSAGE` is message's path sent if you click but don't have requirement for.
+
+`REQUIREMENT` is the requirement to use this icon. Note, if you can't see the icon you can't use it. 
+
+`REWARD` is the reward for this icon when you use it ( in addition of commands ).
+
+`SHOW_REQUIREMENT` if true will display requirement with `%requirement%` placeholder. Default is false.
+
+`SHOW_REWARD` if true will display reward with `%reward%` placeholder. Default is false.
+
+`REQUIREMENT_DESCRIPTION_PATH` if `SHOW_REQUIREMENT` is true, this message will be displayed with `%requirement_description%` placeholder in description.
+
+`REWARD_DESCRIPTION_PATH` if `SHOW_REWARD` is true, this message will be displayed with `%reward_description%` placeholder in description.
+
+Nb : `REQUIREMENT_DESCRIPTION_PATH` and `REWARD_DESCRIPTION_PATH` was created to simplify configuration and reduce the amount of `DESCRIPTION_PATH` to create, but if you want improve performance I recommend you to take the time to create few more `DISPLAY` to not use these values. 
+
+`COMMAND` here are command for click types ( [see here]( https://github.com/dracnis/VanillaPlus/wiki/Utils#click-type), name of command node is the click type.
+
+
+** Placeholders **
+
+You can add theses placeholders in description.
+
+`%requirement_description%` to display `REWARD_DESCRIPTION_PATH`.
+
+`%requirement%` to display the `REQUIREMENT`.
+
+`%reward_description%` to display `REWARD_DESCRIPTION_PATH`.
+
+`%reward%` to display the `REWARD`.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: EXTENDED
+  SHOW_REQUIREMENT: false
+  SHOW_REWARD: false
+  REQUIREMENT:
+     TYPE: CURRENCY
+     ID: 1
+     KEEP: false
+     AMOUNT: 500
+  REWARD: 
+     TYPE: CURRENCY
+     ID: 2
+     KEEP: false
+     AMOUNT: 1
+  CLOSE: false
+  NAME_PATH: MENU.ECHANGE.12.NAME
+  DESCRIPTION_PATH: MENU.ECHANGE.12.LORE
+  ITEM: 
+   MATERIAL: diamond
+```
+
+</details>
+
+### `TITLE`
+
+
+This icon allow you to display title.
+
+`ALIAS_ID` this is the title's id, log if invalid.
+
+`DISPLAY` this is display id, you can find it in `VPCollectables.yml` file.
+
+** Placeholders **
+
+You can add theses placeholders in description.
+
+`%description%` to display the title description.
+
+`%lore_server_date%` to display the date and / or time when you unlocked the title.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: TITLE
+  ALIAS_ID: adventurer
+  DISPLAY: 1
+```
+
+</details>
+
+</details>
+
