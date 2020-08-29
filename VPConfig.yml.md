@@ -381,3 +381,291 @@ SIMPLE_REQUIREMENT_FORMAT_LIST:
 Here you can configure requirement that can be reused later. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
 
 I know you have this feature with almost all components of my plugin but I highly recommend you to use it for one, it'll be this one. That way you can easily find all requirements used by your plugin as well as change them.
+
+
+# Reward
+
+This plugin allow you to create reward, in other word, you can configure all reward node as wanted.
+
+## `REWARD_SETTINGS`
+
+Here you will find the parameters related to reward.
+
+### `FALLBACK_PLUGIN`
+
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your reward ain't found, the API will search in the fallback plugin's reward. If the fallback plugin doesn't have the reward either, it will look in its fallback plugin if it has one and so on.
+
+FALLBACK_PLUGIN: VanillaPlus
+
+## `REWARD_LIST`
+
+Here you can configure reward that can be reused later. Key can only have latin alphanumeric character, `-` or `_` up to 24 character.
+
+<details>
+<summary>Type list</summary>
+
+Note, for smaller explanation, all Reward in this list have :
+
+`FORMAT_PATH` is message component's path for the format. Default is `FORMAT.REWARD.` + type, example : for achievements it's `FORMAT.REWARD.ACHIEVEMENT`.
+
+* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#achievement)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#currency)
+* [Damage](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#damage)
+* [Effect](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#effect--powered-)
+* [Heal](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#heal)
+* [Item](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#item--powered-)
+* [Level](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#level--powered-)
+* [Statistic](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#stat)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#title)
+
+
+### `ACHIEVEMENT`
+
+`ALIAS_ID` is the achievement id.
+
+**PlaceHolder**
+
+`%name%` is the achievement name.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: ACHIEVEMENT
+  ALIAS_ID: jackpot
+  FORMAT_PATH: FORMAT.REWARD.ACHIEVEMENT
+```
+
+</details>
+
+### `CURRENCY`
+
+`ALIAS_ID` is the currency id.
+
+`AMOUNT` is the currency amount.
+
+`FORCE` is boolean, if true will give to player even if he reached the limit.
+
+**PlaceHolder**
+
+`%name%` show the currency name.
+
+`%amount%` show the amount formatted.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: CURRENCY
+  ALIAS_ID: 1
+  FORCE: false
+  AMOUNT: 100
+  FORMAT_PATH: FORMAT.REWARD.CURRENCY
+```
+
+</details>
+
+### `DAMAGE`
+
+`DAMAGE` is the damage.
+
+**PlaceHolder**
+
+`%amount%` the amount you'll be damaged in hp.
+
+`%amount_heart%` the amount you'll be damaged in heart.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: DAMAGE
+  DAMAGE:
+   TYPE: CLASSIC
+   AMOUNT: 10
+   DAMAGE_TYPE: god
+  FORMAT_PATH: FORMAT.REWARD.DAMAGE
+```
+
+</details>
+
+### `EFFECT` ( Powered )
+
+`EFFECT` is the effect to give.
+
+`NAME_PATH` is the name of effect for translation.
+
+**PlaceHolder**
+
+`%name%` the name defined in `NAME_PATH`.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: EFFECT
+  EFFECT:
+   TYPE: REGENERATION
+   DURATION: 120
+   LEVEL: 2
+   AMBIANT: false
+   PARTICLE: false
+  NAME_PATH: REWARD.REGENERATION
+  FORMAT_PATH: FORMAT.REWARD.REGENERATION
+```
+
+</details>
+
+### `HEAL`
+
+`HEAL` is the heal.
+
+**PlaceHolder**
+
+`%amount%` the amount you'll be healed in hp.
+
+`%amount_heart%` the amount you'll be healed in heart.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: HEAL
+  HEAL:
+   TYPE: BUILDUP
+   MAX: 30.0
+   AMOUNT: 0.5
+   FILL: true
+  FORMAT_PATH: FORMAT.REWARD.HEAL
+```
+
+</details>
+
+### `ITEM` ( Powered )
+
+`ITEM` is the item to give.
+
+`DISPLAY_NAME_PATH` is message component's path of name of item for format.
+
+`NAME_PATH` is message component's path of name of item for translation. Will set the name of give item to this value.
+
+`LORE_PATH` is message component's path of lore of item for translation. Will set the lore of give item to this value.
+
+**PlaceHolder**
+
+`%name%` the name defined in `DISPLAY_NAME_PATH`.
+
+`%amount%` is the amount of item you'll receive.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: ITEM
+  ITEM:
+   MATERIAL: diamond
+   AMOUNT: 16
+  DISPLAY_NAME_PATH: REWARD.DIAMOND
+  FORMAT_PATH: FORMAT.REWARD.ITEM
+```
+
+</details>
+
+### `LEVEL` ( Powered )
+
+`AMOUNT` is the amount of level you'll win.
+
+**PlaceHolder**
+
+`%amount%` the amount.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: LEVEL
+  AMOUNT: 1
+  FORMAT_PATH: FORMAT.REWARD.LEVEL
+```
+
+</details>
+
+### `MULTI`
+
+Each key ( except `TYPE` ) will store a reward.
+
+For now the format is only a list ( each line is the format of a reward ).
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: MULTI
+  level:
+   TYPE: LEVEL
+   AMOUNT: 1
+   FORMAT_PATH: FORMAT.REWARD.LEVEL
+  diamonds:
+   TYPE: ITEM
+   ITEM: diamond, 16
+   DISPLAY_NAME_PATH: REWARD.DIAMOND
+   FORMAT_PATH: FORMAT.REWARD.ITEM
+```
+
+</details>
+
+### `STAT`
+
+`ALIAS_ID` is the stat id.
+
+`AMOUNT` is the increase amount.
+
+**PlaceHolder**
+
+`%name%` the name of stat.
+
+`%amount%` is the amount of stat you'll receive.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: STAT
+  ALIAS_ID: death
+  AMOUNT: 1
+  FORMAT_PATH: FORMAT.REWARD.STAT
+```
+
+</details>
+
+### `TITLE`
+
+`ALIAS_ID` is the title id.
+
+**PlaceHolder**
+
+`%name%` the name of stat.
+
+<details>
+<summary>Example</summary>
+
+```
+ ...
+  TYPE: TITLE
+  ALIAS_ID: immortal
+  FORMAT_PATH: FORMAT.REWARD.TITLE
+```
+
+</details>
+
+</details>
+
