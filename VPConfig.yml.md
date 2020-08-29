@@ -415,6 +415,7 @@ Note, for smaller explanation, all Reward in this list have :
 * [Heal](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#heal)
 * [Item](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#item--powered-)
 * [Level](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#level--powered-)
+* [Multi](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#multi)
 * [Statistic](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#stat)
 * [Title](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#title)
 
