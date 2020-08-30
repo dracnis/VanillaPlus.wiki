@@ -7,7 +7,7 @@ This is inside VPVersus.yml
 
 Here you can configure damage modifier.
 
-Node is damage type and value is percent of initial value. Note, if you set to 0, you still take damage but without losing life, if you set to -1 it will cancel the damage.
+Node is damage type and value is percent of initial value. Note, if you set to 0, you still take damage but without losing life, if you set to -1 it will cancel the damage. You can use ALL as damage to apply to all kind of damages.
 
 <details>
 <summary>Example</summary>
