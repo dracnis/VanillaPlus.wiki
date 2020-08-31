@@ -894,3 +894,123 @@ You can add theses placeholders in description.
 
 </details>
 
+
+# Menu
+
+This plugin allow you to create menu.
+
+## `MENU_SETTINGS`
+
+Here you will find the parameters related to menus.
+
+### `FALLBACK_PLUGIN`
+
+This option allow you to configure a `FALLBACK_PLUGIN`, that way if your menu ain't found, the API will search in the fallback plugin's menu. If the fallback plugin doesn't have the menu either, it will look in its fallback plugin if it has one and so on.
+
+FALLBACK_PLUGIN: VanillaPlus
+
+***********
+ 
+Menu are created in the `menu` folder. The id of the menu is his namepath without `.yml` ( subfolders with . between them, ex : `icon.yml` in `test` folder has `test.icon` as id ).
+
+The `TYPE` of menu is defined at the root of the file.
+
+<details><summary>Types</summary>
+
+### `BASE`
+
+This is default type of menu. 
+
+#### `SETTINGS`
+
+Here you can configure theses nodes :
+
+`NAME_PATH` is message component path of menu name. You can use placeholder in this message.
+
+`TYPE` is inventory type, default is `CHEST`, list of possibility are bukkit inventory types. Somes of them ain't supported with spigot.
+
+`ROWS` if you use a chest you can chose how many rows you have in this chest. Note if bigger than 6, non modded client will see something weird. Allowed between 0 and 12 inclusive ( bigger than 12 can crash some clients ). Default's value is `3`.
+
+`REFRESH` in second, how many second should refresh the menu ? ( if bigger than 30 don't refresh )
+
+#### `ACTION`
+
+Here you can configure some command to perform depending of action.
+
+`OPEN` is command performed by player when open the menu.
+
+<details><summary>Example</summary>
+
+```
+...
+ OPEN:
+  TYPE: MESSAGE_SEND
+  PRIVATE: true
+  MESSAGE: SOUND.CHEST_OPEN
+```
+</details>
+
+`CLOSE` is command performed by player when close the menu.
+
+<details><summary>Example</summary>
+
+```
+...
+ CLOSE:
+  TYPE: MESSAGE_SEND
+  PRIVATE: true
+  MESSAGE: SOUND.CHEST_CLOSE
+```
+</details>
+
+`SWITCH` is command performed by player when open an other menu.
+
+<details><summary>Example</summary>
+
+```
+...
+ SWITCH:
+  TYPE: MESSAGE_SEND
+  PRIVATE: true
+  MESSAGE: SOUND.CLICK
+```
+</details>
+
+Note, if you choose to open menu when player close it, player may rage quit :P.
+
+##€# `ICON_LIST`
+
+Here you can configure the icons of the menu.
+
+Node is the slot, slot 0 is in fact slot 999 that mean is when you click out of inventory ( allow you to close when click out of inventory or create easter egg in some inventory ).
+
+The slot can be only his number or multiple slots at the same time. You can configure slots in-line with `;` as separator and `-` for range.
+
+<details><summary>Example</summary>
+
+```yaml
+ICON_LIST:
+ "1-10;18;19;27-35" : PANNEL_7
+ 36: BACK_MENU
+```
+
+</details>
+
+If inventory type is 9 slots per row ( like chests ) you can use the format column:row in addition of the above options ( range in that way will produce a square ).
+
+
+<details><summary>Example</summary>
+
+```yaml
+ICON_LIST:
+ "1:1-9:2;4:3-6:4;1:5-9:6" : PANNEL_7 #Fill row 1,2,5,6 and middle of 3 and 4.
+ 27: BACK_MENU
+```
+
+</details>
+
+## `LINKED` ( Powered )
+
+This menu is created like `BASE` menu. Will refresh menu to all player who have this menu open when one player click on `EXTENDED` icon. You can also do something similar by refresh it every second but if this menu isn't clicked each second this type of menu will improve server performance.
+
+</details>
