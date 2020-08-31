@@ -1,5 +1,22 @@
 Here you can configure all VanillaPlus settings. Unlike other VanillaPlus files, config.yml does not share its options with other API-enabled plugins. It therefore has all the general API options.
 
+## `CHANNEL_SETTINGS`
+
+Here are the settings for channels.
+
+`DEFAULT` is the id of the default channel, if not set will pickup the first channel created.
+
+`BYPASS_MUTE_REQUIREMENT` is the requirement to bypass channel mute.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+CHANNEL_SETTINGS:
+ BYPASS_MUTE_REQUIREMENT: ADMIN
+ DEFAULT: GLOBAL
+```
+</details>
 
 ## `CURRENCY_SETTINGS`
 
