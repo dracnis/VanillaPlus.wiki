@@ -220,3 +220,270 @@ REQUIREMENT_SETTINGS:
  LACK_COLOR: &c
 ```
 </details>
+
+
+## `MENU_SETTINGS`
+
+Here are the settings for menus. This is optional especially if you don't use menu.
+
+`DELAY` is the amount in millisecond you need to wait between two clicks.
+
+`PLAYER_MENU` is the default menu opened in player inventory when they join, usefull for lobby. It's optionnal as value but if exist, the menu must be at least 46 slots.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+MENU_SETTINGS:
+ DELAY: 1000
+ #PLAYER_MENU: player_lobby
+```
+</details>
+
+
+## `PLAYER_SETTINGS`
+
+Here you can configure options for players.
+
+`FIRST_JOIN_MESSAGE` is the message sent when a new player join the server, you can use `sender` for placeholders.
+`PRIVATE_FIRST_JOIN_MESSAGE` is the message sent to new player when they join the server.
+`JOIN_MESSAGE` is the message sent when a player join the server, you can use `sender` for placeholders.
+`PRIVATE_JOIN_MESSAGE` is the message sent to player when they join the server.
+`LEAVE_MESSAGE` is the message sent when a player leave the server, you can use `sender` for placeholders.
+
+`FIRST_JOIN_MESSAGE_REQUIREMENT` is the requirement to display the `FIRST_JOIN_MESSAGE`.
+`JOIN_MESSAGE_REQUIREMENT` is the requirement to display the `JOIN_MESSAGE`.
+`LEAVE_MESSAGE_REQUIREMENT` is the requirement to display the `LEAVE_MESSAGE`.
+
+`ERROR_REQUIREMENT` is the requirement to see errors logs when connecting to the server.
+`GM_TELEPORT_REQUIREMENT` is the requirement to prevent spec to teleport using the spec menu.
+`BYPASS_PM_REQUIREMENT` is the requirement to bypass player private message settings.
+`BYPASS_SPAWN_TP_REQUIREMENT` is the requirement to bypass the tp to spawn on join.
+
+`STORAGE` is the storage id for player data.
+
+`SERVER_SPAWN` is the server spawn, if configured will change the spawn tp.
+
+`KEEP_IN_MEMORY` How many time we need to keep player in memory if offline, in seconds. It's for optimisation and offline management.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+PLAYER_SETTINGS: 
+ FIRST_JOIN_MESSAGE: PLAYER.FIRST_JOIN_MESSAGE
+ PRIVATE_FIRST_JOIN_MESSAGE:
+  SUBTITLE: PLAYER.PRIVATE_FIRST_JOIN.SUBTITLE
+  TITLE: PLAYER.PRIVATE_FIRST_JOIN.TITLE
+  SOUND: PLAYER.PRIVATE_FIRST_JOIN.NOTE
+  TAB: PLAYER.PRIVATE_JOIN.TAB
+  BASE: PLAYER.PRIVATE_FIRST_JOIN.BASE
+ JOIN_MESSAGE: PLAYER.JOIN
+ PRIVATE_JOIN_MESSAGE:
+  TAB: PLAYER.PRIVATE_JOIN.TAB
+ LEAVE_MESSAGE: PLAYER.LEAVE
+ JOIN_MESSAGE_REQUIREMENT: PREMIUM && !VP_NICK
+ ERROR_REQUIREMENT: ADMIN
+ GM_TELEPORT_REQUIREMENT: ADMIN
+ BYPASS_PM_REQUIREMENT: ADMIN
+ STORAGE: VP_Main
+ KEEP_IN_MEMORY: 600
+```
+#### `SKIN_BUFFER`
+
+Here you can configure list of skin loaded at server start, it allow you to load outdated skins or up to date skin without callink mojang API.
+
+<details>
+
+The key is the name for the skin, can be a true minecraft username even if I recommend you to not do this, instead use aliases ( `[gold]` ).
+
+Fields are :
+
+`UUID` is the uuid of the skin, once more I recommend you to use fakes ones like in the example.
+
+`TEXTURE` is the texture data.
+
+`SIGNATURE` is the texture signature.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ SKIN_BUFFER:
+  deadmau5:
+   UUID: 00000000-0000-0000-0000-000000000000
+   TEXTURE: "ewogICJ0aW1lc3RhbXAiIDogMTU4OTMxNjk5MjQ5OSwKICAicHJvZmlsZUlkIiA6ICJhMjNmNTc4YTZiMDA0MjA5ODIzNzE0OTE3OTFhYTEyMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJtaWtpX21hdXNfeGQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWZiOTJhZTNkNzRlYTg0YjM3Yzg0ODc1MjI3ZTNhN2EzMTAwM2U1NGYxYmEyNmRmY2NkZjIxYTU5YjJhM2FhNyIKICAgIH0KICB9Cn0="
+   SIGNATURE: "qqE0d6GSbrGq76AGnexlHuzGGgvTtY+RXIFYtcLUNd6tCzLMf8ffCRhfVHQWxqg3SKD+TywrWLck6KWO+BtVWyASwEFXmAXA9if0DQOrnBK2SuS8ACtusqkStn59Ceh8q66j/cyxU0k5SeJme0gl5/A1QX7XSd85RY2CpZdVxiRLcplnRqpRCPTuI/NUMlFXS7tJ2cwSa3UTdyADOPTz4RIUkMXwOfQot+LaYdaexrotszXaHKDX47bkM+U0FZirnlkn9V22uSi0iRCnlLpc+JgQPlI560nGQydjuiGJP7kQH4WF113ZF9fL0VvrtRF5TJLIoHI1QUYSU9VXRcDF3GtSK3TtmWUaa6uPvejrNdyT2eUsKsJTutswgU6zIe+3H3pbyYvtd+ej2P/n+YrSttW41G0iZjj5Wdc2h0HRGehK9kyIpRPbw7q27Mywl4UrBmnzEiCR3FndOLJ+Doh6Csr9CjhgpiDt2CW9gtoWeXF0mMzkNsuE1IvX5H0YokbT66clntZ0fcvvGgDXBGWDJ5EC/dnOrQdLb5OZLNUJY7yLjvqNPNPrWNGJZJP0a8wJXTSLDSiKCKBqcAxq8gKmh7FFW0MXyq+3OxHNiHZQbKkvq8x8fXq4aE/87pJuyP5Ghwt6ecUm0n08u6SebFSc0gEcCMJ5EBXKqjKbE/5B9dw="
+```
+
+</details>
+
+</details>
+
+#### `NICK_MANAGER`
+
+Here you can configure list of nicks allowed on your server using the API.
+
+<details>
+<summary>Type list</summary>
+
+##### `BASE`
+
+This is the base system with minimal functions.
+
+Fields are :
+
+`NICK_LIST` list of string nicknames usable on the server.
+
+`NO_RESTRICTION_REQUIREMENT` is the requirement to use nick not on the list.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ NICK_MANAGER:
+  TYPE: BASE
+```
+
+</details>
+
+</details>
+
+#### `SKIN_MANAGER`
+
+Here you can configure list of skin allowed on your server using the API.
+
+<details>
+<summary>Type list</summary>
+
+##### `BASE`
+
+This is the base system with minimal functions.
+
+Fields are :
+
+`SKIN_LIST` list of skin name / uuid with name as key and uuid as value.
+
+`NO_RESTRICTION_REQUIREMENT` is the requirement to use skin not on the list.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ SKIN_MANAGER:
+  TYPE: BASE
+```
+
+</details>
+
+</details>
+
+#### `RANK_MANAGER`
+
+Here you can configure how ranks are managed on the server ( beta feature ).
+
+<details>
+<summary>Type list</summary>
+
+##### `PERMISSION`
+
+This is the base system with minimal functions.
+
+Each values are permission with this format : `'name'.'priority'.'value'`. Higher priority will be kept for the player, values names are : 
+
+* `prefix`
+* `suffix`
+* `chatcolor`
+* `namecolor`
+* `tabprefix`
+* `tabsuffix`
+* `tabcolor`
+
+`prefix`, `suffix`, `chatcolor` and `namecolor` can be used with placeholders where `tabprefix`, `tabsuffix` and `tabcolor` will be used with `TAB_MANAGER`.
+
+Fields are :
+
+`CAPITALIZE` Should the prefix / suffix be capitalized since permissions are lowercase ?
+
+`COLORIZE` Should the prefix / suffix be colorized since permissions don't support colors ?
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ RANK_MANAGER:
+  TYPE: PERMISSION
+```
+</details>
+
+</details>
+
+#### `TAB_MANAGER`
+
+Here you can configure how tab is managed on the server.
+
+<details>
+<summary>Type list</summary>
+
+##### `BASE`
+
+This is the base system with minimal functions.
+
+Fields are :
+
+`NICK_PRIORITY` will apply the given rank to nicknamed players.
+
+`NICK_PREFIX` will apply this prefix on tab for nicknamed players.
+
+`NICK_SUFFIX` will apply this suffix on tab for nicknamed players.
+
+`USE_PRECISE` if false will fail getting same level for different prefix / suffix be will be lighter, else will support a more precise, but not perfect, tab.
+
+<details>
+<summary>Example</summary>
+```yaml
+ TAB_MANAGER:
+  TYPE: BASE
+  NICK_PRIORITY: 0
+  NICK_PREFIX: ""
+  NICK_SUFFIX: ""
+  USE_PRECISE: false
+```
+</details>
+
+</details>
+
+
+#### `PROFILE_SETTINGS`
+
+Here you can configure how settings states are translated ( beta feature, not fully implemented yet ).
+
+<details>
+
+Settings can be single ( only have DISABLED or ENABLED ) or double ( DISABLED, MINIMAL, REDUCED, ENABLED ). VanillaPlus provide 4 double settings :
+* ADVERTISMENT
+* CHAT
+* MP
+* PARTICLES
+
+Each node is a setting's name with value states as node and translation as value.
+
+<details>
+<summary>Example</summary>
+
+```yaml
+ PROFILE_SETTINGS:
+  MP:
+   DISABLED: FORMAT.DISABLED
+   MINIMAL: FORMAT.MP_MINIMAL
+   REDUCED: FORMAT.MP_REDUCED
+   ENABLED: FORMAT.ENABLED
+  PARTICLES:
+   DISABLED: FORMAT.DISABLED
+   MINIMAL: FORMAT.PARTICLES_MINIMAL
+   REDUCED: FORMAT.PARTICLES_REDUCED
+   ENABLED: FORMAT.ENABLED
+```
+</details>
+
+</details>
