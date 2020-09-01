@@ -487,3 +487,68 @@ Each node is a setting's name with value states as node and translation as value
 </details>
 
 </details>
+
+
+## `SETTINGS`
+
+Here you can configure few options for the API.
+
+`DATE_FORMAT` is the format to use for date format, default is iso time format.
+
+`TIME_FORMAT` is the format to use for time format, default is iso time format.
+
+`CONSOLE_NAME` is the name to use for the console.
+
+`START_MESSAGE` is the message send when the API finish to start.
+
+```yaml
+SETTINGS:
+ DATE_FORMAT: "yyyy-MM-dd"
+ TIME_FORMAT: "yyyy-MM-dd'T'HH:mm:ss"
+ CONSOLE_NAME: "@Console"
+ START_MESSAGE: ""
+```
+
+## `MESSAGE_COMPONENT_SETTINGS`
+
+Here you can configure few options for the API.
+
+`ENABLED_PATH` Is the translation for enabled state.
+
+`DISABLED_PATH` Is the translation for disabled state.
+
+`TIME_FORMAT` Is the format for time with `%hour%` as placeholder for the hour part `%minute%` as placeholder for the minute part  and `%second%` as placeholder for the second part.
+
+`SECOND_NULL_PATH` Will replace `second` in time format when 0 second.
+
+`SECOND_ONE_PATH` Will replace `second` in time format when 1 second.
+
+`SECOND_PATH` Will replace `second` in time format when more than 1 second.
+
+`MINUTE_NULL_PATH` Will replace `minute` in time format when 0 minute.
+
+`MINUTE_ONE_PATH` Will replace `minute` in time format when 1 minute.
+
+`MINUTE_PATH` Will replace `minute` in time format when more than 1 minute.
+
+`HOUR_NULL_PATH` Will replace `hour` in time format when 0 hour.
+
+`HOUR_ONE_PATH` Will replace `hour` in time format when 1 hour.
+
+`HOUR_PATH` Will replace `hour` in time format when more than 1 hour.
+
+```yaml
+MESSAGE_COMPONENT_SETTINGS:
+ ENABLED_PATH: FORMAT.ENABLED
+ DISABLED_PATH: FORMAT.DISABLED
+ TIME_FORMAT: "%hour%%minute%%second%"
+ SECOND_NULL_PATH: FORMAT.SECOND_NULL
+ SECOND_ONE_PATH: FORMAT.SECOND_ONE
+ SECOND_PATH: FORMAT.SECOND
+ MINUTE_NULL_PATH: FORMAT.MINUTE_NULL
+ MINUTE_ONE_PATH: FORMAT.MINUTE_ONE
+ MINUTE_PATH: FORMAT.MINUTE
+ HOUR_NULL_PATH: FORMAT.HOUR_NULL
+ HOUR_ONE_PATH: FORMAT.HOUR_ONE
+ HOUR_PATH: FORMAT.HOUR
+```
