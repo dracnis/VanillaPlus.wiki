@@ -1,7 +1,5 @@
 Here is the extra file, in this file you can edit the game.
 
-This is inside `Extra.yml` file.
-
 ## `FOOD_LIST`
 
 Here you can create custom food. The node is the type of food, need to be specified under `EXTRA_TYPE` nbt.
@@ -20,9 +18,13 @@ Each food are created like this :
 
 `VOLUME` is the volume of sound.
 
-`PITCH` is the speed of sound.
+`SPEED` is the speed of sound.
 
 `EFFECT_LIST` is a list of potion effect. With type as node.
+
+`HEAL` is a heal applied when you eat the food.
+
+`DAMAGES`  is a damage applied when you eat the food.
 
 <details>
 <summary>Example</summary>
@@ -108,7 +110,7 @@ REMOVE_LIST:
 
 ## `RECIPE_LIST`
 
-Here you can create your own recipes. Node don't have importance and value is the [recipe](https://github.com/dracnis/VanillaPlus/wiki/Other#recipe).
+Here you can create your own recipes. Node don't have importance and value is the [recipe](https://github.com/dracnis/VanillaPlus/wiki/Utils#recipe).
 
 ## `BLOCK`
 
@@ -118,31 +120,19 @@ Here you can edit vanilla block value. Node is block id. You can edit those sett
 
 `DURABILITY` is mining durability, if set on lower value than default, you'll mine the block faster but if you increase the value can make issues.
 
-`EXPLODE` if block can explode, not same as `RESISTANCE` if resistance is low but this is true, explosion will pass trough the block.
-
 <details>
 <summary>Example</summary>
 
 ```
 BLOCK:
  8:
-  EXPLODE: true
   RESISTANCE: 40
  9:
-  EXPLODE: true
   RESISTANCE: 40
  10:
-  EXPLODE: true
   RESISTANCE: 60
  11:
-  EXPLODE: true
   RESISTANCE: 60
- 49:
-  EXPLODE: true
- 14:
-  EXPLODE: false
- 56:
-  EXPLODE: false
 ```
 
 </details>
