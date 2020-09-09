@@ -501,6 +501,8 @@ Arguments are ( see argument ) :
 
 `SUCCESS_MESSAGE` use %currency% for currency name, %amount% for the final amount and `receiver` as `[tag]` for receiver's placeholders.
 
+`CANCELED_MESSAGE` use %currency% for currency name, %amount% for the final amount and `receiver` as `[tag]` for receiver's placeholders. Nb : used only if `SUBTYPE` is `SET` and try to set amount to receiver amount.
+
 `CURRENCY` is an alias for `ARGUEMENT_LIST.CURRENCY.DEFAULT` ( see arguments ).
 
 `SUBTYPE` is the sub type of the command and can be :
