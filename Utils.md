@@ -117,30 +117,18 @@ When context is item :
 
 `BASE` is the base color of the banner.
 
-`PATTERN` is a list of pattern for the banner. Each pattern have [`COLOR`](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html) and [`TYPE`](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html)
+`PATTERN` is a list of pattern for the banner. Each pattern have [type](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html) as key and [color](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html) as value.
 
 <details><summary>Example</summary>
 
 ```
  PATTERN:
-  1:
-   COLOR: WHITE
-   TYPE: STRIPE_MIDDLE
-  2:
-   COLOR: WHITE
-   TYPE: STRIPE_CENTER
-  3:
-   COLOR: WHITE
-   TYPE: STRIPE_DOWNLEFT
-  4: 
-   COLOR: WHITE
-   TYPE: STRIPE_DOWNRIGHT
-  5:
-   COLOR: RED
-   TYPE: STRAIGHT_CROSS
-  6:
-   COLOR: RED
-   TYPE: CROSS
+  STRIPE_MIDDLE: WHITE
+  STRIPE_CENTER: WHITE
+  STRIPE_DOWNLEFT: WHITE
+  STRIPE_DOWNRIGHT: WHITE
+  STRAIGHT_CROSS: RED
+  CROSS: RED
 ```
 
 </details>
