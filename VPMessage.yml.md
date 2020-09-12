@@ -152,7 +152,7 @@ FALLBACK_PLUGIN: VanillaPlus
 
 ## `COMPONENTS_LIST`
 
-Here you can configure message components that can be reused later. These are aliases, so you can use the name of the message component instead of its location. This feature is disabled if the translation is flat. Key can only have latin alphanumeric character, `-`, `.` or `_` up to 128 character and can't start or end with `.`.
+Here you can configure message components that can be reused later. These are aliases, so you can use the name of the message component instead of its location. This feature is disabled if the translation is flat. Key can only have latin alphanumeric character, `-`, `.` or `_` up to 128 character, can't start or end with `.` and must contain a `.`. If the given string don't match any of theses rules, it'll be used as raw translation ( usefull for in place format ).
 
 ```
 COMPONENTS_LIST:
