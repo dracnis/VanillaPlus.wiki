@@ -246,18 +246,27 @@ MENU_SETTINGS:
 Here you can configure options for players.
 
 `FIRST_JOIN_MESSAGE` is the message sent when a new player join the server, you can use `sender` for placeholders.
+
 `PRIVATE_FIRST_JOIN_MESSAGE` is the message sent to new player when they join the server.
+
 `JOIN_MESSAGE` is the message sent when a player join the server, you can use `sender` for placeholders.
+
 `PRIVATE_JOIN_MESSAGE` is the message sent to player when they join the server.
+
 `LEAVE_MESSAGE` is the message sent when a player leave the server, you can use `sender` for placeholders.
 
 `FIRST_JOIN_MESSAGE_REQUIREMENT` is the requirement to display the `FIRST_JOIN_MESSAGE`.
+
 `JOIN_MESSAGE_REQUIREMENT` is the requirement to display the `JOIN_MESSAGE`.
+
 `LEAVE_MESSAGE_REQUIREMENT` is the requirement to display the `LEAVE_MESSAGE`.
 
 `ERROR_REQUIREMENT` is the requirement to see errors logs when connecting to the server.
+
 `GM_TELEPORT_REQUIREMENT` is the requirement to prevent spec to teleport using the spec menu.
+
 `BYPASS_PM_REQUIREMENT` is the requirement to bypass player private message settings.
+
 `BYPASS_SPAWN_TP_REQUIREMENT` is the requirement to bypass the tp to spawn on join.
 
 `STORAGE` is the storage id for player data.
@@ -488,6 +497,7 @@ Each node is a setting's name with value states as node and translation as value
 
 </details>
 
+</details>
 
 ## `SETTINGS`
 
