@@ -1205,14 +1205,6 @@ This option allow you to configure a FALLBACK_PLUGIN, that way if your channel a
 FALLBACK_PLUGIN: VanillaPlus
 `
 
-##### `BYPASS_MUTE_REQUIREMENT`
-
-Is the requirement to bypass channel mute.
-
-##### `DEFAULT`
-
-This is the name of the default channel.
-
 ##### `CHANNEL_LIST`
 
 This node is optional, it allow you add some requirement to join some channel on server join.
