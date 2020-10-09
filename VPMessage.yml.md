@@ -623,6 +623,33 @@ This type allow you send two messages, one for the players who validate the requ
 ```
 </details>
 
+### `BASE`
+
+Common type, you'll use this one almost every time. Require node `TYPE` with `BASE` as value and list of message component type and with message as value.
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: BASE
+  SOUND: "ARROW_HIT:1:2"
+  ACTION: "This will be displayed in action's bar."
+```
+</details>
+
+### `SELF`
+
+This type allow you edit receiver of message as sender only ( created to simplify channel ), can be useful sometimes. Require node `TYPE` with `SELF` as value and list of message component type.
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: SELF
+  ACTION: "This will be displayed in staff's action's bar."
+```
+</details>
+
 </details>
 
 Nb : In the example above, I used direct translation to prevent you from seeing only path, but if you want translate your message you still need to provide message component with translation path.
