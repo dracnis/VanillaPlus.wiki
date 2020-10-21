@@ -616,7 +616,11 @@ The key is the level of the achievement.
 
 `REQUIREMENT` is the requirement to send `MESSAGE` as message when a player unlock an achivement else will send `NO_REQUIREMENT_MESSAGE`.
 
-`REQUIREMENT` and `MESSAGE` are required ( you can set `""` as value if you don't want them ) where `NO_REQUIREMENT_MESSAGE` can be skiped.
+`OTHER_REQUIREMENT` is the requirement to send `OTHER_MESSAGE` as message when a player unlock an achivement else will send `NO_REQUIREMENT_OTHER_MESSAGE`.
+
+`OTHER_REQUIREMENT` / `NO_REQUIREMENT_OTHER_MESSAGE` is sent as player message ( in his current channel ) whereas `NO_REQUIREMENT_MESSAGE` / `MESSAGE` is sent to the player if online ( I may add an option in the future to disable this security ).
+
+All messages can use `%achievement%` as placeholder for the achievement name, `%achievement_lore%` as placeholder for achievement description and `sender` as `[tag]` for sender placeholders.
 
 <details>
 <summary>Example</summary>
@@ -626,8 +630,11 @@ ACHIEVEMENT_SETTINGS:
  MESSAGE_LIST:
   1: 
    REQUIREMENT: "VIP"
-   MESSAGE: "ACHIEVEMENT.ANNOUNCE_VIP_1"
-   NO_REQUIREMENT_MESSAGE: "ACHIEVEMENT.ANNOUNCE_1"
+   OTHER_REQUIREMENT: "VIP"
+   OTHER_MESSAGE: "ACHIEVEMENT.ANNOUNCE_VIP_1"
+   NO_REQUIREMENT_OTHER_MESSAGE: "ACHIEVEMENT.ANNOUNCE_1"
+   MESSAGE: "ACHIEVEMENT.SELF_VIP_1"
+   NO_REQUIREMENT_MESSAGE: "ACHIEVEMENT.SELF_1"
 ```
 
 </details>
