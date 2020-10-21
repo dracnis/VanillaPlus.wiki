@@ -569,6 +569,19 @@ This type allow you send delayed message, require `TYPE` with `DELAYED` as value
 ```
 </details>
 
+### `GLOBAL`
+
+This type allow you edit receiver of message as all player online ( created to simplify channel ), can be useful sometimes. Require node `TYPE` with `GLOBAL` as value and list of message component type. Nb : work only with message send to a specific player or as a player.
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: GLOBAL
+  ACTION: "This will be displayed in all player action's bar."
+```
+</details>
+
 ### `MULTI` ( Powered )
 
 This type allow you send multiple message at same time, require `TYPE` with `MULTI` as value and node for other message.
@@ -587,6 +600,19 @@ This type allow you send multiple message at same time, require `TYPE` with `MUL
   2: 
    TYPE: BASE
    NOTE: "ARROW_HIT:1:0.5"
+```
+</details>
+
+### `OTHER`
+
+This type allow you edit receiver of message as other player only ( created to simplify channel ), can be useful sometimes. Require node `TYPE` with `OTHER` as value and list of message component type. Nb : work only with message send to a specific player or as a player.
+<details> 
+  <summary>Example</summary>
+
+```
+ ...
+  TYPE: OTHER
+  ACTION: "This will be displayed in other player's action's bar."
 ```
 </details>
 
@@ -623,30 +649,16 @@ This type allow you send two messages, one for the players who validate the requ
 ```
 </details>
 
-### `BASE`
-
-Common type, you'll use this one almost every time. Require node `TYPE` with `BASE` as value and list of message component type and with message as value.
-<details> 
-  <summary>Example</summary>
-
-```
- ...
-  TYPE: BASE
-  SOUND: "ARROW_HIT:1:2"
-  ACTION: "This will be displayed in action's bar."
-```
-</details>
-
 ### `SELF`
 
-This type allow you edit receiver of message as sender only ( created to simplify channel ), can be useful sometimes. Require node `TYPE` with `SELF` as value and list of message component type.
+This type allow you edit receiver of message as sender only ( created to simplify channel ), can be useful sometimes. Require node `TYPE` with `SELF` as value and list of message component type. Nb : work only with message send to a specific player or as a player.
 <details> 
   <summary>Example</summary>
 
 ```
  ...
   TYPE: SELF
-  ACTION: "This will be displayed in staff's action's bar."
+  ACTION: "This will be displayed in your action's bar."
 ```
 </details>
 
