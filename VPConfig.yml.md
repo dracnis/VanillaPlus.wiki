@@ -250,7 +250,7 @@ Main:
 Like the damages, with this plugin you can configure every heal created.
 
 
-# Damages
+# Heal
 
 This plugin allow you to create damage, in other word, you can configure all damage node as wanted.
 
