@@ -9,7 +9,6 @@
 * [The basics](https://github.com/dracnis/VanillaPlus/wiki/The-basics)
 * [First step](https://github.com/dracnis/VanillaPlus/wiki/First-Step-(-config.yml-))
 * [Messages](https://github.com/dracnis/VanillaPlus/wiki/VPMessage.yml)
-* [Requirement](https://github.com/dracnis/VanillaPlus/wiki/Requirement)
 
 ### Other files
 * [Extra](https://github.com/dracnis/VanillaPlus/wiki/Extra)
