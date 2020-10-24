@@ -249,11 +249,6 @@ Main:
 
 Like the damages, with this plugin you can configure every heal created.
 
-
-# Heal
-
-This plugin allow you to create damage, in other word, you can configure all damage node as wanted.
-
 ## `HEAL_SETTINGS`
 
 Here you will find the parameters related to heal.
