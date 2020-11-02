@@ -91,6 +91,27 @@ When context is item :
 
 `META` is item raw nbt, can be in JSON format ( like in /give ) or in yaml format.
 
+<details><summary>Example</summary>
+
+```yaml
+  META:
+    AttributeModifiers:
+     -
+      Name: "generic.movementSpeed"
+      AttributeName: "generic.movementSpeed"
+      Amount: 2
+      Operation: 0
+      UUIDLeast: 894654
+      UUIDMost: 2872
+      Slot: "mainhand"
+```
+
+or 
+
+```yaml
+  META: "{AttributeModifiers:[Name: \"generic.movementSpeed\",AttributeName: \"generic.movementSpeed\",Amount: 2,Operation: 0,UUIDLeast: 894654,UUIDMost: 2872,Slot: \"mainhand\"]}
+```
+
 `UNBREAKABLE` will set the item unbreakable.
 
 `NAME` is the name of the item.
@@ -111,7 +132,17 @@ When context is item :
 
 `TITLE` is the title of the book.
 
-`PAGES` is list of string, each one is a page of book.
+`PAGES` is list of string, each one is a page of book. Can be simple text or native book's json.
+
+<details><summary>Example</summary>
+
+```yaml
+    - '{"text":"Page 1","hoverEvent":{"action":"show_text","value":"This is the first page"}}'
+    - '{"text":"This is page 2","clickEvent":{"action":"change_page","value":3}}'
+    - "page 3"
+    - "page 4"
+    - "page 5"
+```
 
 **Banner**
 
@@ -121,7 +152,7 @@ When context is item :
 
 <details><summary>Example</summary>
 
-```
+```yaml
  PATTERN:
   STRIPE_MIDDLE: WHITE
   STRIPE_CENTER: WHITE
