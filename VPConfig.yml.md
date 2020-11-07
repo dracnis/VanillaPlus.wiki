@@ -691,7 +691,7 @@ Here you can configure icon that can be reused later. Key can only have latin al
 * [Achievement](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#achievement-1)
 * [Base](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#base-1)
 * [Extended](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#extended)
-* [Title](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#title)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#title-1)
 
 
 ### `ACHIEVEMENT`
