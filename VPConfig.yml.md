@@ -403,16 +403,16 @@ Note, for smaller explanation, all Reward in this list have :
 
 `FORMAT_PATH` is message component's path for the format. Default is `FORMAT.REWARD.` + type, example : for achievements it's `FORMAT.REWARD.ACHIEVEMENT`.
 
-* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#achievement)
-* [Currency](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#currency)
-* [Damage](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#damage)
-* [Effect](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#effect--powered-)
-* [Heal](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#heal)
-* [Item](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#item--powered-)
-* [Level](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#level--powered-)
-* [Multi](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#multi)
-* [Statistic](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#stat)
-* [Title](https://github.com/dracnis/VanillaPlus/wiki/ VPConfig.yml#title)
+* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#achievement)
+* [Currency](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#currency)
+* [Damage](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#damage)
+* [Effect](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#effect--powered-)
+* [Heal](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#heal)
+* [Item](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#item--powered-)
+* [Level](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#level--powered-)
+* [Multi](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#multi)
+* [Statistic](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#stat)
+* [Title](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#title)
 
 
 ### `ACHIEVEMENT`
@@ -688,7 +688,7 @@ Here you can configure icon that can be reused later. Key can only have latin al
 <details>
 <summary>Type list</summary>
 
-* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#achievement)
+* [Achievement](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#achievement-1)
 * [Base](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#base-1)
 * [Extended](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#extended)
 * [Title](https://github.com/dracnis/VanillaPlus/wiki/VPConfig.yml#title)
