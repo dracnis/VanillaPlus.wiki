@@ -114,7 +114,7 @@ Here you can create your own recipes. Node don't have importance and value is th
 
 ## `BLOCK`
 
-Here you can edit vanilla block value. Node is block id. You can edit those settings :
+Here you can edit vanilla block value. Node is block name ( be carefull it depend on the server version ). You can edit those settings :
 
 `RESISTANCE` is blast resistance and protection to explosion. Double value, but should try to have good results.
 
