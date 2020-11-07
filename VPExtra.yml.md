@@ -125,14 +125,14 @@ Here you can edit vanilla block value. Node is block name ( be carefull it depen
 
 ```
 BLOCK:
- 8:
-  RESISTANCE: 40
- 9:
-  RESISTANCE: 40
- 10:
-  RESISTANCE: 60
- 11:
-  RESISTANCE: 60
+ flowing_water:
+  RESISTANCE: 6
+ water:
+  RESISTANCE: 6
+ flowing_lava:
+  RESISTANCE: 6
+ lava:
+  RESISTANCE: 6
 ```
 
 </details>
