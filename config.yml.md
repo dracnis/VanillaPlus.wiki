@@ -138,12 +138,15 @@ Here you can configure options for commands.
 
 `NO_REQUIREMENT_MESSAGE` this is the default message if player don't have requirement.
 
+`REFRESH_RATE`, used for 1.13 and above. The new system of minecraft completion is partialy clientside, that mean we can no longer keep dynamic command, at least as root command. For now subcommands are still serverside and can still be dynamic. Tldr ; Use this if client command list display command you shouldn't be able to use or don't display command you should be able to use. ( Usefull if your permission plugin don't update the client or if you have non-permission requirement based commands )
+
 <details>
 <summary>Example</summary>
 
 ```yaml
 COMMAND_SETTINGS:
  TOP_HELP_MESSAGE: COMMAND.TOP_HELP
+ REFRESH_RATE: -1
  HELP_MESSAGE: COMMAND.HELP
  NO_REQUIREMENT_MESSAGE:
   BASE: COMMAND.NO_REQUIREMENT_BASE
