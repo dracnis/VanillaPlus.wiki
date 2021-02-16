@@ -922,7 +922,7 @@ Here you can configure theses nodes :
 
 `NAME_PATH` is message component path of menu name. You can use placeholder in this message.
 
-`TYPE` is inventory type, default is `CHEST`, list of possibility are bukkit inventory types. Somes of them ain't supported with spigot.
+`TYPE` is inventory type, default is `CHEST`, list of supported types [here](https://github.com/dracnis/VanillaPlus/wiki/Utils#inventory-type).
 
 `ROWS` if you use a chest you can chose how many rows you have in this chest. Note if bigger than 6, non modded client will see something weird. Allowed between 0 and 12 inclusive ( bigger than 12 can crash some clients ). Default's value is `3`.
 
