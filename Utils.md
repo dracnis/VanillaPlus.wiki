@@ -112,6 +112,8 @@ or
   META: "{AttributeModifiers:[Name: \"generic.movementSpeed\",AttributeName: \"generic.movementSpeed\",Amount: 2,Operation: 0,UUIDLeast: 894654,UUIDMost: 2872,Slot: \"mainhand\"]}
 ```
 
+</details>
+
 `UNBREAKABLE` will set the item unbreakable.
 
 `NAME` is the name of the item.
@@ -143,6 +145,8 @@ or
     - "page 4"
     - "page 5"
 ```
+
+</details>
 
 **Banner**
 
@@ -347,7 +351,7 @@ Furnace recipe, no need to explain.
 
 </details>
 
-# Click type
+## Click type
 
 To allow more configuration with click type, my plugin implements his own click types.
 
@@ -374,3 +378,22 @@ To allow more configuration with click type, my plugin implements his own click 
   * USE
     * USE_LEFT is when you left click with item in hand.
     * USE_RIGHT is when you right click with item in hand.
+
+
+## Inventory type
+
+Inventory types used in menus : 
+
+##### 1.8+
+ * DISPENSER
+ * DROPPER
+ * CHEST
+ * ENDER_CHEST : like a 3 rows chest, only for client textures
+ * HOPPER
+ * PLAYER : Used for player inventory menu
+##### 1.12+
+ * SHULKER_BOX : like a 3 rows chest, only for client textures
+##### 1.14+
+ * BARREL : like a 3 rows chest, only for client textures
+
+Other inventory types causes issues when using bukkit features. To add them I'll need to recode them.
